@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { encyclopediaAction, EncyclopediaError } from "./encyclopedia.ts";
 
 type Role = "viewer" | "admin";
 type SessionClaims = {
@@ -108,6 +109,11 @@ function createDatabaseClient() {
 }
 
 async function handleAction(action: string, body: Record<string, unknown>, role: Role) {
+  if (action === "list_heroes") return encyclopediaAction(action, body);
+  if (action === "save_hero" || action === "delete_hero") {
+    if (role !== "admin") return respond({ error: "Admin password required." }, 403);
+    return encyclopediaAction(action, body);
+  }
   const database = createDatabaseClient();
   if (action === "health") {
     const { error } = await database.from("matches").select("id").limit(1);
@@ -248,6 +254,7 @@ Deno.serve(async (request) => {
     const result = await handleAction(body.action, body, session.role);
     return result instanceof Response ? result : respond(result);
   } catch (error) {
+    if (error instanceof EncyclopediaError) return respond({ error: error.message }, error.status);
     console.error("HOKDB edge request failed:", error);
     const message = error instanceof Error ? error.message : "Unexpected server error.";
     return respond({ error: message }, 500);

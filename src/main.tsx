@@ -224,6 +224,7 @@ async function saveSchedule(match: PreviewMatch, scheduleId?: string): Promise<v
 
 const productionAdapter = {
   canWrite: false,
+  encyclopedia: accessApi,
   load: loadDatabaseRows,
   signIn: signInWithPassword,
   signInAdmin: signInWithPassword,
@@ -348,6 +349,14 @@ async function startApp() {
   parsed.querySelector('link[href="./styles.css"]')?.remove();
   parsed.querySelectorAll("script").forEach((script) => script.remove());
   document.body.replaceWith(parsed.body.cloneNode(true));
+
+  if (import.meta.env.DEV
+    && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
+    && new URLSearchParams(location.search).get("demo") === "encyclopedia") {
+    const { showEncyclopediaDemo } = await import("./ui/encyclopedia-demo.js");
+    showEncyclopediaDemo();
+    return;
+  }
 
   const { configureProduction } = await import("./ui/app.js");
   configureProduction(productionAdapter);
