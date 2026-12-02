@@ -106,6 +106,10 @@ function calculatePlayerKp(players, player) {
 let matchDetails = {};
 let leagueOptions = [];
 let activePage = "matches";
+let comparisonMode = "teams";
+let comparisonLeague = "";
+let refreshComparison = null;
+const comparisonSelections = new Map();
 let standingsStage = "group";
 let playerStatsSort = { key: "kda", direction: "desc" };
 const playerStatsFilters = {};
@@ -394,11 +398,11 @@ function applyDatabaseRows({ matchRows, scheduleRows, rosterRows, tournamentRows
 async function refreshProductionData() {
   if (!productionDatabaseAdapter || refreshInProgress) return;
   refreshInProgress = true;
-  const selectedLeague = activePage === "matches"
-    ? document.querySelector("#league-select")?.value
-    : document.querySelector("[data-module-league]")?.value;
   try {
     const rows = await productionDatabaseAdapter.load();
+    const selectedLeague = activePage === "matches"
+      ? document.querySelector("#league-select")?.value
+      : document.querySelector("[data-module-league]")?.value;
     const snapshot = applyDatabaseRows(rows);
     matchDetails = snapshot.matches;
     teamRosters.clear();
@@ -409,6 +413,10 @@ async function refreshProductionData() {
     ]));
     leagueOptions = Object.keys(tournamentSettings);
     updateAdminControls();
+    if (activePage === "compare" && refreshComparison) {
+      refreshComparison();
+      return;
+    }
     if (activePage === "encyclopedia" && pageContent.querySelector("[data-encyclopedia-admin]")?.dataset.encyclopediaAdmin === String(!!productionDatabaseAdapter.canWrite)) return;
     setPage(activePage);
     if (selectedLeague && activePage === "matches") {
@@ -549,6 +557,7 @@ function setPage(page) {
   if (!label) return;
   if (page === "tournaments" && !productionDatabaseAdapter?.canWrite) return;
   activePage = page;
+  if (page !== "compare") refreshComparison = null;
   navItems.forEach((item) => {
     const active = item.dataset.page === page;
     item.classList.toggle("active", active);
@@ -568,7 +577,6 @@ function setPage(page) {
   }
   if (page === "encyclopedia") {
     renderEncyclopedia(pageContent, {
-      names: heroOptions,
       adapter: productionDatabaseAdapter,
       escape: escapeHTML,
       notify: showToast,
@@ -576,7 +584,7 @@ function setPage(page) {
     return;
   }
 
-  renderModulePage(page);
+  renderModulePage(page, page === "compare" ? comparisonLeague || undefined : undefined);
 }
 
 function getCompletedMatches(league = "all") {
@@ -635,12 +643,15 @@ function getBracketStageOrder(stage) {
   return index < 0 ? order.length : index;
 }
 
+function renderModuleLeagueOptions() {
+  return leagueOptions.map((league) =>
+    `<option value="${escapeHTML(league)}">${escapeHTML(league)}</option>`
+  ).join("") + '<option value="all">All leagues</option>';
+}
+
 function renderModuleHeading() {
-  const options = [...leagueOptions, "All leagues"].map((league) =>
-    `<option value="${escapeHTML(league === "All leagues" ? "all" : league)}">${escapeHTML(league)}</option>`
-  ).join("");
   return `<section class="page-heading module-page-heading">
-    <label class="select-wrap"><span class="sr-only">Filter by league</span><select data-module-league aria-label="Filter by league">${options}</select><span class="select-chevron">⌄</span></label>
+    <label class="select-wrap"><span class="sr-only">Filter by league</span><select data-module-league aria-label="Filter by league">${renderModuleLeagueOptions()}</select><span class="select-chevron">⌄</span></label>
   </section>`;
 }
 
@@ -885,6 +896,7 @@ function renderRoster(league) {
 }
 
 function getHeadToHead(teamA, teamB, league) {
+  if (!teamA || !teamB || teamA === teamB) return [];
   return Object.entries(matchDetails).filter(([, match]) =>
     match.finished
     && (league === "all" || match.league === league)
@@ -892,7 +904,7 @@ function getHeadToHead(teamA, teamB, league) {
   ).map(([id, match]) => ({
     ...match,
     id,
-    winner: match.scoreA > match.scoreB ? match.teamA : match.teamB
+    winner: getSeriesWinner(match)
   })).sort((a, b) => (getMatchInstant(b)?.getTime() || 0) - (getMatchInstant(a)?.getTime() || 0));
 }
 
@@ -994,29 +1006,18 @@ function renderPlayerHeadToHeadStats(playerA, playerB, games) {
     <section class="player-h2h-matches"><h3>Head to head matches</h3><div id="player-compare-list">${renderPlayerComparedMatches(games)}</div></section>`;
 }
 
-function renderHeadToHead(league) {
-  const teams = getLeagueTeams(league);
-  const first = teams[0] || "";
-  const second = teams.find((team) => getHeadToHead(first, team, league).length > 0) || teams[1] || "";
-  const matches = getHeadToHead(first, second, league);
-  const winsA = matches.filter((match) => match.winner === first).length;
-  const winsB = matches.filter((match) => match.winner === second).length;
-  const players = collectPlayerStats(league);
-  const playerA = players[0];
-  const playerB = players.find((player) => player.team !== playerA?.team && getPlayerHeadToHead(playerA?.id, player.id, league).length) || players.find((player) => player.team !== playerA?.team);
-  const playerGames = getPlayerHeadToHead(playerA?.id, playerB?.id, league);
-  const playerOptions = (selectedId) => players.map((player) => `<option value="${escapeHTML(player.id)}" ${player.id === selectedId ? "selected" : ""}>${escapeHTML(player.name)} · ${escapeHTML(player.team)} · ${escapeHTML(player.lane)}</option>`).join("");
+function renderHeadToHead() {
   return `<section class="content-card module-card">
     <div class="section-heading"><div><h2>Head-to-head comparison</h2><p>Compare event results between teams or players.</p></div></div>
-    <div class="h2h-mode-switch" role="group" aria-label="Comparison type"><button type="button" class="active" data-h2h-mode="teams" aria-pressed="true">Team vs team</button><button type="button" data-h2h-mode="players" aria-pressed="false">Player vs player</button></div>
+    <div class="h2h-mode-switch" role="group" aria-label="Comparison type"><button type="button" data-h2h-mode="teams">Team vs team</button><button type="button" data-h2h-mode="players">Player vs player</button></div>
     <div class="h2h-panel" data-h2h-panel="teams">
-      <div class="compare-controls"><label class="field-label">Team A<select id="compare-team-a">${teams.map((team) => `<option ${team === first ? "selected" : ""}>${escapeHTML(team)}</option>`).join("")}</select></label><span>VS</span><label class="field-label">Team B<select id="compare-team-b">${teams.map((team) => `<option ${team === second ? "selected" : ""}>${escapeHTML(team)}</option>`).join("")}</select></label></div>
-      <div class="compare-score-card"><div><strong id="compare-name-a">${escapeHTML(first)}</strong><span>Series wins</span></div><b id="compare-score">${winsA} : ${winsB}</b><div><strong id="compare-name-b">${escapeHTML(second)}</strong><span>Series wins</span></div></div>
-      <div class="compare-match-list" id="compare-match-list">${renderComparedMatches(matches)}</div>
+      <div class="compare-controls"><label class="field-label">Team A<select id="compare-team-a"></select></label><span>VS</span><label class="field-label">Team B<select id="compare-team-b"></select></label></div>
+      <div class="compare-score-card"><div><strong id="compare-name-a"></strong><span>Series wins</span></div><b id="compare-score"></b><div><strong id="compare-name-b"></strong><span>Series wins</span></div></div>
+      <div class="compare-match-list" id="compare-match-list"></div>
     </div>
     <div class="h2h-panel" data-h2h-panel="players" hidden>
-      <div class="compare-controls"><label class="field-label">Player A<select id="compare-player-a">${playerOptions(playerA?.id)}</select></label><span>VS</span><label class="field-label">Player B<select id="compare-player-b">${playerOptions(playerB?.id)}</select></label></div>
-      <div id="player-h2h-content">${renderPlayerHeadToHeadStats(playerA, playerB, playerGames)}</div>
+      <div class="compare-controls"><label class="field-label">Player A<select id="compare-player-a"></select></label><span>VS</span><label class="field-label">Player B<select id="compare-player-b"></select></label></div>
+      <div id="player-h2h-content"></div>
     </div>
   </section>`;
 }
@@ -1086,6 +1087,7 @@ function renderAchievements(league) {
 }
 
 function renderModulePage(page, league = leagueOptions[0]) {
+  if (page === "compare" && !leagueOptions.includes(league)) league = "all";
   pageContent.innerHTML = `${renderModuleHeading()}
     <div class="module-content" id="module-content">${renderModuleContent(page, league)}</div>
     <footer class="page-footer"><span>© 2026 Level Up Indonesia</span></footer>`;
@@ -1111,14 +1113,17 @@ function renderModulePage(page, league = leagueOptions[0]) {
       });
     });
   }
-  if (page === "compare") bindCompareControls(league);
+  if (page === "compare") {
+    comparisonLeague = league;
+    refreshComparison = bindCompareControls(league);
+  }
 }
 
 function renderModuleContent(page, league) {
   if (page === "standings") return renderStandings(league);
   if (page === "players") return renderPlayerStats(league);
   if (page === "roster") return renderRoster(league);
-  if (page === "compare") return renderHeadToHead(league);
+  if (page === "compare") return renderHeadToHead();
   return renderAchievements(league);
 }
 
@@ -1457,35 +1462,103 @@ function bindRosterManagement() {
   }));
 }
 
+function resolveComparisonPair(ids, [left, right], preferredOpponents = () => []) {
+  const first = ids.includes(left) ? left : ids.find((id) => id !== right) || ids[0] || "";
+  if (right !== first && ids.includes(right)) return [first, right];
+  const candidates = [...preferredOpponents(first), ...ids];
+  const second = candidates.find((id) => id !== first && ids.includes(id)) || "";
+  return [first, second];
+}
+
 function bindCompareControls(league) {
-  const update = () => {
-    const teamA = document.querySelector("#compare-team-a").value;
-    const teamB = document.querySelector("#compare-team-b").value;
+  const selections = comparisonSelections.get(league) || { teams: ["", ""], players: ["", ""] };
+  comparisonSelections.set(league, selections);
+  const select = (id) => pageContent.querySelector(id);
+  const leagueSelect = select("[data-module-league]");
+  const modes = pageContent.querySelectorAll("[data-h2h-mode]");
+  const panels = pageContent.querySelectorAll("[data-h2h-panel]");
+  const controls = {
+    teams: [select("#compare-team-a"), select("#compare-team-b")],
+    players: [select("#compare-player-a"), select("#compare-player-b")],
+  };
+  const writtenMarkup = new Map([[leagueSelect, renderModuleLeagueOptions()]]);
+  const setMarkup = (element, markup) => {
+    if (writtenMarkup.get(element) === markup) return;
+    const focusedMatch = element.contains(document.activeElement) ? document.activeElement.dataset.openMatch : "";
+    element.innerHTML = markup;
+    writtenMarkup.set(element, markup);
+    if (focusedMatch) {
+      [...element.querySelectorAll("[data-open-match]")].find((row) => row.dataset.openMatch === focusedMatch)?.focus({ preventScroll: true });
+    }
+  };
+  const setOptions = (mode, entries, label) => {
+    const singular = mode === "teams" ? "team" : "player";
+    const options = `<option value="" disabled>Select a ${singular}</option>` + entries.map(({ id, text }) =>
+      `<option value="${escapeHTML(id)}">${escapeHTML(text)}</option>`
+    ).join("");
+    controls[mode].forEach((element, index) => {
+      setMarkup(element, options);
+      if (element.value !== selections[mode][index]) element.value = selections[mode][index];
+      element.disabled = entries.length <= index;
+      if (element.disabled && !entries.length) element.options[0].textContent = `No ${label} available`;
+    });
+  };
+
+  function updateTeams() {
+    const teams = getLeagueTeams(league);
+    const preferred = (team) => getCompletedMatches(league).flatMap((match) =>
+      match.teamA === team ? [match.teamB] : match.teamB === team ? [match.teamA] : []
+    );
+    const [teamA, teamB] = selections.teams = resolveComparisonPair(teams, selections.teams, preferred);
+    setOptions("teams", teams.map((id) => ({ id, text: id })), "teams");
     const matches = getHeadToHead(teamA, teamB, league);
     const winsA = matches.filter((match) => match.winner === teamA).length;
     const winsB = matches.filter((match) => match.winner === teamB).length;
-    document.querySelector("#compare-name-a").textContent = teamA;
-    document.querySelector("#compare-name-b").textContent = teamB;
-    document.querySelector("#compare-score").textContent = `${winsA} : ${winsB}`;
-    document.querySelector("#compare-match-list").innerHTML = renderComparedMatches(matches);
-  };
-  document.querySelector("#compare-team-a").addEventListener("change", update);
-  document.querySelector("#compare-team-b").addEventListener("change", update);
-  const updatePlayers = () => {
-    const playerA = document.querySelector("#compare-player-a");
-    const playerB = document.querySelector("#compare-player-b");
-    const idA = playerA.value;
-    const idB = playerB.value;
-    const entryA = collectPlayerStats(league).find((player) => player.id === idA);
-    const entryB = collectPlayerStats(league).find((player) => player.id === idB);
-    const games = getPlayerHeadToHead(idA, idB, league);
-    document.querySelector("#player-h2h-content").innerHTML = renderPlayerHeadToHeadStats(entryA, entryB, games);
-  };
-  document.querySelector("#compare-player-a").addEventListener("change", updatePlayers);
-  document.querySelector("#compare-player-b").addEventListener("change", updatePlayers);
-  update();
-  updatePlayers();
-  document.querySelectorAll("[data-h2h-panel]").forEach((panel) => {
+    select("#compare-name-a").textContent = teamA || "–";
+    select("#compare-name-b").textContent = teamB || "–";
+    select("#compare-score").textContent = teamA && teamB ? `${winsA} : ${winsB}` : "–";
+    setMarkup(select("#compare-match-list"), renderComparedMatches(matches));
+  }
+
+  function updatePlayers() {
+    const players = collectPlayerStats(league);
+    const preferred = (id) => {
+      const opponents = new Set();
+      if (!id) return opponents;
+      for (const match of getCompletedMatches(league)) {
+        for (const game of match.games) {
+          if (findGamePlayer(game.playersA, id, match, match.teamA)) {
+            game.playersB.forEach((player) => opponents.add(getGamePlayerId(match, match.teamB, player)));
+          }
+          if (findGamePlayer(game.playersB, id, match, match.teamB)) {
+            game.playersA.forEach((player) => opponents.add(getGamePlayerId(match, match.teamA, player)));
+          }
+        }
+      }
+      return opponents;
+    };
+    const [idA, idB] = selections.players = resolveComparisonPair(players.map((player) => player.id), selections.players, preferred);
+    setOptions("players", players.map((player) => ({
+      id: player.id,
+      text: [player.name, player.team, player.lane].filter(Boolean).join(" · "),
+    })), "players");
+    const entryA = players.find((player) => player.id === idA);
+    const entryB = players.find((player) => player.id === idB);
+    setMarkup(select("#player-h2h-content"), renderPlayerHeadToHeadStats(entryA, entryB, getPlayerHeadToHead(idA, idB, league)));
+  }
+
+  const updateActive = () => comparisonMode === "teams" ? updateTeams() : updatePlayers();
+  for (const [mode, elements] of Object.entries(controls)) {
+    elements.forEach((element, index) => element.addEventListener("change", () => {
+      const pair = selections[mode];
+      const other = 1 - index;
+      // Picking the other side swaps the pair instead of comparing an entry to itself.
+      if (element.value === pair[other]) pair[other] = pair[index];
+      pair[index] = element.value;
+      updateActive();
+    }));
+  }
+  panels.forEach((panel) => {
     const openComparedMatch = (target) => {
       const row = target.closest("[data-open-match]");
       if (row) openMatchDetails(row.dataset.openMatch);
@@ -1498,16 +1571,31 @@ function bindCompareControls(league) {
       openComparedMatch(event.target);
     });
   });
-  document.querySelectorAll("[data-h2h-mode]").forEach((button) => button.addEventListener("click", () => {
-    document.querySelectorAll("[data-h2h-mode]").forEach((tab) => {
-      const active = tab === button;
+  function showMode() {
+    modes.forEach((tab) => {
+      const active = tab.dataset.h2hMode === comparisonMode;
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-pressed", String(active));
     });
-    document.querySelectorAll("[data-h2h-panel]").forEach((panel) => {
-      panel.hidden = panel.dataset.h2hPanel !== button.dataset.h2hMode;
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.h2hPanel !== comparisonMode;
     });
+    updateActive();
+  }
+  modes.forEach((button) => button.addEventListener("click", () => {
+    comparisonMode = button.dataset.h2hMode;
+    showMode();
   }));
+  showMode();
+  return () => {
+    if (league !== "all" && !leagueOptions.includes(league)) {
+      renderModulePage("compare", "all");
+      return;
+    }
+    setMarkup(leagueSelect, renderModuleLeagueOptions());
+    if (leagueSelect.value !== league) leagueSelect.value = league;
+    updateActive();
+  };
 }
 
 function bindMatchPage() {
@@ -2160,29 +2248,33 @@ function escapeHTML(value) {
   })[character]);
 }
 
-function renderGameHeader(match, game) {
-  const teamA = escapeHTML(match.teamA);
-  const teamB = escapeHTML(match.teamB);
-  const winner = escapeHTML(game.winner);
+function renderGameTeam(team, winner, hasWinner, badgeFirst = false) {
+  const won = team === winner;
+  const result = hasWinner ? `<small class="game-result-badge ${won ? "game-result-win" : "game-result-loss"}">${won ? "WIN" : "LOSS"}</small>` : "";
+  const name = `<span>${escapeHTML(team)}</span>`;
+  return `<span class="game-score-team">${badgeFirst ? result + name : name + result}</span>`;
+}
+
+function renderGameHeader(match, game, seriesScore) {
+  const hasWinner = game.winner === match.teamA || game.winner === match.teamB;
   const expanded = !collapsedGames.has(game.gameNumber);
   return `<button type="button" class="game-toggle" data-game-toggle="${game.gameNumber}"
       aria-expanded="${expanded}" aria-controls="game-detail-${game.gameNumber}">
     <span class="game-card-heading">
       <span class="game-heading-label"><strong>GAME ${game.gameNumber}</strong><span>${escapeHTML(game.duration)}</span></span>
       <span class="game-score-strip">
-        <span class="${game.winner === match.teamA ? "game-winner-name" : ""}">${teamA}</span>
-        <strong>${game.scoreA}<i>:</i>${game.scoreB}</strong>
-        <span class="${game.winner === match.teamB ? "game-winner-name" : ""}">${teamB}</span>
+        ${renderGameTeam(match.teamA, game.winner, hasWinner)}
+        <strong aria-label="Series score after game ${game.gameNumber}: ${seriesScore.a}–${seriesScore.b}">${seriesScore.a}<i>:</i>${seriesScore.b}</strong>
+        ${renderGameTeam(match.teamB, game.winner, hasWinner, true)}
       </span>
-      <span class="winner-pill">${winner} wins</span>
       <span class="game-chevron" aria-hidden="true">${expanded ? "−" : "+"}</span>
     </span>
   </button>`;
 }
 
-function renderBroadcastGame(match, game) {
+function renderBroadcastGame(match, game, seriesScore) {
   return `<article class="game-card">
-    ${renderGameHeader(match, game)}
+    ${renderGameHeader(match, game, seriesScore)}
     <div class="game-details" id="game-detail-${game.gameNumber}" ${collapsedGames.has(game.gameNumber) ? "hidden" : ""}>
       <section class="game-bans-section">
         <span class="game-section-label">BANNED HEROES</span>
@@ -2209,8 +2301,15 @@ function renderBroadcastGame(match, game) {
 
 function renderGameList(match) {
   const allCollapsed = match.games.every((game) => collapsedGames.has(game.gameNumber));
-  return `<div class="detail-game-actions"><span>GAME-BY-GAME BREAKDOWN <b>${match.games.length} games · ${escapeHTML(match.format)}</b></span><button type="button" data-games-action>${allCollapsed ? "Show all games" : "Hide all games"}</button></div>
-    <div class="game-list" id="game-list">${match.games.map((game) => renderBroadcastGame(match, game)).join("")}</div>`;
+  const seriesScore = { a: 0, b: 0 };
+  const games = [...match.games].sort((a, b) => a.gameNumber - b.gameNumber);
+  const cards = games.map((game) => {
+    if (game.winner === match.teamA) seriesScore.a += 1;
+    if (game.winner === match.teamB) seriesScore.b += 1;
+    return renderBroadcastGame(match, game, seriesScore);
+  });
+  return `<div class="detail-game-actions"><span>GAME-BY-GAME BREAKDOWN <b>${games.length} games · ${escapeHTML(match.format)} · Series score</b></span><button type="button" data-games-action>${allCollapsed ? "Show all games" : "Hide all games"}</button></div>
+    <div class="game-list" id="game-list">${cards.join("")}</div>`;
 }
 
 function renderMatchDetails() {

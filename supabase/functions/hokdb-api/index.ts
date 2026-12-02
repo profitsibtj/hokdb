@@ -109,8 +109,8 @@ function createDatabaseClient() {
 }
 
 async function handleAction(action: string, body: Record<string, unknown>, role: Role) {
-  if (action === "list_heroes") return encyclopediaAction(action, body);
-  if (action === "save_hero" || action === "delete_hero") {
+  if (action === "list_heroes" || action === "list_items") return encyclopediaAction(action, body);
+  if (["save_hero", "delete_hero", "save_item", "delete_item"].includes(action)) {
     if (role !== "admin") return respond({ error: "Admin password required." }, 403);
     return encyclopediaAction(action, body);
   }

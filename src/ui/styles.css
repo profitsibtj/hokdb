@@ -17,7 +17,7 @@
 
 /* Match the former 125% browser-zoom presentation at the default 100% zoom. */
 @media (min-width: 951px) {
-  :root { zoom: 1.25; }
+  :root:has(.app-shell:not([hidden])) { zoom: 1.25; }
 }
 
 * { box-sizing: border-box; }
@@ -313,8 +313,6 @@ h1 { font-size: 30px; }
 .game-score-strip > span:last-child { text-align: right; }
 .game-score-strip > strong { color: #39483e; font-size: 20px; font-weight: 800; }
 .game-score-strip > strong i { padding: 0 5px; color: #98a39a; font-size: 13px; font-style: normal; }
-.game-winner-name { color: #16764f !important; font-weight: 800 !important; }
-.winner-pill { padding: 6px 9px; border-radius: 6px; color: #176f49; background: #e7f2e9; font-size: 10px; font-weight: 800; white-space: nowrap; }
 .game-bans-section { padding: 2px 0; }
 .game-section-label, .objective-label { display: block; margin-bottom: 7px; color: #77847a; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
 .game-bans { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; }
@@ -456,8 +454,6 @@ body.dark-mode .game-heading-label strong,
 body.dark-mode .game-score-strip > strong { color: #e7eee8; }
 body.dark-mode .game-heading-label span,
 body.dark-mode .game-score-strip { color: var(--dark-muted); }
-body.dark-mode .game-winner-name { color: var(--dark-accent-text) !important; }
-body.dark-mode .winner-pill { color: var(--dark-accent-text); background: var(--dark-surface-active); }
 body.dark-mode .ban-side > b { color: var(--dark-text); }
 body.dark-mode .ban-side > i { border-color: var(--dark-border); color: var(--dark-muted); background: var(--dark-surface-active); }
 body.dark-mode .draft-side { border-color: var(--dark-border); background: var(--dark-surface); }
@@ -517,7 +513,6 @@ body.dark-mode .upcoming-label { color: var(--dark-muted); background: var(--dar
   .game-score-strip { grid-area: score; width: 100%; justify-content: space-between; gap: 5px; }
   .game-score-strip > span { min-width: 0; flex: 1 1 0; white-space: normal; }
   .game-score-strip > strong { flex: 0 0 auto; }
-  .winner-pill { grid-area: pill; }
   .game-bans { grid-template-columns: 1fr; gap: 7px; }
   .game-bans::after, .objective-grid::after { display: none; }
   .draft-matchup { grid-template-columns: 1fr; gap: 7px; }
@@ -620,7 +615,6 @@ body.dark-mode .game-toggle .game-card-heading { border-color: #3b493f; }
   .game-score-strip { grid-area: score; width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); justify-content: stretch; gap: 5px; }
   .game-score-strip > span { min-width: 0; flex: 1 1 0; white-space: normal; }
   .game-score-strip > strong { flex: 0 0 auto; }
-  .winner-pill { grid-area: pill; }
   .game-chevron { grid-area: chevron; }
   .detail-game-actions { align-items: flex-start; font-size: 9px; }
   .detail-game-actions b { display: block; margin: 4px 0 0; }
@@ -630,7 +624,7 @@ body.dark-mode .game-toggle .game-card-heading { border-color: #3b493f; }
 }
 
 .app-shell[hidden], .access-gate[hidden] { display: none !important; }
-.access-gate { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px clamp(16px, 4vw, 58px) 16px; color: #233129; background: radial-gradient(ellipse at 50% 45%, #e6f0e7 0, #f5f7f3 52%, #edf2ed 100%); }
+.access-gate { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 1fr auto 1fr; padding: 16px clamp(16px, 4vw, 58px); color: #233129; background: radial-gradient(ellipse at 50% 45%, #e6f0e7 0, #f5f7f3 52%, #edf2ed 100%); }
 .access-header { display: flex; align-items: flex-start; justify-content: space-between; }
 .levelup-logo {
   height: 68px;
@@ -647,12 +641,9 @@ body.dark-mode .levelup-logo { background-image: url("./level-up-id-dark.png"); 
 .access-panel input { height: 38px; padding: 0 10px; border: 1px solid #dfe7df; border-radius: 7px; color: #344139; background: #fff; font-size: 11px; }
 .access-panel input:focus { outline: 2px solid #acd1b5; border-color: #80b790; }
 .access-panel .button { min-height: 38px; margin-top: 4px; font-size: 10px; }
-.access-gate footer { color: #869188; font-size: 9px; text-align: center; }
+.access-gate footer { align-self: end; color: #869188; font-size: 9px; text-align: center; }
 .access-error { margin: 0; color: #b33e3e; font-size: 10px; font-weight: 700; }
 .sign-out-button { padding: 7px 9px; border: 1px solid #e1e8e1; border-radius: 6px; color: #647168; background: transparent; font-size: 10px; font-weight: 700; cursor: pointer; }
-@media (min-width: 951px) {
-  .access-gate { width: 125%; min-height: 125vh; zoom: .8; }
-}
 .admin-access-modal { width: min(100%, 480px); }
 .admin-access-copy { margin: 14px 0; color: #66736a; font-size: 12px; line-height: 1.6; }
 body.dark-mode .access-gate { color: var(--dark-text); background: radial-gradient(ellipse at 50% 45%, var(--dark-surface-active) 0, var(--dark-page) 58%, #0b0c0b 100%); }
@@ -666,7 +657,7 @@ body.dark-mode .access-gate footer { color: var(--dark-muted); }
 body.dark-mode .access-lock { color: var(--dark-accent-text); background: var(--dark-surface-active); }
 
 @media (max-width: 950px) {
-  .access-gate { padding: 16px 13px 13px; }
+  .access-gate { padding-inline: 13px; }
   .access-panel { padding: 22px 18px; }
   .access-panel h1 { font-size: 21px; }
   .sign-out-button { padding: 6px; font-size: 9px; }
@@ -962,7 +953,24 @@ body.dark-mode .entry-objective-team input { border-color: var(--dark-border-str
 .encyclopedia-heading h1 { margin: 0; font-size: 1.5rem; }
 .encyclopedia-content { padding: 0 clamp(12px, 2vw, 24px) 24px; }
 .encyclopedia-search { max-width: 25rem; }
+.encyclopedia-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.encyclopedia-switch button[aria-pressed="true"] { border-color: var(--green); color: var(--green-dark); background: var(--soft-green); }
+body.dark-mode .encyclopedia-switch button[aria-pressed="true"] { border-color: var(--dark-accent); color: var(--dark-accent-text); background: var(--dark-surface-active); }
+.encyclopedia-skill-switch button { min-width: 40px; }
+.encyclopedia-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 12px; }
+.encyclopedia-toolbar .field-label { min-width: 0; margin: 0; }
+.encyclopedia-toolbar .encyclopedia-search { flex: 1 1 170px; }
+.encyclopedia-toolbar input { min-width: 0; }
+.encyclopedia-toolbar [data-hero-add] { margin-left: auto; }
+[data-catalog-panel="items"] .encyclopedia-photo { object-fit: contain; }
+.encyclopedia-hero small { font-size: .75rem; font-weight: 500; }
 .encyclopedia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 12px; }
+.encyclopedia-card { min-width: 0; display: grid; grid-template-rows: 1fr auto; gap: 6px; }
+.encyclopedia-detail-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.encyclopedia-photo-field { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.encyclopedia-photo-field .field-label { min-width: 0; flex: 1 1 235px; margin: 0; }
+.encyclopedia-photo-field [data-hero-photo-preview]:empty { display: none; }
+.encyclopedia-photo-field .encyclopedia-photo { width: 72px; }
 .encyclopedia-hero { display: grid; align-content: start; gap: 8px; padding: 8px; border: 1px solid #dce6dd; border-radius: 9px; color: inherit; background: transparent; text-align: left; overflow-wrap: anywhere; font: inherit; font-weight: 700; cursor: pointer; }
 .encyclopedia-hero:hover, .encyclopedia-hero:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 .encyclopedia-photo { display: grid; place-items: center; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; color: #35614c; background: #e9f1eb; font-size: 1.5rem; }
@@ -1028,7 +1036,6 @@ body.dark-mode .participant-edit-toggle, body.dark-mode .participant-edit-cancel
   .game-toggle .game-card-heading { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "label pill chevron" "score score score"; }
   .game-heading-label { grid-area: label; }
   .game-score-strip { grid-area: score; width: 100%; max-width: 100%; justify-self: stretch; transform: none; }
-  .winner-pill { grid-area: pill; }
   .game-chevron { grid-area: chevron; }
   .roster-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1080,16 +1087,22 @@ body.dark-mode .player-h2h-hero > b { color: var(--dark-accent-text); }
   .player-h2h-hero { grid-template-columns: 14px minmax(0, 1fr); padding: 5px 4px; }
 }
 
-.game-toggle .game-card-heading { position: relative; display: grid; grid-template-columns: minmax(105px, auto) minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }
-.game-score-strip { position: absolute; left: 50%; grid-column: 1 / -1; width: min(52%, 620px); max-width: none; transform: translateX(-50%); }
+.game-toggle .game-card-heading { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 4fr) minmax(110px, 1fr); align-items: center; gap: 12px; }
+.game-score-strip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-column: 2; width: min(100%, 680px); justify-self: center; }
+.game-score-strip > .game-score-team { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.game-score-strip > .game-score-team:first-child { justify-content: flex-end; }
+.game-score-team > span { min-width: 0; }
+.game-result-badge { padding: 3px 5px; border-radius: 4px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.game-result-win { color: #176448; background: #e4f2e9; }
+.game-result-loss { color: #8f332e; background: #f8e9e7; }
+body.dark-mode .game-result-win { color: var(--dark-accent-text); background: var(--dark-surface-active); }
+body.dark-mode .game-result-loss { color: #f2bdb6; background: #472c2a; }
 .game-heading-label { grid-column: 1; min-width: 0; }
-.winner-pill { grid-column: 3; margin-left: 0 !important; }
-.game-chevron { grid-column: 4; }
+.game-chevron { grid-column: 3; justify-self: end; }
 @media (max-width: 950px) {
-  .game-toggle .game-card-heading { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "label pill chevron" "score score score"; }
+  .game-toggle .game-card-heading { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label chevron" "score score"; }
   .game-heading-label { grid-area: label; }
   .game-score-strip { position: static; grid-area: score; width: min(100%, 400px); max-width: 100%; justify-self: center; transform: none; }
-  .winner-pill { grid-area: pill; }
   .game-chevron { grid-area: chevron; }
 }
 .draft-side-heading > div { min-width: 0; }
