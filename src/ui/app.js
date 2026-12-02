@@ -806,10 +806,18 @@ function renderPlayerStats(league) {
     const icon = active ? (direction === "asc" ? "↑" : "↓") : "↕";
     return `<button type="button" class="player-sort-button ${active ? "active" : ""}" data-player-sort="${column.key}" data-numeric="${column.numeric}" aria-label="Sort ${escapeHTML(column.label)} ${direction === "asc" ? "descending" : "ascending"}">${escapeHTML(column.label)} <span>${icon}</span></button>`;
   };
-  const filterRow = columns.map((column) => `<th><input class="player-column-filter" data-player-filter="${column.key}" value="${escapeHTML(playerStatsFilters[column.key] || "")}" placeholder="Filter" aria-label="Filter ${escapeHTML(column.label)}" /></th>`).join("");
+  const compactColumns = new Set(["team", "games", "kp", "multi1", "multi2", "multi3", "multi4", "multi5", "mvp"]);
+  const wideColumns = new Set(["damageAverage", "damageTakenAverage", "firstBlood"]);
+  const columnWidths = columns.map(({ key }) => {
+    if (key === "name") return "<col>";
+    const size = compactColumns.has(key) ? "compact" : wideColumns.has(key) ? "wide" : "standard";
+    return `<col class="player-width-${size}">`;
+  }).join("");
+  const columnClass = ({ key }) => compactColumns.has(key) ? ' class="player-compact-column"' : "";
+  const filterRow = columns.map((column) => `<th${columnClass(column)}><input class="player-column-filter" data-player-filter="${column.key}" value="${escapeHTML(playerStatsFilters[column.key] || "")}" placeholder="Filter" aria-label="Filter ${escapeHTML(column.label)}" /></th>`).join("");
   return `<section class="content-card module-card">
     <div class="section-heading player-stats-heading"><div><h2>Player leaderboard</h2><p id="player-filter-count">${players.length} players</p></div><button type="button" class="button button-secondary" id="clear-player-filters">Clear filters</button></div>
-    <div class="module-table-wrap"><table class="module-table player-module-table"><thead><tr>${columns.map(sortHeader).map((header) => `<th>${header}</th>`).join("")}</tr><tr class="player-filter-row">${filterRow}</tr></thead>
+    <div class="module-table-wrap"><table class="module-table player-module-table"><colgroup>${columnWidths}</colgroup><thead><tr>${columns.map((column) => `<th${columnClass(column)}>${sortHeader(column)}</th>`).join("")}</tr><tr class="player-filter-row">${filterRow}</tr></thead>
       <tbody>${players.map((player, index) => {
         const values = columns.map((column) => String(valueFor(player, column.key)));
         const valueAttributes = values.map((value, columnIndex) => ` data-filter-value="${escapeHTML(value.toLowerCase())}" data-filter-column="${columns[columnIndex].key}"`);
