@@ -98,7 +98,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
     <div class="encyclopedia-toolbar">
       <label class="field-label encyclopedia-search">Find ${isItem ? "an item" : "a hero"}<input type="search" placeholder="Search by name"></label>
       ${isItem ? '<label class="field-label">Category<select data-item-category><option value="">All categories</option></select></label>' : ""}
-      ${admin ? `<button class="button button-secondary" type="button" data-hero-add>Add ${kind}</button>` : ""}
+      ${admin ? `<button class="button button-secondary" type="button" data-hero-add disabled>Add ${kind}</button>` : ""}
     </div>
     <p data-hero-status role="status">Loading ${collection}…</p>
     <div class="encyclopedia-grid"></div>
@@ -114,7 +114,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   let catalog;
   let entries = [];
   let ready = false;
-  let loadError = "";
   let saving = false;
   let loadNumber = 0;
   const categories = () => [...new Set(entries.map((entry) => entry.category).filter(Boolean))]
@@ -155,37 +154,23 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   async function load() {
     const request = ++loadNumber;
     ready = false;
-    loadError = "";
     status.hidden = false;
     status.textContent = `Loading ${collection}…`;
-    updateFormAvailability();
+    if (add) add.disabled = true;
     renderGrid();
     try {
       const nextCatalog = await adapter.encyclopedia(`list_${collection}`);
       if (!page.isConnected || request !== loadNumber) return;
-      if (!Array.isArray(nextCatalog?.[collection])) throw new Error("The server returned an invalid catalog.");
       ready = true;
       applyCatalog(nextCatalog);
       status.hidden = true;
+      if (add) add.disabled = false;
     } catch (error) {
       if (!page.isConnected || request !== loadNumber) return;
-      ready = false;
-      loadError = error.message === "Unknown action." && isItem
-        ? "The deployed API does not support Items yet. Deploy the updated hokdb-api Edge Function."
-        : `Could not load ${collection}. ${error.message}`;
-      status.textContent = loadError;
+      status.hidden = false;
+      status.textContent = `Could not load ${collection}. ${error.message}`;
       renderGrid();
     }
-    updateFormAvailability();
-  }
-
-  function updateFormAvailability() {
-    const indicator = dialog.querySelector("[data-catalog-form-status]");
-    if (!indicator) return;
-    indicator.textContent = ready ? "" : loadError || `Loading ${collection}…`;
-    indicator.hidden = ready;
-    dialog.querySelector("[data-catalog-retry]").hidden = !loadError;
-    dialog.querySelector('button[type="submit"]').disabled = !ready || saving;
   }
 
   function show(markup) {
@@ -237,7 +222,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
       if (page.isConnected) report(error);
     } finally {
       setBusy(false);
-      updateFormAvailability();
     }
   }
 
@@ -254,7 +238,8 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   }
 
   function edit(hero) {
-    const revision = catalog?.revision;
+    if (!ready) return;
+    const revision = catalog.revision;
     const imageLabel = isItem ? "item icon" : "hero photo";
     show(`${heading(`${hero ? "Edit" : "Add"} ${kind}`)}
       <form class="encyclopedia-form">
@@ -271,13 +256,9 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
         ${itemDetails.map(({ key, label, limit }) => `<label class="field-label">${label}<textarea name="${key}" maxlength="${limit}" rows="2">${escape(hero?.[key] || "")}</textarea></label>`).join("")}`
         : '<datalist id="encyclopedia-skill-slots"><option value="Passive"><option value="Skill 1"><option value="Skill 2"><option value="Skill 3"><option value="Ultimate"></datalist><div data-hero-skills></div><button class="button button-secondary" type="button" data-add-skill>Add skill</button>'}
         <p data-hero-error role="alert" hidden></p>
-        <p data-catalog-form-status role="status" hidden></p>
-        <button class="button button-secondary" type="button" data-catalog-retry hidden>Retry loading ${collection}</button>
         <div class="modal-actions"><button class="button button-secondary" type="button" data-hero-close>Cancel</button><button class="button button-primary" type="submit">Save ${kind}</button></div>
       </form>`);
     const form = dialog.querySelector("form");
-    form.querySelector("[data-catalog-retry]").onclick = load;
-    updateFormAvailability();
     const photoPreview = form.querySelector("[data-hero-photo-preview]");
     const fileInput = form.elements.namedItem("photo");
     fileInput.onchange = () => {
@@ -320,7 +301,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
     }
     form.onsubmit = (event) => {
       event.preventDefault();
-      if (!ready || saving) return;
       const data = new FormData(form);
       const name = data.get("entryName").trim();
       const id = hero?.id || entryId(name);
@@ -335,7 +315,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
         }
         const file = data.get("photo");
         const image = file?.size ? await preparePhoto(file) : undefined;
-        return { id, name, revision: hero ? revision : catalog.revision, ...fields, ...(image ? { image } : {}) };
+        return { id, name, revision, ...fields, ...(image ? { image } : {}) };
       }, () => {
         detail(entries.find((entry) => entry.id === id));
         notify(isItem ? "Item saved." : "Hero saved.");
