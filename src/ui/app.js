@@ -806,10 +806,12 @@ function renderPlayerStats(league) {
     const icon = active ? (direction === "asc" ? "↑" : "↓") : "↕";
     return `<button type="button" class="player-sort-button ${active ? "active" : ""}" data-player-sort="${column.key}" data-numeric="${column.numeric}" aria-label="Sort ${escapeHTML(column.label)} ${direction === "asc" ? "descending" : "ascending"}">${escapeHTML(column.label)} <span>${icon}</span></button>`;
   };
-  const filterRow = columns.map((column) => `<th><input class="player-column-filter" data-player-filter="${column.key}" value="${escapeHTML(playerStatsFilters[column.key] || "")}" placeholder="Filter" aria-label="Filter ${escapeHTML(column.label)}" /></th>`).join("");
+  const columnClass = ({ key }) => key === "team" ? ' class="player-compact-column player-team-column"'
+    : key === "kp" || key === "mvp" || /^multi[1-5]$/.test(key) ? ' class="player-compact-column"' : "";
+  const filterRow = columns.map((column) => `<th${columnClass(column)}><input class="player-column-filter" data-player-filter="${column.key}" value="${escapeHTML(playerStatsFilters[column.key] || "")}" placeholder="Filter" aria-label="Filter ${escapeHTML(column.label)}" /></th>`).join("");
   return `<section class="content-card module-card">
     <div class="section-heading player-stats-heading"><div><h2>Player leaderboard</h2><p id="player-filter-count">${players.length} players</p></div><button type="button" class="button button-secondary" id="clear-player-filters">Clear filters</button></div>
-    <div class="module-table-wrap"><table class="module-table player-module-table"><thead><tr>${columns.map(sortHeader).map((header) => `<th>${header}</th>`).join("")}</tr><tr class="player-filter-row">${filterRow}</tr></thead>
+    <div class="module-table-wrap"><table class="module-table player-module-table"><thead><tr>${columns.map((column) => `<th scope="col"${columnClass(column)}>${sortHeader(column)}</th>`).join("")}</tr><tr class="player-filter-row">${filterRow}</tr></thead>
       <tbody>${players.map((player, index) => {
         const values = columns.map((column) => String(valueFor(player, column.key)));
         const valueAttributes = values.map((value, columnIndex) => ` data-filter-value="${escapeHTML(value.toLowerCase())}" data-filter-column="${columns[columnIndex].key}"`);
@@ -1089,8 +1091,7 @@ function renderAchievements(league) {
 function renderModulePage(page, league = leagueOptions[0]) {
   if (page === "compare" && !leagueOptions.includes(league)) league = "all";
   pageContent.innerHTML = `${renderModuleHeading()}
-    <div class="module-content" id="module-content">${renderModuleContent(page, league)}</div>
-    <footer class="page-footer"><span>© 2026 Level Up Indonesia</span></footer>`;
+    <div class="module-content" id="module-content">${renderModuleContent(page, league)}</div>`;
   pageContent.querySelector("[data-module-league]").value = league;
   pageContent.querySelector("[data-module-league]").addEventListener("change", (event) => {
     renderModulePage(page, event.target.value);
@@ -1171,8 +1172,7 @@ function renderTournamentPage() {
       </form>`;
   pageContent.innerHTML = `<section class="page-heading module-page-heading"><div><p class="eyebrow">EVENT WORKSPACE · SETUP FIRST</p><h1>Tournaments</h1><p class="heading-copy">Set up an event before registering its rosters and entering matches.</p></div></section>
     <section class="content-card module-card"><div class="section-heading"><div><h2>Competition setup</h2><p>1. Create a tournament · 2. Register teams and qualification routes · 3. Add each team’s event roster · 4. Record matches.</p></div><span class="section-tag">EVENT SETUP</span></div>${createForm}</section>
-    <div class="module-content tournament-list">${tournamentCards}</div>
-    <footer class="page-footer"><span>© 2026 Level Up Indonesia</span></footer>`;
+    <div class="module-content tournament-list">${tournamentCards}</div>`;
   bindTournamentControls();
 }
 

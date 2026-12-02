@@ -17,7 +17,7 @@
 
 /* Match the former 125% browser-zoom presentation at the default 100% zoom. */
 @media (min-width: 951px) {
-  :root:has(.app-shell:not([hidden])) { zoom: 1.25; }
+  :root:has(.app-shell:not([hidden])) { --app-zoom: 1.25; zoom: var(--app-zoom); }
 }
 
 * { box-sizing: border-box; }
@@ -25,7 +25,7 @@
 body { margin: 0; min-width: 0; background: #f5f6f2; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
-.app-shell { min-height: 100vh; }
+.app-shell { display: flex; flex-direction: column; min-height: calc(100vh / var(--app-zoom, 1)); min-height: calc(100dvh / var(--app-zoom, 1)); }
 
 .brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; padding: 0 7px 34px; }
 .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px 12px 12px 4px; background: var(--green); color: #fff; font: 800 21px "Manrope", sans-serif; }
@@ -39,7 +39,7 @@ button { cursor: pointer; }
 .text-button { padding: 0; border: 0; color: var(--green); background: transparent; font-size: 10px; font-weight: 700; }
 .text-button span { margin-left: 4px; }
 
-.main-area { min-height: 100vh; margin-left: 248px; }
+.main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; margin-left: 248px; }
 .topbar { height: 63px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.82); }
 .topbar-actions { display: flex; align-items: center; gap: 18px; }
 .icon-button { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: #69746d; background: #fff; font-size: 16px; }
@@ -135,7 +135,7 @@ body.dark-mode .lane-label .lane-icon-fill { color: #f5f1e6; background-image: n
 .table-footer { display: flex; align-items: center; justify-content: space-between; padding: 11px 19px; border-top: 1px solid #eff1ed; color: #8a948c; font-size: 9px; }
 .table-footer strong { color: #59645c; font-weight: 600; }
 .no-results { padding: 24px 19px; color: #89928b; text-align: center; font-size: 10px; }
-.page-footer { display: flex; justify-content: center; padding: 3px 1px; color: #9aa39c; font-size: 9px; text-align: center; }
+.page-footer { display: flex; justify-content: center; margin-top: auto; padding: 3px 1px 12px; color: #9aa39c; font-size: 9px; text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: #18251dcc; }
@@ -680,7 +680,10 @@ body.dark-mode .access-lock { color: var(--dark-accent-text); background: var(--
 .module-table + .module-footnote { border: 0; }
 .player-stats-heading { align-items: center; }
 .player-stats-heading p { margin: 4px 0 0; }
-.player-module-table { min-width: 1780px; }
+.player-module-table { min-width: 1580px; }
+.player-module-table .player-compact-column { width: 70px; padding-inline: 6px; }
+.player-module-table .player-team-column { width: 84px; }
+.player-compact-column .player-column-filter { min-width: 0; height: 25px; padding-inline: 4px; }
 .player-sort-button { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; font-weight: 800; letter-spacing: inherit; white-space: nowrap; }
 .player-sort-button span { color: #9aa59d; font-size: 11px; }
 .player-sort-button.active, .player-sort-button.active span { color: #176f4e; }
