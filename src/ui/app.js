@@ -1752,7 +1752,7 @@ function updateLeagueView() {
     row.hidden = league !== "all" && row.dataset.league !== league;
   });
   updateResults();
-  updateFeaturedMatch(scheduledMatches[0]);
+  updateFeaturedMatch(scheduledMatches.find(isFixtureInProgress) || scheduledMatches[0]);
 }
 
 function renderLiveMatchRows(league) {
@@ -1800,10 +1800,18 @@ function renderLiveMatchRows(league) {
   }
 }
 
+function isFixtureInProgress(match) {
+  return !match.finished && (match.scoreA > 0 || match.scoreB > 0) && !!match.games?.length;
+}
+
 function updateFeaturedMatch(match) {
   const card = document.querySelector("#next-match-card");
   card.hidden = !match;
   if (!match) return;
+  const inProgress = isFixtureInProgress(match);
+  card.classList.toggle("fixture-in-progress", inProgress);
+  card.querySelector(".fixture-status").hidden = !inProgress;
+  card.querySelector(".versus").textContent = inProgress ? `${match.scoreA}–${match.scoreB}` : "VS";
   card.querySelector(".match-format").textContent = `${match.stage.toUpperCase()} · ${match.format}`;
   const teamBlocks = card.querySelectorAll(".team-copy strong");
   teamBlocks[0].textContent = match.teamA;

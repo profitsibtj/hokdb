@@ -79,6 +79,12 @@ h1 { margin-bottom: 5px; color: #202a24; font: 800 27px "Manrope", sans-serif; l
 .team-block small { color: #8a938c; font-size: 9px; }
 .team-block-right { text-align: right; }
 .versus { padding: 6px 9px; border-radius: 5px; color: #89928b; background: #f4f6f3; font-size: 9px; font-weight: 700; }
+.next-match-heading { flex-wrap: wrap; }
+.fixture-status { padding: 4px 7px; border-radius: 5px; color: #226448; background: #e4f2e9; font-size: 9px; letter-spacing: 0; }
+.fixture-in-progress .versus-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; }
+.fixture-in-progress .team-block { min-width: 0; overflow-wrap: anywhere; }
+.fixture-in-progress .versus { color: #176449; background: #e4f2e9; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.dark-mode .fixture-status, body.dark-mode .fixture-in-progress .versus { color: var(--dark-accent-text); background: var(--dark-surface-active); }
 .match-details { display: flex; flex-wrap: wrap; gap: 17px; color: #77827a; font-size: 9px; }
 
 .content-card { overflow: hidden; margin-bottom: 17px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
