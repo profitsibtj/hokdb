@@ -12,6 +12,7 @@ const mapMatchFromDb = (row: any): Match => ({
   scoreB: 0,
   scheduledAt: row.scheduled_at || "",
   liveLink: row.live_link || "",
+  matchNotes: row.match_notes || undefined,
   isPlayoff: !!row.is_playoff,
   games: row.games || [],
 });
@@ -27,6 +28,7 @@ const mapMatchToDb = (data: Match) => ({
   winner: data.winner || null,
   scheduled_at: data.scheduledAt || null,
   live_link: data.liveLink || null,
+  ...(data.matchNotes === undefined ? {} : { match_notes: data.matchNotes || null }),
   is_playoff: !!data.isPlayoff,
   is_finished: !!data.isFinished,
   games: data.games || [],
@@ -52,6 +54,7 @@ const mapScheduleFromDb = (row: any): ScheduleEntry => ({
   format: row.format || "Bo1",
   scheduledAt: row.scheduled_at || "",
   liveLink: row.live_link || "",
+  matchNotes: row.match_notes || undefined,
   isFinished: !!row.is_finished,
 });
 
@@ -63,6 +66,7 @@ const mapScheduleToDb = (data: ScheduleEntry) => ({
   format: data.format || null,
   scheduled_at: data.scheduledAt || null,
   live_link: data.liveLink || null,
+  ...(data.matchNotes === undefined ? {} : { match_notes: data.matchNotes || null }),
   is_finished: !!data.isFinished,
 });
 

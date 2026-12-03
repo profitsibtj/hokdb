@@ -346,9 +346,12 @@ body.dark-mode .ban-side > .ban-notes { color: var(--dark-muted); }
 .pick-kda { grid-area: kda; display: flex; align-items: center; gap: 4px; color: #3b493f; font-size: 11px; text-align: right; white-space: nowrap; }
 .pick-kda b { min-width: 10px; font-weight: 800; text-align: center; }
 .pick-kda i { color: #a0aaa2; font-size: 10px; font-style: normal; font-weight: 500; }
-.pick-extra-stats { grid-area: stats; display: flex; flex-wrap: wrap; gap: 3px 12px; color: #77847a; font-size: 8px; }
-.pick-extra-stats span { white-space: nowrap; }
-.pick-extra-stats b { color: #55635a; font-size: 7px; letter-spacing: .05em; }
+.pick-extra-stats { grid-area: stats; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 9px; color: #77847a; font-size: 9px; font-variant-numeric: tabular-nums; }
+.pick-extra-stats > span { display: grid; gap: 2px; justify-items: start; overflow-wrap: anywhere; }
+.pick-extra-stats b { color: #55635a; font-size: 8px; letter-spacing: .05em; }
+@media (max-width: 500px) {
+  .pick-extra-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .pick-multikills { grid-area: multikills; display: flex; flex-wrap: wrap; gap: 5px; }
 .pick-multikill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px; border-radius: 4px; color: #657269; background: #f0f3ef; font-size: 8px; }
 .pick-multikill span { color: #28734f; font-weight: 900; }
@@ -535,6 +538,17 @@ body.dark-mode .upcoming-label { color: var(--dark-muted); background: var(--dar
 .entry-modal .field-label { gap: 4px; margin-bottom: 8px; }
 .entry-modal .field-label input, .entry-modal .field-label select { height: 34px; border-radius: 5px; }
 .entry-modal .field-row { gap: 9px; }
+.entry-modal .entry-info-row { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.entry-info-row > .field-label, .entry-info-row input, .entry-info-row select { min-width: 0; }
+.entry-modal #entry-match-notes { width: 100%; padding: 7px 10px; resize: vertical; border: 1px solid #e2e7e1; border-radius: 5px; font: inherit; color: #455148; background: #fff; }
+body.dark-mode .entry-modal #entry-match-notes { border-color: var(--dark-border-strong); color: var(--dark-text); background: var(--dark-surface); }
+.match-notes { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #e9eee8; border-radius: 7px; }
+.match-notes h3 { margin: 0 0 5px; font-size: .85rem; }
+.match-notes p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+body.dark-mode .match-notes { border-color: var(--dark-border); }
+@media (max-width: 560px) {
+  .entry-modal .entry-info-row { grid-template-columns: 1fr; gap: 0; }
+}
 .entry-modal .modal-actions { padding-top: 10px; }
 .entry-info-actions[hidden] { display: none; }
 .entry-form-section-heading, .entry-results-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
@@ -553,6 +567,11 @@ body.dark-mode .upcoming-label { color: var(--dark-muted); background: var(--dar
 .entry-game-tabs button { flex: 0 0 auto; padding: 5px 8px; border: 1px solid #e1e8e1; border-radius: 4px; color: #657269; background: #fff; font-size: 9px; font-weight: 700; cursor: pointer; }
 .entry-game-tabs button[aria-selected="true"] { border-color: #9dc5a7; color: #1e704e; background: #edf6ef; }
 .entry-game-panel { padding: 2px 0 0; border: 0; border-radius: 0; background: transparent; }
+.entry-sheet-import { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; margin-bottom: 10px; }
+.entry-sheet-import input { width: min(220px, 100%); padding: 5px 8px; font: inherit; color: inherit; background: transparent; border: 1px solid #dce5dd; border-radius: 4px; }
+.entry-sheet-error { flex-basis: 100%; color: #a63830; margin: 0; }
+body.dark-mode .entry-sheet-import input { border-color: var(--dark-border-strong); }
+body.dark-mode .entry-sheet-error { color: #ffc3ba; }
 .entry-game-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .entry-game-toolbar .field-label { margin-bottom: 7px; }
 .entry-bans-section { margin: 0 0 10px; padding: 9px 0 10px; border-top: 1px solid #e8ece7; border-bottom: 1px solid #e8ece7; }

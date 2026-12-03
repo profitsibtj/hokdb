@@ -64,6 +64,7 @@ type PreviewMatch = {
   dateISO: string;
   time: string;
   streamUrl: string;
+  matchNotes?: string;
   finished: boolean;
   games: PreviewGame[];
 };
@@ -181,6 +182,7 @@ function toMatch(match: PreviewMatch): Match {
     scoreB: 0,
     scheduledAt,
     liveLink: match.streamUrl,
+    matchNotes: match.matchNotes,
     isPlayoff: match.phase === "Playoffs",
     games: match.games.map((game) => toGame(match, game)),
   };
@@ -195,6 +197,7 @@ function toSchedule(match: PreviewMatch): ScheduleEntry {
     format: formatMap[match.format] || "Bo1",
     scheduledAt: gmt7ToIso(match.dateISO, match.time || "00:00"),
     liveLink: match.streamUrl,
+    matchNotes: match.matchNotes,
     isFinished: match.finished,
   };
 }

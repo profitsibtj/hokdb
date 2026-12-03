@@ -134,12 +134,19 @@
         <form id="match-form">
           <div>
             <div class="entry-form-section-heading"><strong>MATCH INFORMATION</strong><span>Teams, schedule, format, and stream.</span></div>
-            <label class="field-label">Tournament<select id="entry-league" required><option value="">Select a tournament</option></select></label>
+            <div class="field-row entry-info-row">
+              <label class="field-label">Tournament<select id="entry-league" required><option value="">Select a tournament</option></select></label>
+              <label class="field-label">Phase<select id="entry-phase"><option>Group Stage</option><option>Playoffs</option></select></label>
+              <label class="field-label">Stage<select id="entry-stage"></select><input id="entry-custom-stage" type="text" maxlength="80" placeholder="Enter custom stage" hidden /></label>
+            </div>
             <div class="field-row"><label class="field-label">Team A<select id="entry-team-a" required><option value="">Select a team</option></select></label><label class="field-label">Team B<select id="entry-team-b" required><option value="">Select a team</option></select></label></div>
-            <div class="field-row"><label class="field-label">Phase<select id="entry-phase"><option>Group Stage</option><option>Playoffs</option></select></label><label class="field-label">Stage<select id="entry-stage"></select><input id="entry-custom-stage" type="text" maxlength="80" placeholder="Enter custom stage" hidden /></label></div>
-            <label class="field-label">Match format<select id="entry-format"><option>BO1</option><option>BO3</option><option selected>BO5</option><option>BO7</option></select></label>
-            <div class="field-row"><label class="field-label">Date<input id="entry-date" type="date" required /></label><label class="field-label">Start time (GMT+7)<input id="entry-time" type="time" required /></label></div>
+            <div class="field-row entry-info-row">
+              <label class="field-label">Match format<select id="entry-format"><option>BO1</option><option>BO3</option><option selected>BO5</option><option>BO7</option></select></label>
+              <label class="field-label">Date<input id="entry-date" type="date" required /></label>
+              <label class="field-label">Start time (GMT+7)<input id="entry-time" type="time" required /></label>
+            </div>
             <label class="field-label">Live stream URL<input id="entry-stream" type="url" placeholder="https://youtube.com/..." /></label>
+            <label class="field-label">Match notes <textarea id="entry-match-notes" rows="2" maxlength="1000" placeholder="Optional notes for the whole match"></textarea></label>
             <div class="modal-actions entry-info-actions"><button type="button" class="button button-secondary close-modal">Cancel</button><button type="button" class="button button-secondary save-schedule-button">Save schedule</button><button type="button" class="button button-primary" id="continue-to-entry">Enter results <span>→</span></button></div>
           </div>
           <div id="entry-step-two" hidden>

@@ -1,4 +1,5 @@
 import { renderEncyclopedia } from "./encyclopedia.js";
+import { importGameSheet } from "./match-sheet.js";
 
 const pageLabels = {
   matches: "Matches",
@@ -288,6 +289,7 @@ function mapDatabaseMatch(row, rosterByTeam) {
     entryTime: getGmt7Parts(scheduledAt)?.time || "",
     time: formatDatabaseDate(scheduledAt, true),
     streamUrl: row.live_link || "",
+    matchNotes: row.match_notes || "",
     status: row.is_finished ? "Completed" : "Scheduled",
     finished: !!row.is_finished,
     globalBanPick: false,
@@ -323,6 +325,7 @@ function mapDatabaseSchedule(row) {
     entryTime: getGmt7Parts(scheduledAt)?.time || "",
     time: formatDatabaseDate(scheduledAt, true),
     streamUrl: row.live_link || "",
+    matchNotes: row.match_notes || "",
     status: "Scheduled",
     finished: false,
     games: [],
@@ -1842,6 +1845,7 @@ function openModal(matchId = "") {
     document.querySelector("#entry-date").value = match.dateISO || toDateInputValue(match.date);
     document.querySelector("#entry-time").value = match.entryTime || toTimeInputValue(match.time || match.date);
     document.querySelector("#entry-stream").value = match.streamUrl || "";
+    document.querySelector("#entry-match-notes").value = match.matchNotes || "";
     entryGameDrafts = (match.games || []).map((game) => ({
       winner: game.winner || "",
       duration: game.duration === "—" ? "" : game.duration,
@@ -2166,6 +2170,12 @@ function renderEntryGamePanel() {
     `<label>${escapeHTML(objective)}<input type="number" min="0" max="99" data-entry-side="${side}" data-entry-objective="${escapeHTML(objective)}" value="${game[`objectives${side}`][objective] || 0}" /></label>`
   ).join("")}</div>`;
   document.querySelector("#entry-game-panel").innerHTML = `
+    <div class="entry-sheet-import">
+      <button type="button" class="button button-secondary" data-import-entry-sheet>Paste Excel · Game ${currentEntryGame}</button>
+      <small>Copy the headers and 10 player rows for this game.</small>
+      <input data-entry-sheet-fallback type="text" autocomplete="off" aria-label="Paste copied Excel range" placeholder="Press Ctrl+V to paste here" hidden>
+      <p class="entry-sheet-error" data-entry-sheet-error role="alert" hidden></p>
+    </div>
     <div class="entry-game-toolbar">
       <label class="field-label">Game winner<select data-entry-field="winner">${winnerOptions}</select></label>
       <label class="field-label">Duration<input data-entry-field="duration" value="${escapeHTML(game.duration)}" placeholder="e.g. 18:42" /></label>
@@ -2228,6 +2238,7 @@ function buildEntryPreviewMatch() {
   const rawDate = document.querySelector("#match-form input[type='date']").value;
   const stage = getEntryStageValue() || document.querySelector("#entry-phase").value;
   const phase = document.querySelector("#entry-phase").value === "Playoffs" || isPlayoffStage(stage) ? "Playoffs" : "Group Stage";
+  const matchNotes = document.querySelector("#entry-match-notes").value.trim();
   return {
     league: document.querySelector("#entry-league").value,
     teamA, teamB, scoreA, scoreB,
@@ -2236,6 +2247,7 @@ function buildEntryPreviewMatch() {
     stage,
     time: document.querySelector("#entry-time").value,
     streamUrl: document.querySelector("#entry-stream").value.trim(),
+    matchNotes: matchNotes || (matchDetails[editingMatchId]?.matchNotes ? "" : undefined),
     globalBanPick: tournamentSettings[document.querySelector("#entry-league").value]?.globalBanPick || false,
     dateISO: rawDate,
     finished: isCompleted,
@@ -2365,6 +2377,7 @@ function renderMatchDetails() {
       <div class="detail-team"><strong>${escapeHTML(match.teamB)}</strong><small>${hasResult ? (match.scoreB > match.scoreA ? "WIN" : "LOSE") : "TEAM B"}</small></div>
     </div>
     <div class="detail-meta"><span>${escapeHTML(match.league)}</span><span>${escapeHTML(match.phase || "Stage")}: ${escapeHTML(match.stage)}</span><span>${escapeHTML(getMatchLocalDate(match))}${getMatchLocalTime(match) ? ` · ${escapeHTML(getMatchLocalTime(match))}` : ""}</span>${match.globalBanPick || tournamentSettings[match.league]?.globalBanPick ? "<span>GLOBAL BAN & PICK</span>" : ""}${match.streamUrl ? `<a class="stream-play-link" href="${escapeHTML(match.streamUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open stream or replay" title="Open stream or replay"></a>` : ""}${canEdit ? `<button type="button" class="button button-secondary edit-match-button" data-edit-match="${escapeHTML(currentDetailMatchId)}">Edit match</button><button type="button" class="danger-button delete-match-button" data-delete-match="${escapeHTML(currentDetailMatchId)}">Delete match</button>` : ""}</div>
+    ${match.matchNotes ? `<section class="match-notes"><h3>Match notes</h3><p>${escapeHTML(match.matchNotes)}</p></section>` : ""}
     ${gamesMarkup}`;
 }
 
@@ -2432,6 +2445,11 @@ function parseEntryPaste(text) {
 }
 
 document.querySelector("#entry-game-panel").addEventListener("paste", (event) => {
+  if (event.target.closest("[data-entry-sheet-fallback], [data-import-entry-sheet]")) {
+    event.preventDefault();
+    applyEntrySheet(event.currentTarget, event.clipboardData?.getData("text/plain") || "");
+    return;
+  }
   const target = event.target.closest(".entry-stats-table input, .entry-stats-table select, .entry-ban-selects input, .entry-objective-team input");
   if (!target) return;
   const clipboardText = event.clipboardData?.getData("text/plain") || "";
@@ -2543,7 +2561,62 @@ document.querySelector("#entry-game-panel").addEventListener("change", (event) =
     }));
   }
 });
-document.querySelector("#entry-game-panel").addEventListener("click", (event) => {
+function applyEntrySheet(panel, text) {
+  const error = panel.querySelector("[data-entry-sheet-error]");
+  const button = panel.querySelector("[data-import-entry-sheet]");
+  if (!text.trim()) {
+    error.textContent = "Copy the Excel headers and player rows first.";
+    error.hidden = false;
+    return;
+  }
+  try {
+    const tournament = document.querySelector("#entry-league").value;
+    const { teamA, teamB } = selectedTeamNames();
+    const teams = Object.fromEntries([["A", teamA], ["B", teamB]].map(([side, name]) => {
+      const roster = getTeamRoster(tournament, name);
+      return [side, {
+        name, roster, aliases: [name, getTeamAbbreviation(tournament, name)],
+        rosterNames: new Set(roster.map((member) => normalizedEntryName(member.name).replace(/\s+/g, " ").toUpperCase())),
+      }];
+    }));
+    const index = currentEntryGame - 1;
+    entryGameDrafts[index] = importGameSheet(text, {
+      teams, game: entryGameDrafts[index],
+      matchPlayer: (side, name, lane) => matchRosterName(teams[side].roster, name, lane),
+    });
+    renderEntryGamePanel();
+    updateEntrySeriesScore();
+    panel.querySelector("[data-import-entry-sheet]")?.focus({ preventScroll: true });
+    showToast(`Game ${currentEntryGame} filled. Review it, then save the results.`);
+  } catch (failure) {
+    error.textContent = failure.message;
+    error.hidden = false;
+    button.focus({ preventScroll: true });
+  }
+}
+
+document.querySelector("#entry-game-panel").addEventListener("click", async (event) => {
+  const importButton = event.target.closest("[data-import-entry-sheet]");
+  if (importButton) {
+    const panel = event.currentTarget;
+    const fallback = panel.querySelector("[data-entry-sheet-fallback]");
+    const gameAtClick = currentEntryGame;
+    importButton.disabled = true;
+    let text;
+    try {
+      text = await navigator.clipboard.readText();
+    } catch {
+      if (importButton.isConnected) {
+        fallback.hidden = false;
+        fallback.focus();
+      }
+      return;
+    } finally {
+      importButton.disabled = false;
+    }
+    if (gameAtClick === currentEntryGame && importButton.isConnected && !modal.hidden) applyEntrySheet(panel, text);
+    return;
+  }
   const blueSideButton = event.target.closest("[data-blue-side]");
   if (blueSideButton) {
     entryGameDrafts[currentEntryGame - 1].blueSide = blueSideButton.dataset.blueSide;

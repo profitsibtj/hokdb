@@ -53,6 +53,7 @@ export interface Match {
   winner?: string;
   scheduledAt?: string;
   liveLink?: string;
+  matchNotes?: string;
   isFinished?: boolean;
   games: Game[];
 }
@@ -78,6 +79,7 @@ export interface ScheduleEntry {
   format?: MatchFormat;
   scheduledAt: string;
   liveLink?: string;
+  matchNotes?: string;
   isFinished?: boolean;
 }
 
