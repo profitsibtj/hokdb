@@ -46,6 +46,8 @@ type PreviewGame = {
   blueSide: "A" | "B";
   bansA: string[];
   bansB: string[];
+  banNotesA?: string;
+  banNotesB?: string;
   objectivesA: Record<string, number>;
   objectivesB: Record<string, number>;
   playersA: PreviewPlayer[];
@@ -158,6 +160,8 @@ function toGame(match: PreviewMatch, game: PreviewGame): Game {
     blueSide: game.blueSide,
     bansA: game.bansA,
     bansB: game.bansB,
+    banNotesA: game.banNotesA,
+    banNotesB: game.banNotesB,
     objectivesA: toObjectives(game.objectivesA),
     objectivesB: toObjectives(game.objectivesB),
     teamAPlayers: playerStats(game.playersA),
@@ -235,7 +239,7 @@ const productionAdapter = {
     await saveSchedule(match, scheduleId);
   },
   saveMatch: async (previewMatch: PreviewMatch, id?: string) => {
-    if (!previewMatch.finished) throw new Error("Only completed matches can be saved as results.");
+    if (!previewMatch.games.length) throw new Error("Add at least one game result before saving.");
     const existingMatches = await clientDb.getMatches();
     const matchIdFromKey = id?.startsWith("db-match-") ? id.slice("db-match-".length) : undefined;
     const existing = matchIdFromKey
@@ -262,9 +266,10 @@ const productionAdapter = {
           || (schedule.teamA === existing.teamB && schedule.teamB === existing.teamA);
         return schedule.league === existing.league
           && sameTeams
+          && schedule.matchCode === existing.stage
           && isoToGmt7Parts(schedule.scheduledAt)?.date === isoToGmt7Parts(existing.scheduledAt || "")?.date;
       });
-    await saveSchedule(previewMatch, oldSchedule?.id);
+    if (oldSchedule?.id) await saveSchedule(previewMatch, oldSchedule.id);
   },
   deleteMatch: async (id: string) => {
     if (id.startsWith("db-schedule-")) {

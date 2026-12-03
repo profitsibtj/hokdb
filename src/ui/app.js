@@ -203,15 +203,29 @@ function isPlayoffStage(stage) {
   return /\b(play[\s-]?ins?|playoffs?|upper bracket|lower bracket|quarter ?finals?|semi ?finals?|grand final)\b/i.test(String(stage || ""));
 }
 
+function normalizedEntryName(value) {
+  return String(value ?? "").normalize("NFKC").trim().toLowerCase();
+}
+
+function matchRosterName(roster, name, lane) {
+  const normalized = normalizedEntryName(name);
+  if (!normalized) return undefined;
+  const matches = roster.filter((member) => playerRoles.includes(member.role) && normalizedEntryName(member.name) === normalized);
+  const laneMatches = matches.filter((member) => canPlayLane(member, lane));
+  const candidates = laneMatches.length ? laneMatches : matches;
+  const exactMatches = candidates.filter((member) => member.name === String(name).trim());
+  return exactMatches.length === 1 ? exactMatches[0] : candidates.length === 1 ? candidates[0] : undefined;
+}
+
 function mapDatabaseGame(rawGame, match, index, rosterByTeam) {
   const game = typeof rawGame === "string" ? JSON.parse(rawGame) : rawGame;
   const gameWinner = game.winner === "A" ? match.teamA : game.winner === "B" ? match.teamB : game.winner || "";
   const mapPlayers = (entries, side) => (Array.isArray(entries) ? entries : []).map((player, playerIndex) => {
-    const rosterMember = rosterByTeam.get(rosterKey(match.league, side === "A" ? match.teamA : match.teamB))
-      ?.find((member) => member.name === player.playerName);
+    const roster = rosterByTeam.get(rosterKey(match.league, side === "A" ? match.teamA : match.teamB)) || [];
+    const rosterMember = matchRosterName(roster, player.playerName, player.position || lanes[playerIndex]);
     return {
       playerId: rosterMember?.id || "",
-      player: player.playerName || "Unknown player",
+      player: rosterMember?.name || player.playerName || "Unknown player",
       lane: player.position || lanes[playerIndex],
       hero: player.hero || "—",
       kills: Number(player.kills) || 0,
@@ -248,6 +262,8 @@ function mapDatabaseGame(rawGame, match, index, rosterByTeam) {
     blueSide: game.blueSide || "A",
     bansA: Array.isArray(game.bansA) ? game.bansA : [],
     bansB: Array.isArray(game.bansB) ? game.bansB : [],
+    banNotesA: typeof game.banNotesA === "string" ? game.banNotesA : "",
+    banNotesB: typeof game.banNotesB === "string" ? game.banNotesB : "",
     objectivesA: objectives(game.objectivesA),
     objectivesB: objectives(game.objectivesB),
     playersA: mapPlayers(game.teamAPlayers, "A"),
@@ -280,6 +296,7 @@ function mapDatabaseMatch(row, rosterByTeam) {
   const games = Array.isArray(row.games) ? row.games : typeof row.games === "string" ? JSON.parse(row.games) : [];
   match.games = games.map((game, index) => mapDatabaseGame(game, match, index, rosterByTeam));
   if (match.games.length) {
+    if (!match.finished) match.status = "In progress";
     match.scoreA = match.games.filter((game) => game.winner === match.teamA).length;
     match.scoreB = match.games.filter((game) => game.winner === match.teamB).length;
   }
@@ -475,7 +492,7 @@ export function configureProduction(adapter) {
   document.querySelector("#access-gate .access-panel > p:not(.eyebrow)").textContent = "Enter the viewer password to browse match results, drafts, and team stats.";
   document.querySelector("#access-password").focus();
   document.querySelector("#continue-to-entry").textContent = "Enter results →";
-  document.querySelector("#save-match-button").textContent = "Save completed match →";
+  document.querySelector("#save-match-button").textContent = "Save game results";
   restoreProductionSession();
 }
 
@@ -1798,7 +1815,7 @@ function updateEntryPrimaryAction() {
   continueButton.innerHTML = editingMatchId && entryGameDrafts.length
     ? 'Edit game results <span>→</span>'
     : 'Enter results <span>→</span>';
-  document.querySelector("#save-match-button").textContent = editingMatchId ? "Save match changes" : "Save completed match";
+  document.querySelector("#save-match-button").textContent = "Save game results";
 }
 
 function openModal(matchId = "") {
@@ -1831,10 +1848,12 @@ function openModal(matchId = "") {
       blueSide: game.blueSide || "A",
       bansA: [...(game.bansA || [])],
       bansB: [...(game.bansB || [])],
+      banNotesA: game.banNotesA || "",
+      banNotesB: game.banNotesB || "",
       objectivesA: { Tyrant: 0, "Shadow Tyrant": 0, Tempest: 0, Overlord: 0, "Shadow Overlord": 0, Towers: 0, ...(game.objectivesA || {}) },
       objectivesB: { Tyrant: 0, "Shadow Tyrant": 0, Tempest: 0, Overlord: 0, "Shadow Overlord": 0, Towers: 0, ...(game.objectivesB || {}) },
-      picksA: game.playersA.map((player) => ({ ...player, playerId: player.playerId || getTeamRoster(match.league, match.teamA).find((member) => member.name === player.player && canPlayLane(member, player.lane))?.id || "", multiKills: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, ...(player.multiKills || {}) } })),
-      picksB: game.playersB.map((player) => ({ ...player, playerId: player.playerId || getTeamRoster(match.league, match.teamB).find((member) => member.name === player.player && canPlayLane(member, player.lane))?.id || "", multiKills: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, ...(player.multiKills || {}) } })),
+      picksA: game.playersA.map((pick) => ({ ...pick, multiKills: { ...pick.multiKills } })),
+      picksB: game.playersB.map((pick) => ({ ...pick, multiKills: { ...pick.multiKills } })),
     }));
     document.querySelector("#modal-title").textContent = "Edit match";
     updateEntryPrimaryAction();
@@ -2011,6 +2030,8 @@ function createBlankEntryGame(index) {
     blueSide: index % 2 === 0 ? "A" : "B",
     bansA: ["", "", "", ""],
     bansB: ["", "", "", ""],
+    banNotesA: "",
+    banNotesB: "",
     objectivesA: { Tyrant: 0, "Shadow Tyrant": 0, Tempest: 0, Overlord: 0, "Shadow Overlord": 0, Towers: 0 },
     objectivesB: { Tyrant: 0, "Shadow Tyrant": 0, Tempest: 0, Overlord: 0, "Shadow Overlord": 0, Towers: 0 },
     picksA: createPicks(rosterA),
@@ -2070,8 +2091,8 @@ async function saveEntrySchedule(button) {
     showToast("Choose two different teams.");
     return;
   }
-  if (entrySeriesHasWinner()) {
-    showToast("This match already has a series winner. Use Save match changes to record it as completed.");
+  if (entryGameDrafts.some((game) => game.winner) || matchDetails[editingMatchId]?.games.length) {
+    showToast("Use Save game results to keep the recorded games and update the schedule.");
     return;
   }
   button.disabled = true;
@@ -2138,7 +2159,7 @@ function renderEntryGamePanel() {
   const renderBans = (side, team) => `<div class="entry-ban-team"><strong>${escapeHTML(team)}</strong><div class="entry-ban-selects">${Array.from({ length: 4 }, (_, index) => {
     const selectedHero = game[`bans${side}`][index] || "";
     return `<label><span>Ban ${index + 1}</span><input list="entry-hero-options" autocomplete="off" placeholder="Type hero" value="${escapeHTML(selectedHero)}" data-entry-side="${side}" data-entry-ban-index="${index}" aria-label="${escapeHTML(team)} banned hero ${index + 1}" /></label>`;
-  }).join("")}</div></div>`;
+  }).join("")}</div><label class="field-label">Ban notes <input maxlength="250" value="${escapeHTML(game[`banNotes${side}`] || "")}" data-entry-ban-notes data-entry-side="${side}" placeholder="e.g. Ban skipped or penalty" aria-label="${escapeHTML(team)} ban notes" /></label></div>`;
   const heroDatalist = `<datalist id="entry-hero-options">${heroOptions.map((hero) => `<option value="${escapeHTML(hero)}"></option>`).join("")}</datalist>`;
   const objectives = ["Tyrant", "Shadow Tyrant", "Tempest", "Overlord", "Shadow Overlord", "Towers"];
   const renderObjectives = (side, team) => `<div class="entry-objective-team"><strong>${escapeHTML(team)}</strong>${objectives.map((objective) =>
@@ -2151,7 +2172,7 @@ function renderEntryGamePanel() {
     </div>
     ${sidePicker}
     ${heroDatalist}
-    <section class="entry-bans-section"><div class="entry-bans-heading"><strong>BANNED HEROES</strong><span>Type or choose four banned heroes for each team.</span></div><div class="entry-bans-grid">${renderBans("A", teamA)}${renderBans("B", teamB)}</div></section>
+    <section class="entry-bans-section"><div class="entry-bans-heading"><strong>BANNED HEROES</strong><span>Paste a column or row of bans for one team. Leave unused slots blank.</span></div><div class="entry-bans-grid">${renderBans("A", teamA)}${renderBans("B", teamB)}</div></section>
     <p class="input-helper">Edit each cell directly, or paste tab-separated rows from a spreadsheet. KP is recalculated automatically and skipped during paste.${tournamentSettings[document.querySelector("#entry-league").value]?.globalBanPick ? " Global Ban & Pick prevents each team from reusing its own earlier picks in this series." : ""}</p>
     ${renderPlayerTable("A", teamA)}${renderPlayerTable("B", teamB)}
     <section class="entry-objectives"><div class="entry-objective-heading"><strong>OBJECTIVES TAKEN</strong><span>Enter counts directly or paste spreadsheet rows.</span></div>
@@ -2167,9 +2188,9 @@ function updateEntrySeriesScore() {
   document.querySelector("#entry-score-label-b").textContent = teamB;
   document.querySelector("#entry-score-a").value = scoreA;
   document.querySelector("#entry-score-b").value = scoreB;
-  const winnerText = scoreA === scoreB
-    ? "Select game winners to calculate the series result"
-    : `${scoreA > scoreB ? teamA : teamB} leads ${Math.max(scoreA, scoreB)}-${Math.min(scoreA, scoreB)}`;
+  const winnerText = !(scoreA || scoreB) ? "Select game winners to record results"
+    : scoreA === scoreB ? `Series tied ${scoreA}–${scoreB}`
+    : `${scoreA > scoreB ? teamA : teamB} ${entrySeriesHasWinner() ? "wins" : "leads"} ${Math.max(scoreA, scoreB)}–${Math.min(scoreA, scoreB)}`;
   document.querySelector("#entry-series-winner").textContent = winnerText;
 }
 
@@ -2185,7 +2206,7 @@ function entrySeriesHasWinner() {
 function buildEntryPreviewMatch() {
   const { teamA, teamB } = selectedTeamNames();
   const isCompleted = entrySeriesHasWinner();
-  const games = isCompleted ? entryGameDrafts
+  const games = entryGameDrafts
     .map((draft, index) => ({ draft, index }))
     .filter(({ draft }) => draft.winner)
     .map(({ draft, index }) => ({
@@ -2193,13 +2214,15 @@ function buildEntryPreviewMatch() {
       winner: draft.winner,
       duration: draft.duration || "—",
       blueSide: draft.blueSide,
-      bansA: draft.bansA.slice(0, 4).map((hero) => String(hero || "").trim()).filter(Boolean),
-      bansB: draft.bansB.slice(0, 4).map((hero) => String(hero || "").trim()).filter(Boolean),
+      bansA: Array.from({ length: 4 }, (_, slot) => (draft.bansA[slot] || "").trim()),
+      bansB: Array.from({ length: 4 }, (_, slot) => (draft.bansB[slot] || "").trim()),
+      banNotesA: draft.banNotesA.trim(),
+      banNotesB: draft.banNotesB.trim(),
       objectivesA: draft.objectivesA,
       objectivesB: draft.objectivesB,
       playersA: draft.picksA.map((player) => ({ ...player, multiKills: { ...player.multiKills }, kills: player.kills, deaths: player.deaths, assists: player.assists })),
       playersB: draft.picksB.map((player) => ({ ...player, multiKills: { ...player.multiKills }, kills: player.kills, deaths: player.deaths, assists: player.assists }))
-    })) : [];
+    }));
   const scoreA = games.filter((game) => game.winner === teamA).length;
   const scoreB = games.filter((game) => game.winner === teamB).length;
   const rawDate = document.querySelector("#match-form input[type='date']").value;
@@ -2207,7 +2230,7 @@ function buildEntryPreviewMatch() {
   const phase = document.querySelector("#entry-phase").value === "Playoffs" || isPlayoffStage(stage) ? "Playoffs" : "Group Stage";
   return {
     league: document.querySelector("#entry-league").value,
-    teamA, teamB, scoreA: isCompleted ? scoreA : null, scoreB: isCompleted ? scoreB : null,
+    teamA, teamB, scoreA, scoreB,
     format: document.querySelector("#entry-format").value,
     phase,
     stage,
@@ -2281,14 +2304,18 @@ function renderGameHeader(match, game, seriesScore) {
 }
 
 function renderBroadcastGame(match, game, seriesScore) {
+  const renderBanSide = (side) => {
+    const bans = game[`bans${side}`].filter(Boolean);
+    const notes = game[`banNotes${side}`];
+    return `<div class="ban-side"><b>${escapeHTML(match[`team${side}`])}</b>${bans.length ? bans.map((hero) => `<i>${escapeHTML(hero)}</i>`).join("") : "<i>No bans recorded</i>"}${notes ? `<small class="ban-notes">${escapeHTML(notes)}</small>` : ""}</div>`;
+  };
   return `<article class="game-card">
     ${renderGameHeader(match, game, seriesScore)}
     <div class="game-details" id="game-detail-${game.gameNumber}" ${collapsedGames.has(game.gameNumber) ? "hidden" : ""}>
       <section class="game-bans-section">
         <span class="game-section-label">BANNED HEROES</span>
         <div class="game-bans">
-          <div class="ban-side"><b>${escapeHTML(match.teamA)}</b>${game.bansA.map((hero) => `<i>${escapeHTML(hero)}</i>`).join("")}</div>
-          <div class="ban-side"><b>${escapeHTML(match.teamB)}</b>${game.bansB.map((hero) => `<i>${escapeHTML(hero)}</i>`).join("")}</div>
+          ${renderBanSide("A")}${renderBanSide("B")}
         </div>
       </section>
       <footer class="game-footer">
@@ -2324,16 +2351,17 @@ function renderMatchDetails() {
   const match = matchDetails[currentDetailMatchId];
   if (!match) return;
   const hasResult = match.finished && Number.isInteger(match.scoreA) && Number.isInteger(match.scoreB);
+  const hasGames = match.games.length > 0;
   detailModal.querySelector(".eyebrow").textContent = "MATCH BREAKDOWN";
   const canEdit = !!productionDatabaseAdapter?.canWrite;
-  const gamesMarkup = hasResult
+  const gamesMarkup = hasGames
     ? renderGameList(match)
     : `<div class="detail-empty">This match has not started yet. Game scores, drafts, and player stats will appear here after the result is recorded.</div>`;
   document.querySelector("#detail-title").textContent = `${match.teamA} vs ${match.teamB}`;
   document.querySelector("#detail-content").innerHTML = `
     <div class="detail-summary">
       <div class="detail-team"><strong>${escapeHTML(match.teamA)}</strong><small>${hasResult ? (match.scoreA > match.scoreB ? "WIN" : "LOSE") : "TEAM A"}</small></div>
-      <div class="detail-score"><div class="detail-score-main">${hasResult ? `<strong>${match.scoreA}</strong><span>:</span><strong>${match.scoreB}</strong>` : `<span class="upcoming-label">VS</span>`}</div><small class="match-status">${escapeHTML(match.status || (match.finished ? "Completed" : "Scheduled"))}</small></div>
+      <div class="detail-score"><div class="detail-score-main">${hasResult || hasGames ? `<strong>${match.scoreA}</strong><span>:</span><strong>${match.scoreB}</strong>` : `<span class="upcoming-label">VS</span>`}</div><small class="match-status">${escapeHTML(match.status || (match.finished ? "Completed" : "Scheduled"))}</small></div>
       <div class="detail-team"><strong>${escapeHTML(match.teamB)}</strong><small>${hasResult ? (match.scoreB > match.scoreA ? "WIN" : "LOSE") : "TEAM B"}</small></div>
     </div>
     <div class="detail-meta"><span>${escapeHTML(match.league)}</span><span>${escapeHTML(match.phase || "Stage")}: ${escapeHTML(match.stage)}</span><span>${escapeHTML(getMatchLocalDate(match))}${getMatchLocalTime(match) ? ` · ${escapeHTML(getMatchLocalTime(match))}` : ""}</span>${match.globalBanPick || tournamentSettings[match.league]?.globalBanPick ? "<span>GLOBAL BAN & PICK</span>" : ""}${match.streamUrl ? `<a class="stream-play-link" href="${escapeHTML(match.streamUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open stream or replay" title="Open stream or replay"></a>` : ""}${canEdit ? `<button type="button" class="button button-secondary edit-match-button" data-edit-match="${escapeHTML(currentDetailMatchId)}">Edit match</button><button type="button" class="danger-button delete-match-button" data-delete-match="${escapeHTML(currentDetailMatchId)}">Delete match</button>` : ""}</div>
@@ -2398,14 +2426,18 @@ document.querySelector("#entry-game-tabs").addEventListener("click", (event) => 
   renderEntryGameTabs();
   renderEntryGamePanel();
 });
+function parseEntryPaste(text) {
+  const rows = text.replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
+  return rows.map((row) => row.split("\t"));
+}
+
 document.querySelector("#entry-game-panel").addEventListener("paste", (event) => {
   const target = event.target.closest(".entry-stats-table input, .entry-stats-table select, .entry-ban-selects input, .entry-objective-team input");
   if (!target) return;
   const clipboardText = event.clipboardData?.getData("text/plain") || "";
   if (!clipboardText.includes("\t") && !/[\r\n]/.test(clipboardText)) return;
-  const pastedRows = clipboardText.replace(/\r/g, "").split("\n");
-  if (pastedRows.at(-1) === "") pastedRows.pop();
-  const values = pastedRows.map((row) => row.split("\t"));
+  const rows = parseEntryPaste(clipboardText);
+  const values = target.dataset.entryBanIndex !== undefined ? [rows.flat()] : rows;
   let editorRows;
   let startRowIndex;
   let startColumnIndex;
@@ -2416,16 +2448,16 @@ document.querySelector("#entry-game-panel").addEventListener("paste", (event) =>
     );
     const targetRow = target.closest("tr");
     startRowIndex = [...table.querySelectorAll("tbody tr")].indexOf(targetRow);
-    startColumnIndex = editorRows[startRowIndex].indexOf(target);
+    startColumnIndex = editorRows[startRowIndex]?.indexOf(target) ?? -1;
   } else {
     const isObjective = !!target.closest(".entry-objective-team");
-    const section = target.closest(isObjective ? ".entry-objectives" : ".entry-bans-grid");
+    const section = target.closest(isObjective ? ".entry-objectives" : ".entry-ban-team");
     const rowSelector = isObjective ? ".entry-objective-team" : ".entry-ban-selects";
     const editorGroups = [...section.querySelectorAll(rowSelector)];
     editorRows = editorGroups.map((group) => [...group.querySelectorAll("input")]);
     const targetGroup = target.closest(rowSelector);
     startRowIndex = editorGroups.indexOf(targetGroup);
-    startColumnIndex = editorRows[startRowIndex].indexOf(target);
+    startColumnIndex = editorRows[startRowIndex]?.indexOf(target) ?? -1;
   }
   if (startRowIndex < 0 || startColumnIndex < 0) return;
   event.preventDefault();
@@ -2466,6 +2498,10 @@ document.querySelector("#entry-game-panel").addEventListener("input", (event) =>
     game[`bans${input.dataset.entrySide}`][Number(input.dataset.entryBanIndex)] = input.value;
     return;
   }
+  if (input.dataset.entryBanNotes !== undefined) {
+    game[`banNotes${input.dataset.entrySide}`] = input.value;
+    return;
+  }
   if (input.dataset.entryPick) {
     const side = input.dataset.entrySide;
     const laneIndex = Number(input.dataset.entryLane);
@@ -2473,9 +2509,8 @@ document.querySelector("#entry-game-panel").addEventListener("input", (event) =>
     if (input.dataset.entryPick === "player") {
       const team = selectedTeamNames()[side === "A" ? "teamA" : "teamB"];
       const typedName = input.value.trim();
-      const rosterMember = getTeamRoster(document.querySelector("#entry-league").value, team)
-        .find((member) => canPlayLane(member, pick.lane) && member.name.toLowerCase() === typedName.toLowerCase());
-      pick.player = input.value;
+      const rosterMember = matchRosterName(getTeamRoster(document.querySelector("#entry-league").value, team), typedName, pick.lane);
+      pick.player = rosterMember?.name || typedName;
       pick.playerId = rosterMember?.id || "";
     } else {
       pick[input.dataset.entryPick] = input.type === "number" ? Number(input.value) : input.value;
@@ -2496,6 +2531,10 @@ document.querySelector("#entry-game-panel").addEventListener("input", (event) =>
   }
 });
 document.querySelector("#entry-game-panel").addEventListener("change", (event) => {
+  if (event.target.dataset.entryPick === "player") {
+    const { entrySide, entryLane } = event.target.dataset;
+    event.target.value = entryGameDrafts[currentEntryGame - 1][`picks${entrySide}`][Number(entryLane)].player;
+  }
   if (event.target.dataset.entryField === "winner") updateEntrySeriesScore();
   if (event.target.dataset.entryAward && event.target.checked) {
     const { entrySide, entryLane, entryAward } = event.target.dataset;
@@ -2658,6 +2697,14 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
   event.preventDefault();
   syncEntryGameDraftCount();
   const previewMatch = buildEntryPreviewMatch();
+  if (!previewMatch.games.length) {
+    showToast("Select the winner of at least one game before saving.");
+    return;
+  }
+  if (previewMatch.games.some((game, index) => game.gameNumber !== index + 1)) {
+    showToast("Record games in order. Add the missing earlier game result first.");
+    return;
+  }
   if (previewMatch.streamUrl && !/^https?:\/\//i.test(previewMatch.streamUrl)) {
     showToast("Use an http or https link for the live stream.");
     return;
@@ -2684,9 +2731,9 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
   for (const game of previewMatch.games) {
     for (const side of ["A", "B"]) {
       const team = side === "A" ? previewMatch.teamA : previewMatch.teamB;
-      const bans = game[`bans${side}`];
-      if (bans.length !== 4 || new Set(bans).size !== 4) {
-        showToast(`Choose four different banned heroes for ${team} in Game ${game.gameNumber}.`);
+      const bans = game[`bans${side}`].map(normalizedEntryName).filter(Boolean);
+      if (new Set(bans).size !== bans.length) {
+        showToast(`Remove duplicate bans for ${team} in Game ${game.gameNumber}.`);
         return;
       }
     }
@@ -2697,7 +2744,7 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
   }
   for (const game of previewMatch.games) {
     for (const side of ["A", "B"]) {
-      const players = game[`players${side}`].map((player) => player.player.trim().toLowerCase());
+      const players = game[`players${side}`].map((player) => normalizedEntryName(player.player));
       if (new Set(players).size !== players.length) {
         const team = side === "A" ? previewMatch.teamA : previewMatch.teamB;
         showToast(`${team} cannot use the same player in more than one role in Game ${game.gameNumber}.`);
@@ -2705,15 +2752,7 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
       }
     }
   }
-  if (!previewMatch.games.length || previewMatch.scoreA === previewMatch.scoreB) {
-    showToast("Choose game winners that produce a series winner.");
-    return;
-  }
   const requiredWins = Math.floor(entryGameDrafts.length / 2) + 1;
-  if (Math.max(previewMatch.scoreA, previewMatch.scoreB) < requiredWins) {
-    showToast(`Select results until one team wins ${requiredWins} games.`);
-    return;
-  }
   let winsA = 0;
   let winsB = 0;
   let seriesDecidedAt = -1;
@@ -2723,7 +2762,7 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
     if (game.winner === previewMatch.teamB) winsB += 1;
     if (Math.max(winsA, winsB) === requiredWins) seriesDecidedAt = index;
   });
-  if (seriesDecidedAt < entryGameDrafts.length - 1 && entryGameDrafts.slice(seriesDecidedAt + 1).some((game) => game.winner)) {
+  if (seriesDecidedAt !== -1 && entryGameDrafts.slice(seriesDecidedAt + 1).some((game) => game.winner)) {
     showToast("Remove game results after the series is decided.");
     return;
   }
@@ -2732,7 +2771,7 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
   try {
     await productionDatabaseAdapter.saveMatch(previewMatch, editingMatchId);
     closeModal();
-    await finishDatabaseWrite("Match result and game stats saved to Supabase.");
+    await finishDatabaseWrite(previewMatch.finished ? "Series result and game stats saved." : "Game results saved. The series is still in progress.");
   } catch (error) {
     showToast(`Match was not saved: ${error.message}`);
   } finally {

@@ -30,6 +30,8 @@ export interface Game {
   winner: Side | null;
   bansA: string[];
   bansB: string[];
+  banNotesA?: string;
+  banNotesB?: string;
   teamAPlayers: GamePlayerStats[];
   teamBPlayers: GamePlayerStats[];
   blueSide?: Side;
