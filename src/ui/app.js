@@ -1639,14 +1639,13 @@ function bindMatchPage() {
     syncResultLeagueOptions();
     updateLeagueView();
   });
-  document.querySelector("#schedule-list").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-match-id]");
-    if (button) openMatchDetails(button.dataset.matchId);
-  });
-  document.querySelector("#results-body").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-match-id]");
-    if (button) openMatchDetails(button.dataset.matchId);
-  });
+  for (const selector of ["#schedule-list", "#results-body"]) {
+    document.querySelector(selector).addEventListener("click", (event) => {
+      if (event.target.closest(".row-video-link")) return;
+      const row = event.target.closest("[data-match-id]");
+      if (row) openMatchDetails(row.dataset.matchId);
+    });
+  }
   syncMatchLeagueOptions();
   updateLeagueView();
 }
@@ -1693,12 +1692,20 @@ function getSelectedLeague() {
   return selected === "All leagues" ? "all" : selected;
 }
 
-function getFilteredSchedules() {
-  const league = getSelectedLeague();
+function getScheduleSortTime(match) {
+  const instant = getMatchInstant(match);
+  if (instant) return instant.getTime();
+  // Keep a date-only fixture after timed games on the same date.
+  const endOfDay = Date.parse(`${match.dateISO}T23:59:59.999+07:00`);
+  return Number.isFinite(endOfDay) ? endOfDay : Infinity;
+}
+
+function getFilteredSchedules(league = getSelectedLeague()) {
   return Object.entries(matchDetails)
     .filter(([, match]) => !match.finished && (league === "all" || match.league === league))
-    .map(([id, match]) => ({ id, ...match }))
-    .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+    .map(([id, match]) => ({ match: { id, ...match }, time: getScheduleSortTime(match) }))
+    .sort((a, b) => a.time === b.time ? 0 : a.time - b.time)
+    .map(({ match }) => match);
 }
 
 function dateFromISO(dateString) {
@@ -1755,11 +1762,18 @@ function updateLeagueView() {
   updateFeaturedMatch(scheduledMatches.find(isFixtureInProgress) || scheduledMatches[0]);
 }
 
+function renderMatchRowActions(match) {
+  const url = URL.canParse(match.streamUrl) ? new URL(match.streamUrl) : null;
+  const label = match.finished || match.games?.length ? "Open replay" : "Open stream";
+  const video = url && ["https:", "http:"].includes(url.protocol)
+    ? `<a class="row-action row-video-link" href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">▶</a>`
+    : "";
+  return `<div class="match-row-actions">${video}<button type="button" class="row-action" data-match-id="${escapeHTML(match.id)}" aria-label="View ${escapeHTML(match.teamA)} vs ${escapeHTML(match.teamB)} details" title="Match details">↗</button></div>`;
+}
+
 function renderLiveMatchRows(league) {
   const allMatches = Object.entries(matchDetails).map(([id, match]) => ({ id, ...match }));
-  const scheduled = allMatches.filter((match) => !match.finished
-    && (league === "all" || match.league === league))
-    .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+  const scheduled = getFilteredSchedules(league);
   const completed = allMatches.filter((match) => match.finished
     && (league === "all" || match.league === league))
     .sort((a, b) => {
@@ -1776,7 +1790,7 @@ function renderLiveMatchRows(league) {
       <div class="schedule-teams"><strong>${escapeHTML(match.teamA)}</strong><span class="schedule-vs">vs</span><strong>${escapeHTML(match.teamB)}</strong></div>
       <div class="schedule-league">${escapeHTML(match.league)}</div>
       <span class="stage-pill">${escapeHTML(match.stage)}</span><span class="format-pill">${escapeHTML(match.format)}</span>
-      <button class="row-action" data-match-id="${escapeHTML(match.id)}" aria-label="View ${escapeHTML(match.teamA)} vs ${escapeHTML(match.teamB)} details" title="Match details">↗</button>
+      ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
   document.querySelector("#results-body").innerHTML = completed.map((match) => {
@@ -1789,7 +1803,7 @@ function renderLiveMatchRows(league) {
       <div class="schedule-teams result-schedule-teams"><strong class="${teamAWon ? "result-winner" : ""}">${escapeHTML(match.teamA)}</strong><span class="result-score">${match.scoreA}</span><span class="score-separator">–</span><span class="result-score">${match.scoreB}</span><strong class="${!teamAWon ? "result-winner" : ""}">${escapeHTML(match.teamB)}</strong></div>
       <div class="schedule-league">${escapeHTML(match.league)}</div>
       <span class="stage-pill">${escapeHTML(match.stage)}</span><span class="format-pill">${escapeHTML(match.format)}</span>
-      <button class="row-action" data-match-id="${escapeHTML(match.id)}" aria-label="View ${escapeHTML(match.teamA)} vs ${escapeHTML(match.teamB)} details" title="Match details">↗</button>
+      ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
   if (!completed.length) {
