@@ -107,6 +107,9 @@ function calculatePlayerKp(players, player) {
 let matchDetails = {};
 let leagueOptions = [];
 let activePage = "matches";
+const matchResultsPageSize = 10;
+let matchResultsPage = 1;
+let matchResultsQuery = "";
 let comparisonMode = "teams";
 let comparisonLeague = "";
 let refreshComparison = null;
@@ -1630,12 +1633,28 @@ function bindMatchPage() {
   const addMatchButton = document.querySelector("#add-match-button");
   addMatchButton.hidden = !productionDatabaseAdapter?.canWrite;
   addMatchButton.addEventListener("click", () => requestAdminAccess());
-  document.querySelector("#match-search").addEventListener("input", updateResults);
+  const search = document.querySelector("#match-search");
+  search.value = matchResultsQuery;
+  search.addEventListener("input", () => {
+    matchResultsQuery = search.value;
+    matchResultsPage = 1;
+    updateResults();
+  });
+  document.querySelector("#result-pagination").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-result-page]");
+    if (!button || Number(button.dataset.resultPage) === matchResultsPage) return;
+    matchResultsPage = Number(button.dataset.resultPage);
+    updateResults();
+    document.querySelector(`[data-result-page="${matchResultsPage}"]`)?.focus({ preventScroll: true });
+    document.querySelector(".results-heading").scrollIntoView({ block: "start" });
+  });
   document.querySelector("#result-filter").addEventListener("change", (event) => {
+    matchResultsPage = 1;
     document.querySelector("#league-select").value = event.target.value;
     updateLeagueView();
   });
   document.querySelector("#league-select").addEventListener("change", () => {
+    matchResultsPage = 1;
     syncResultLeagueOptions();
     updateLeagueView();
   });
@@ -1669,22 +1688,43 @@ function syncResultLeagueOptions() {
   resultFilter.value = selector.value;
 }
 
+function getResultPageButtons(totalPages, currentPage) {
+  if (totalPages <= 10) return Array.from({ length: totalPages }, (_, index) => index + 1);
+  const pages = new Set([1, totalPages]);
+  const start = Math.max(2, Math.min(currentPage - 2, totalPages - 5));
+  for (let page = start; page <= Math.min(totalPages - 1, start + 4); page += 1) pages.add(page);
+  const sorted = [...pages].sort((a, b) => a - b);
+  return sorted.flatMap((page, index) => index > 0 && page - sorted[index - 1] > 1 ? [null, page] : [page]);
+}
+
+function renderResultPagination(totalPages) {
+  const pagination = document.querySelector("#result-pagination");
+  pagination.hidden = totalPages < 2;
+  const pageKey = `${totalPages}/${matchResultsPage}`;
+  if (pagination.dataset.pages === pageKey) return;
+  pagination.dataset.pages = pageKey;
+  pagination.innerHTML = totalPages < 2 ? "" : getResultPageButtons(totalPages, matchResultsPage).map((page) =>
+    page === null ? '<span class="result-page-gap" aria-hidden="true">…</span>'
+      : `<button type="button" class="result-page-button" data-result-page="${page}" aria-label="Page ${page}" ${page === matchResultsPage ? 'aria-current="page"' : ""}>${page}</button>`
+  ).join("");
+}
+
 function updateResults() {
   const query = document.querySelector("#match-search").value.trim().toLowerCase();
   const selectedLeague = document.querySelector("#result-filter").value === "All leagues"
     ? "all"
     : document.querySelector("#result-filter").value;
   const rows = [...document.querySelectorAll("#results-body .result-row")];
-  let visibleCount = 0;
-  rows.forEach((row) => {
-    const matchesText = row.dataset.teams.includes(query);
-    const matchesLeague = selectedLeague === "all" || row.dataset.league === selectedLeague;
-    const visible = matchesText && matchesLeague;
-    row.hidden = !visible;
-    if (visible) visibleCount += 1;
-  });
-  document.querySelector("#result-count").textContent = `${visibleCount} ${visibleCount === 1 ? "match" : "matches"}`;
-  document.querySelector("#no-results").hidden = visibleCount > 0;
+  const matches = rows.filter((row) => row.dataset.teams.includes(query)
+    && (selectedLeague === "all" || row.dataset.league === selectedLeague));
+  const totalPages = Math.ceil(matches.length / matchResultsPageSize);
+  matchResultsPage = Math.max(1, Math.min(matchResultsPage, totalPages));
+  const start = (matchResultsPage - 1) * matchResultsPageSize;
+  const visibleRows = new Set(matches.slice(start, start + matchResultsPageSize));
+  rows.forEach((row) => { row.hidden = !visibleRows.has(row); });
+  document.querySelector("#result-count").textContent = `${matches.length} ${matches.length === 1 ? "match" : "matches"}`;
+  document.querySelector("#no-results").hidden = matches.length > 0;
+  renderResultPagination(totalPages);
 }
 
 function getSelectedLeague() {
@@ -1755,9 +1795,6 @@ function updateLeagueView() {
   document.querySelectorAll("#schedule-list .schedule-row").forEach((row) => {
     row.hidden = league !== "all" && row.dataset.league !== league;
   });
-  document.querySelectorAll("#results-body .result-row").forEach((row) => {
-    row.hidden = league !== "all" && row.dataset.league !== league;
-  });
   updateResults();
   updateFeaturedMatch(scheduledMatches.find(isFixtureInProgress) || scheduledMatches[0]);
 }
@@ -1766,9 +1803,9 @@ function renderMatchRowActions(match) {
   const url = URL.canParse(match.streamUrl) ? new URL(match.streamUrl) : null;
   const label = match.finished || match.games?.length ? "Open replay" : "Open stream";
   const video = url && ["https:", "http:"].includes(url.protocol)
-    ? `<a class="row-action row-video-link" href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">▶</a>`
+    ? `<a class="row-action row-video-link" href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}"></a>`
     : "";
-  return `<div class="match-row-actions">${video}<button type="button" class="row-action" data-match-id="${escapeHTML(match.id)}" aria-label="View ${escapeHTML(match.teamA)} vs ${escapeHTML(match.teamB)} details" title="Match details">↗</button></div>`;
+  return `<div class="match-row-actions"><span class="format-pill">${escapeHTML(match.format)}</span>${video}<button type="button" class="row-action" data-match-id="${escapeHTML(match.id)}" aria-label="View ${escapeHTML(match.teamA)} vs ${escapeHTML(match.teamB)} details" title="Match details">↗</button></div>`;
 }
 
 function renderLiveMatchRows(league) {
@@ -1789,7 +1826,7 @@ function renderLiveMatchRows(league) {
       <div class="schedule-time">${escapeHTML(getMatchLocalTime(match) || "Time TBD")}</div>
       <div class="schedule-teams"><strong>${escapeHTML(match.teamA)}</strong><span class="schedule-vs">vs</span><strong>${escapeHTML(match.teamB)}</strong></div>
       <div class="schedule-league">${escapeHTML(match.league)}</div>
-      <span class="stage-pill">${escapeHTML(match.stage)}</span><span class="format-pill">${escapeHTML(match.format)}</span>
+      <span class="stage-pill">${escapeHTML(match.stage)}</span>
       ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
@@ -1802,7 +1839,7 @@ function renderLiveMatchRows(league) {
       <div class="schedule-time">${escapeHTML(getMatchLocalTime(match) || "Time TBD")}</div>
       <div class="schedule-teams result-schedule-teams"><strong class="${teamAWon ? "result-winner" : ""}">${escapeHTML(match.teamA)}</strong><span class="result-score">${match.scoreA}</span><span class="score-separator">–</span><span class="result-score">${match.scoreB}</span><strong class="${!teamAWon ? "result-winner" : ""}">${escapeHTML(match.teamB)}</strong></div>
       <div class="schedule-league">${escapeHTML(match.league)}</div>
-      <span class="stage-pill">${escapeHTML(match.stage)}</span><span class="format-pill">${escapeHTML(match.format)}</span>
+      <span class="stage-pill">${escapeHTML(match.stage)}</span>
       ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
