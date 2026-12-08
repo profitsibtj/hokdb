@@ -735,5 +735,11 @@
     "name": "Kui",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "lady-sun",
+    "name": "Lady Sun",
+    "skills": [],
+    "imagePath": ""
   }
 ]
