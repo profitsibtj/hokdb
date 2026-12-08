@@ -621,5 +621,11 @@
     "name": "Flowborn (Marksman)",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "flowborn-roamer",
+    "name": "Flowborn (Roamer)",
+    "skills": [],
+    "imagePath": ""
   }
 ]
