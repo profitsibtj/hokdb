@@ -633,5 +633,11 @@
     "name": "Flowborn (Tank)",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "fuzi",
+    "name": "Fuzi",
+    "skills": [],
+    "imagePath": ""
   }
 ]
