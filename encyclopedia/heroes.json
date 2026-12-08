@@ -1,11 +1,5 @@
 [
   {
-    "id": "allain",
-    "name": "Allain",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
     "id": "ata",
     "name": "Ata",
     "skills": [],
@@ -110,5 +104,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/alessio.webp"
+  },
+  {
+    "id": "allain",
+    "name": "Allain",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Howling Blade",
+        "description": "Basic Attacks (Deals Physical Damage and Magical Damage with True Damage for 3rd Basic Attack only) and skills grant Fury, which increases his Physical Pierce and Magical Pierce and grants damage reduction. At max Fury, he recovers Health, and the lower his Health, the more he recovers.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Meteor Kill",
+        "description": "Based on how many stacks of mark he has, deals multi-phase damage (Deals Physical Damage and Magical Damage with True Damage for 3rd Mark from Basic Attack only) in the target direction and launches enemies. He gains marks by hitting enemies with Basic Attacks and his Ultimate.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Moonlight Flash",
+        "description": "Dashes in the target direction, damaging (also damaged with Magical Damage) and slowing enemies. He gains Movement Speed and his next 3 Basic Attacks gain increased Attack Speed.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Death at Sunset",
+        "description": "Leaps toward the targeted enemy hero and becomes untargetable. After a short delay, he lands and deals area damage (also damaged with Physical Damage). For every enemy hero hit, he gains Marks and Fury. He also gains a shield based on the number of enemies hit.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": ""
   }
 ]
