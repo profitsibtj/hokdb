@@ -489,5 +489,11 @@
     "name": "Charlotte",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "chicha",
+    "name": "Chicha",
+    "skills": [],
+    "imagePath": ""
   }
 ]
