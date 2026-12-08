@@ -585,5 +585,11 @@
     "name": "Erin",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "fang",
+    "name": "Fang",
+    "skills": [],
+    "imagePath": ""
   }
 ]
