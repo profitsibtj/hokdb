@@ -519,5 +519,11 @@
     "name": "Daji",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "dharma",
+    "name": "Dharma",
+    "skills": [],
+    "imagePath": ""
   }
 ]
