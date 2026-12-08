@@ -495,5 +495,11 @@
     "name": "Chicha",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "cirrus",
+    "name": "Cirrus",
+    "skills": [],
+    "imagePath": ""
   }
 ]
