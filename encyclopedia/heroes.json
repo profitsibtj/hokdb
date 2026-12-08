@@ -75,5 +75,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/agudo.webp"
+  },
+  {
+    "id": "alessio",
+    "name": "Alessio",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Rebellious Little Hawk",
+        "description": "Basic Attacks deal area damage and extra physical damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Upgraded Shell",
+        "description": "Enhances his next 3 Basic Attacks to deal extra physical damage in a greater area.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Legendary Hero Debut",
+        "description": "Throws a smoke bomb, creating a cloud of smoke that grants stealth to teammates within it, including himself. The bomb's explosion sends him airborne, and his Basic Attacks allow him to stay airborne longer.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Sunset Fireworks Show",
+        "description": "Leaps into the air and fires several shells, each shell dealing physical damage to the target in the area. Up to 1 enemy can take a shell for the target.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/alessio.webp"
   }
 ]
