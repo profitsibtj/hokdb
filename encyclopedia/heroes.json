@@ -729,5 +729,11 @@
     "name": "Kongming",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "kui",
+    "name": "Kui",
+    "skills": [],
+    "imagePath": ""
   }
 ]
