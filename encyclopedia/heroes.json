@@ -465,5 +465,11 @@
       }
     ],
     "imagePath": "encyclopedia/images/biron.webp"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "skills": [],
+    "imagePath": ""
   }
 ]
