@@ -663,5 +663,11 @@
     "name": "Garo",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "garuda",
+    "name": "Garuda",
+    "skills": [],
+    "imagePath": ""
   }
 ]
