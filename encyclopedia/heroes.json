@@ -723,5 +723,11 @@
     "name": "Kaizer",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "kongming",
+    "name": "Kongming",
+    "skills": [],
+    "imagePath": ""
   }
 ]
