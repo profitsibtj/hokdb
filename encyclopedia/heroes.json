@@ -366,5 +366,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/bai-qi.webp"
+  },
+  {
+    "id": "athena",
+    "name": "Athena",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Divine Awakening",
+        "description": "Able to move in her true form (Divine form) after dying. When resurrected, flies toward the nearest allied tower, dealing damage and launching enemies within takeoff range.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Holy Advance",
+        "description": "Raises her shield and dashes, knocking back and dealing damage to enemies, while gaining a shield. During the shield's duration, she gains crowd control immunity.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Unstoppable Spear",
+        "description": "Dashes in the target direction and enhances the next Basic Attack, charging at the enemy and dealing damage to them. Hitting the same target 3 times successively deals extra damage equal to lost Health.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Immovable Aegis",
+        "description": "Raises a shield that grants crowd control immunity. Damage taken while the shield is up will be returned after a brief delay, dealing damage to enemies within range.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/athena.webp"
   }
 ]
