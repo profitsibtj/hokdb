@@ -306,7 +306,36 @@
   {
     "id": "ata",
     "name": "Ata",
-    "skills": [],
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Child of the Sea",
+        "description": "His lost Health is preserved in a temporary Health buffer. Dealing damage converts buffered Health into actual Health. After a while, the buffered Health will begin to gradually diminish. His Basic Attacks deal extra damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Wavewalking",
+        "description": "Leaps into the air and slams down twice, dealing damage with each slam. The second slam launched enemies. Gains crowd control immunity while using the skill.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Sea Anchor",
+        "description": "Hurls an anchor in the target direction, dealing damage and slowing enemies. If the anchor hits terrain, he will be dragged to the contact point, dealing damage and knocking back enemies. His next Basic Attack will be enhanced with a pulling effect.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Ghost Ship",
+        "description": "Builds temporary terrain along the outer edge of a cone-shaped area, dealing damage to enemies within it. Gains crowd control immunity while using the skill. He can use the skill again to make the temporary terrain disappear early.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
     "imagePath": "encyclopedia/images/ata.webp"
   }
 ]
