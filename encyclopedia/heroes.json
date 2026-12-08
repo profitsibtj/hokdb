@@ -145,5 +145,40 @@
     "name": "Angela",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "ao-yin",
+    "name": "Ao'yin",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Hidden Dragon",
+        "description": "The Dragon Souls from his last 2 skill uses grant effects to his Basic Attack, which deal physical damage to up to two enemies. He gains 1 mark upon using skills, for up to 3 marks. Basic Attacks expend all marks for various effects, striking once per mark.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Flaming Palm",
+        "description": "Deals physical damage and true damage. Attaches a Fire Dragon Soul to his sword. Basic Attacks deal more damage when this Soul is attached. Enhanced Basic Attacks will deal both physical damage and true damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Downpour",
+        "description": "Deals physical damage and recovers Health upon hit. Attaches a Water Dragon Soul to his sword. Basic Attacks restore Health and Mana when this Soul is attached. Enhanced Basic Attacks will deal physical damage and restore Health, but restore less for hits on non-hero units.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Riding the Wind",
+        "description": "Gains Movement Speed that disminishes over time, deals physical damage, and knock back enemies. Attaches a Wind Dragon Soul to his sword. Gains Movement Speed while this Soul is attached, 50% extra if on both swords. Enhanced Basic Attacks will deal physical damage and knock back enemies.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/ao-yin.webp"
   }
 ]
