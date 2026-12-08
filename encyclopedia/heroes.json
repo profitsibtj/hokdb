@@ -209,5 +209,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/angela.webp"
+  },
+  {
+    "id": "arke",
+    "name": "Arke",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Kiss of Death",
+        "description": "Attacks launched from the front of the target will not crit, but backstabs are guaranteed to crit.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Arclight",
+        "description": "Attacks twice in a row, dealing physical damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Untouchable",
+        "description": "Dashes forward and attacks, marking an enemy while dealing physical damage and gaining Attack Speed. Attacking marked targets slows them and reduces this skill's cooldown. She takes less damage from marked targets.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Phantom Dance",
+        "description": "Enters stealth, gaining a Movement Speed boost and Health recovery. Enhances attack after exiting stealth, granting extra Movement Speed boost when dealing damage, and refreshes all skill cooldowns with defeats and assists.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/arke.webp"
   }
 ]
