@@ -12,12 +12,6 @@
     "imagePath": ""
   },
   {
-    "id": "biron",
-    "name": "Biron",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
     "id": "agudo",
     "name": "Agudo",
     "skills": [
@@ -436,5 +430,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/augran.webp"
+  },
+  {
+    "id": "biron",
+    "name": "Biron",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Fearless Chariot",
+        "description": "Charges up when Basic Attacks and unenhanced skills hit. Charged skills gain extra effects. When charged to at least 1 bars, Basic Attacks recover Health on hit.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Electrifying Charge",
+        "description": "Swings his weapon in the target direction, dealing damage and recovering Health with every hit.\n\nWhile charged, deals more damage and recovers more Health.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Storm Strike",
+        "description": "Dashes in the target direction, gaining an enhanced Basic Attack that deals damage and slows targets.\n\nWhile charged, the next Basic Attack deals more damage, and the slow effect is changed to a launching effect.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Force Field Suppression",
+        "description": "Damages and slows nearby enemies while gaining a shield.\n\nWhen charged, deals more damage, grants a stronger shield, and generates an electric wave that damage nearby enemies while stealing Movement Speed from enemy heroes.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/biron.webp"
   }
 ]
