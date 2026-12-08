@@ -615,5 +615,11 @@
     "name": "Flowborn (Mage)",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "flowborn-marksman",
+    "name": "Flowborn (Marksman)",
+    "skills": [],
+    "imagePath": ""
   }
 ]
