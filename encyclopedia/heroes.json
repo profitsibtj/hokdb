@@ -1,11 +1,5 @@
 [
   {
-    "id": "bai-qi",
-    "name": "Bai Qi",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
     "id": "devara",
     "name": "Devara",
     "skills": [],
@@ -337,5 +331,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/ata.webp"
+  },
+  {
+    "id": "bai-qi",
+    "name": "Bai Qi",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Reaper's Revenge",
+        "description": "Gains Energy when dealing or taking damage, increasing his Movement Speed and enhancing his recovery effects.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Blood Echo",
+        "description": "Deals damage to nearby enemies and recovers Health. Charging up will boost the skill's effects.\n\nPassive: When taking damage, there is a chance to automatically trigger Skill 1.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Deathscythe",
+        "description": "Summons scythes in the target direction, pulling back enemies within range while inflicting damage and slow.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Lay Waste",
+        "description": "Leaps to the target location and taunts enemies while dealing damage and enhancing his recovery effects.\n\nTaunt duration increases with Max Health.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/bai-qi.webp"
   }
 ]
