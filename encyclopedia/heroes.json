@@ -669,5 +669,11 @@
     "name": "Garuda",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "guan-yu",
+    "name": "Guan Yu",
+    "skills": [],
+    "imagePath": ""
   }
 ]
