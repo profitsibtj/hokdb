@@ -141,12 +141,6 @@
     "imagePath": "encyclopedia/images/allain.webp"
   },
   {
-    "id": "angela",
-    "name": "Angela",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
     "id": "ao-yin",
     "name": "Ao'yin",
     "skills": [
@@ -180,5 +174,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/ao-yin.webp"
+  },
+  {
+    "id": "angela",
+    "name": "Angela",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Flame Incantation",
+        "description": "Hitting enemies with skills increases Movement Speed and damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Scorching Barrage",
+        "description": "Unleashes multiple fireballs, dealing multi-phase damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Chaos Cinder",
+        "description": "Fires a large fireball in the target direction, dealing damage and inflicting stun and slow.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Blazing Brilliance",
+        "description": "Channels a blazing beam in the target direction, dealing damage over time. Also gains a sheild and crowd control immunity.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/angela.webp"
   }
 ]
