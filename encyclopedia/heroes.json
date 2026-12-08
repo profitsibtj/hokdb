@@ -609,5 +609,11 @@
     "name": "Flowborn (Assassin)",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "flowborn-mage",
+    "name": "Flowborn (Mage)",
+    "skills": [],
+    "imagePath": ""
   }
 ]
