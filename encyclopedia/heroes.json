@@ -139,5 +139,11 @@
       }
     ],
     "imagePath": "encyclopedia/images/allain.webp"
+  },
+  {
+    "id": "angela",
+    "name": "Angela",
+    "skills": [],
+    "imagePath": ""
   }
 ]
