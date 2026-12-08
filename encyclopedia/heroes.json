@@ -1,11 +1,5 @@
 [
   {
-    "id": "ata",
-    "name": "Ata",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
     "id": "bai-qi",
     "name": "Bai Qi",
     "skills": [],
@@ -308,5 +302,11 @@
       }
     ],
     "imagePath": "encyclopedia/images/arthur.webp"
+  },
+  {
+    "id": "ata",
+    "name": "Ata",
+    "skills": [],
+    "imagePath": "encyclopedia/images/ata.webp"
   }
 ]
