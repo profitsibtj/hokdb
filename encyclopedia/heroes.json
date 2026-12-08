@@ -597,5 +597,11 @@
     "name": "Fatih",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "feyd",
+    "name": "Feyd",
+    "skills": [],
+    "imagePath": ""
   }
 ]
