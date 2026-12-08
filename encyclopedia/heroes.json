@@ -705,5 +705,11 @@
     "name": "Hou Yi",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "huang-zhong",
+    "name": "Huang Zhong",
+    "skills": [],
+    "imagePath": ""
   }
 ]
