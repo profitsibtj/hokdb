@@ -603,5 +603,11 @@
     "name": "Feyd",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "flowborn-assassin",
+    "name": "Flowborn (Assassin)",
+    "skills": [],
+    "imagePath": ""
   }
 ]
