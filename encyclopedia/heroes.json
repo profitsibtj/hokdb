@@ -627,5 +627,11 @@
     "name": "Flowborn (Roamer)",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "flowborn-tank",
+    "name": "Flowborn (Tank)",
+    "skills": [],
+    "imagePath": ""
   }
 ]
