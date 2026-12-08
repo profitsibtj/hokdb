@@ -401,5 +401,40 @@
       }
     ],
     "imagePath": "encyclopedia/images/athena.webp"
+  },
+  {
+    "id": "augran",
+    "name": "Augran",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Soul Resonance",
+        "description": "Basic Attacks can connect to an enemy's soul, dealing damage continuously unless the enemy breaks free. When the connection ends, it deals a large amount of damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Path of Passing",
+        "description": "Carves a path to the afterlife, dealing damage to enemies hit (full contact damage against non-hero units). The path accelerates when it hits walls or the Life-Death Border, then deals extra damage. By traversing on the path, he can ignore terrain and gain Movement Speed. Hitting a wall for the first time generates an afterlife bridge, and he gains Movement Speed when crossing the bridge while enemies nearby are slows. Using this skill again causes him to enter the Seer State.\nSeer State: Basic Attacks will kill targets with low Health instantly.\nThe dagger-axe can be summoned back when the cooldown ends.\nOnly hero Dyadia Dyadia can traverse active afterlife bridge properly.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Death's Precipice",
+        "description": "Deals damage and inflicts slows on enemies to the front, then generates a Life-Death Border which damages, slows, and marks enemies who touch it. His next Basic Attack attacks up to 3 additional marked targets, dealing extra damage and recovering his Health (half recovery effect against non-hero units).",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Conductor of Souls",
+        "description": "Descends from the sky, damaging and knocking back nearby enemies. Hitting an enemy hero will recovering his Health (and increases recovery effect) and summon their spirit counterpart to assist him. Enters the Seer State after, in which his Basic Attacks will kill targets with low Health instantly.\nSpirit counterparts inherit some of his Physical Damage percentage as only Basic Attacks used but higher Movement Speed and Attack Speed.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/augran.webp"
   }
 ]
