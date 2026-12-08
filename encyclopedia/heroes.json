@@ -675,5 +675,11 @@
     "name": "Guan Yu",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "guiguzi",
+    "name": "Guiguzi",
+    "skills": [],
+    "imagePath": ""
   }
 ]
