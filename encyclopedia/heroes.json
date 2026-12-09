@@ -12,41 +12,6 @@
     "imagePath": ""
   },
   {
-    "id": "agudo",
-    "name": "Agudo",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Mountain Encounter",
-        "description": "Replace Recovery with Release. Upon releasing monsters, they grant her Gold, EXP, and their respective blessing. Her Basic Attacks drop Seed Mines.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Wild Growth",
-        "description": "Agudo grants Movement Speed and Health recovery to herself and summons in target area, and summons multiple monsters at the center.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Tumble, Furball!",
-        "description": "Rolls forward, dealing damage to nearby enemies. Gains immunity against 1 hard crowd control, and damages and launches enemies hit.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Gorge Mobilization",
-        "description": "Summons Furball to leap to the target direction, inflicting damage and crowd control. Furball then fights independently.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/agudo.webp"
-  },
-  {
     "id": "alessio",
     "name": "Alessio",
     "skills": [
@@ -759,5 +724,40 @@
     "name": "Lapulapu",
     "skills": [],
     "imagePath": ""
+  },
+  {
+    "id": "agudo",
+    "name": "Agudo",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Mountain Encounter",
+        "description": "Replace Recovery with Release. Upon releasing monsters, they grant her Gold, EXP, and their respective blessing. Her Basic Attacks drop Seed Mines.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Wild Growth",
+        "description": "Agudo grants Movement Speed and Health recovery to herself and summons in target area, and summons multiple monsters at the center.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Tumble, Furball!",
+        "description": "Rolls forward, dealing damage to nearby enemies. Gains immunity against 1 hard crowd control, and damages and launches enemies hit.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Gorge Mobilization",
+        "description": "Summons Furball to leap to the target direction, inflicting damage and crowd control. Furball then fights independently.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/agudo.webp"
   }
 ]
