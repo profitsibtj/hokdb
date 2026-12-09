@@ -395,7 +395,7 @@ body.dark-mode .ban-side > .ban-notes { color: var(--dark-muted); }
 .detail-empty { padding: 28px; font-size: 13px; }
 .toast { font-size: 12px; font-weight: 700; }
 
-body.dark-mode {
+:root.dark-mode, body.dark-mode {
   /* DARK THEME COLOR: change only this value. Red example: #d14b4b */
   --dark-accent: #2f9e63;
   --dark-page: color-mix(in srgb, var(--dark-accent) 7%, #0d0f0e);
@@ -412,9 +412,11 @@ body.dark-mode {
   --line: var(--dark-border);
   --surface: var(--dark-surface-raised);
   --soft-green: var(--dark-surface-active);
+  color-scheme: dark;
   color: var(--dark-text);
   background: var(--dark-page);
 }
+:root.dark-mode body { background: var(--dark-page); }
 body.dark-mode .topbar,
 body.dark-mode .content-card,
 body.dark-mode .stat-card,
@@ -1016,8 +1018,13 @@ body.dark-mode .encyclopedia-switch button[aria-pressed="true"] { border-color: 
 .encyclopedia-toolbar .encyclopedia-search { flex: 1 1 170px; }
 .encyclopedia-toolbar input { min-width: 0; }
 .encyclopedia-toolbar [data-hero-add] { margin-left: auto; }
+.encyclopedia-hero-count { margin: 0 0 10px; color: #647269; font-size: .82rem; font-weight: 600; }
+body.dark-mode .encyclopedia-hero-count { color: var(--dark-muted); }
+.encyclopedia-status { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
 [data-catalog-panel="items"] .encyclopedia-photo { object-fit: contain; }
 .encyclopedia-hero small { font-size: .75rem; font-weight: 500; }
+.encyclopedia-alias { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; overflow-wrap: anywhere; }
+.encyclopedia-dialog .encyclopedia-alias { margin-top: 4px; }
 .encyclopedia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 12px; }
 .encyclopedia-card { min-width: 0; display: grid; grid-template-rows: 1fr auto; gap: 6px; }
 .encyclopedia-detail-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }

@@ -96,11 +96,12 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   const admin = !!adapter.canWrite;
   container.innerHTML = `<div class="encyclopedia-catalog">
     <div class="encyclopedia-toolbar">
-      <label class="field-label encyclopedia-search">Find ${isItem ? "an item" : "a hero"}<input type="search" placeholder="Search by name"></label>
+      <label class="field-label encyclopedia-search">Find ${isItem ? "an item" : "a hero"}<input type="search" placeholder="Search by ${isItem ? "name" : "name or alias"}"></label>
       ${isItem ? '<label class="field-label">Category<select data-item-category><option value="">All categories</option></select></label>' : ""}
       ${admin ? `<button class="button button-secondary" type="button" data-hero-add disabled>Add ${kind}</button>` : ""}
     </div>
-    <p data-hero-status role="status">Loading ${collection}…</p>
+    <p class="encyclopedia-status" data-hero-status role="status" hidden></p>
+    ${isItem ? "" : '<p class="encyclopedia-hero-count" data-hero-count role="status" hidden></p>'}
     <div class="encyclopedia-grid"></div>
     <dialog class="modal encyclopedia-dialog" aria-labelledby="encyclopedia-${kind}-title"></dialog>
   </div>`;
@@ -108,6 +109,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   const search = page.querySelector("input[type=search]");
   const grid = page.querySelector(".encyclopedia-grid");
   const status = page.querySelector("[data-hero-status]");
+  const heroCount = page.querySelector("[data-hero-count]");
   const add = page.querySelector("[data-hero-add]");
   const dialog = page.querySelector("dialog");
   const categoryFilter = page.querySelector("[data-item-category]");
@@ -115,6 +117,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   let entries = [];
   let ready = false;
   let saving = false;
+  let backdropPressed = false;
   let loadNumber = 0;
   const categories = () => [...new Set(entries.map((entry) => entry.category).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, "en"));
@@ -130,10 +133,10 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
 
   function renderGrid() {
     const term = search.value.trim().toLocaleLowerCase();
-    const filtered = entries.filter((hero) => hero.name.toLocaleLowerCase().includes(term)
+    const filtered = entries.filter((hero) => (hero.name.toLocaleLowerCase().includes(term) || (!isItem && hero.alias?.toLocaleLowerCase().includes(term)))
       && (!categoryFilter?.value || hero.category === categoryFilter.value));
     grid.innerHTML = filtered.length ? filtered.map((hero) => `<article class="encyclopedia-card">
-      <button class="encyclopedia-hero" type="button" data-hero-id="${escape(hero.id)}">${photo(hero)}<span>${escape(hero.name)}</span>${isItem ? `<small>${escape(hero.category)} · ${escape(hero.price.toLocaleString("en-US"))} gold</small>` : ""}</button>
+      <button class="encyclopedia-hero" type="button" data-hero-id="${escape(hero.id)}">${photo(hero)}<span>${escape(hero.name)}</span>${isItem ? `<small>${escape(hero.category)} · ${escape(hero.price.toLocaleString("en-US"))} gold</small>` : renderAlias(hero.alias)}</button>
       ${admin && ready ? `<button class="button button-secondary" type="button" data-edit-hero-id="${escape(hero.id)}" aria-label="Edit ${escape(hero.name)}">Edit</button>` : ""}
     </article>`).join("")
       : ready ? `<p>${isItem ? "No items found." : "No heroes found."}</p>` : "";
@@ -142,6 +145,10 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   function applyCatalog(nextCatalog) {
     catalog = nextCatalog;
     entries = catalog[collection].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+    if (heroCount) {
+      heroCount.textContent = `${entries.length} ${entries.length === 1 ? "hero" : "heroes"} in the catalog`;
+      heroCount.hidden = false;
+    }
     if (categoryFilter) {
       const selection = categoryFilter.value;
       const choices = categories();
@@ -154,10 +161,10 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   async function load() {
     const request = ++loadNumber;
     ready = false;
-    status.hidden = false;
-    status.textContent = `Loading ${collection}…`;
+    status.hidden = true;
+    grid.setAttribute("aria-busy", "true");
     if (add) add.disabled = true;
-    renderGrid();
+    grid.querySelectorAll("[data-edit-hero-id]").forEach((button) => { button.disabled = true; });
     try {
       const nextCatalog = await adapter.encyclopedia(`list_${collection}`);
       if (!page.isConnected || request !== loadNumber) return;
@@ -170,20 +177,29 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
       status.hidden = false;
       status.textContent = `Could not load ${collection}. ${error.message}`;
       renderGrid();
+    } finally {
+      if (page.isConnected && request === loadNumber) {
+        grid.setAttribute("aria-busy", "false");
+      }
     }
   }
 
   function show(markup) {
+    backdropPressed = false;
     dialog.innerHTML = markup;
     if (!dialog.open) dialog.showModal();
   }
 
-  function heading(title) {
-    return `<header class="modal-heading"><h2 id="encyclopedia-${kind}-title">${escape(title)}</h2><button class="icon-button" type="button" data-hero-close aria-label="Close">×</button></header>`;
+  function renderAlias(alias) {
+    return alias ? `<small class="encyclopedia-alias">${escape(alias)}</small>` : "";
+  }
+
+  function heading(title, alias) {
+    return `<header class="modal-heading"><div><h2 id="encyclopedia-${kind}-title">${escape(title)}</h2>${renderAlias(alias)}</div><button class="icon-button" type="button" data-hero-close aria-label="Close">×</button></header>`;
   }
 
   function detail(hero) {
-    show(`${heading(hero.name)}
+    show(`${heading(hero.name, isItem ? "" : hero.alias)}
       ${admin && ready ? `<div class="encyclopedia-detail-actions"><button class="button button-primary" type="button" data-hero-edit>Edit ${kind}</button></div>` : ""}
       <div class="encyclopedia-detail">${photo(hero)}
         ${isItem ? `<p class="encyclopedia-item-summary">${escape(hero.category)} · <strong>${escape(hero.price.toLocaleString("en-US"))} gold</strong></p>
@@ -244,6 +260,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
     show(`${heading(`${hero ? "Edit" : "Add"} ${kind}`)}
       <form class="encyclopedia-form">
         <label class="field-label">${isItem ? "Item" : "Hero"} name<input name="entryName" required maxlength="80" value="${escape(hero?.name || "")}"></label>
+        ${isItem ? "" : `<label class="field-label">Alias / Title (optional)<input name="alias" maxlength="100" value="${escape(hero?.alias || "")}"></label>`}
         <div class="encyclopedia-photo-field">
           <div data-hero-photo-preview>${hero ? photo(hero) : ""}</div>
           <label class="field-label">${hero ? "Replace" : "Upload"} ${imageLabel}<input name="photo" type="file" accept="${acceptedImages.join(",")}"><small>JPEG, PNG or WebP · up to ${maxUploadMB} MB before compression</small></label>
@@ -306,7 +323,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
       const id = hero?.id || entryId(name);
       const fields = isItem
         ? { category: data.get("category"), price: Number(data.get("price")), ...Object.fromEntries(itemDetails.map(({ key }) => [key, data.get(key)])) }
-        : { skills: [...skills.children].map((fieldset) => Object.fromEntries(
+        : { alias: data.get("alias").trim(), skills: [...skills.children].map((fieldset) => Object.fromEntries(
           [...fieldset.querySelectorAll("[name]")].map((input) => [input.name, input.value]),
         )) };
       save(`save_${kind}`, async () => {
@@ -335,8 +352,23 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
     if (button) detail(entries.find((hero) => hero.id === button.dataset.heroId));
   });
   add?.addEventListener("click", () => edit());
+  function isBackdropClick(event) {
+    if (event.target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+  }
+  if (!isItem) {
+    dialog.addEventListener("pointerdown", (event) => {
+      backdropPressed = event.button === 0 && isBackdropClick(event);
+    });
+  }
   dialog.addEventListener("click", (event) => {
-    if (!saving && event.target.closest("[data-hero-close]")) dialog.close();
+    const shouldClose = event.target.closest("[data-hero-close]") || (backdropPressed && isBackdropClick(event));
+    backdropPressed = false;
+    if (!saving && shouldClose) {
+      dialog.close();
+      return;
+    }
     const skill = event.target.closest("[data-skill-index]");
     if (!skill) return;
     dialog.querySelectorAll("[data-skill-index]").forEach((button) => {

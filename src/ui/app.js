@@ -2911,8 +2911,11 @@ document.querySelector("#match-form").addEventListener("submit", async (event) =
   }
 });
 function setTheme(isDark, notify = false) {
+  document.documentElement.classList.toggle("dark-mode", isDark);
   document.body.classList.toggle("dark-mode", isDark);
-  localStorage.setItem(themeStorageKey, isDark ? "dark" : "light");
+  if (notify) {
+    try { localStorage.setItem(themeStorageKey, isDark ? "dark" : "light"); } catch { /* Keep the current page theme. */ }
+  }
   if (notify) showToast(isDark ? "Dark mode enabled." : "Light mode enabled.");
 }
 
@@ -2920,7 +2923,7 @@ function toggleTheme() {
   setTheme(!document.body.classList.contains("dark-mode"), true);
 }
 
-setTheme(localStorage.getItem(themeStorageKey) === "dark");
+setTheme(document.documentElement.classList.contains("dark-mode"));
 document.querySelector("#theme-button").addEventListener("click", toggleTheme);
 document.querySelector("#gate-theme-button").addEventListener("click", toggleTheme);
 

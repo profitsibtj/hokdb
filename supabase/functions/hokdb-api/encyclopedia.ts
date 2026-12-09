@@ -3,7 +3,7 @@ const maxImageBytes = 650 * 1024;
 const maxCatalogBytes = 950_000;
 
 type Skill = { type: string; name: string; description: string; cooldown: string; cost: string };
-type Hero = { id: string; name: string; imagePath: string; skills: Skill[]; deleted?: boolean };
+type Hero = { id: string; name: string; alias?: string; imagePath: string; skills: Skill[]; deleted?: boolean };
 type Item = { id: string; name: string; imagePath: string; category: string; price: number; stats: string; effects: string; recipe: string };
 
 export class EncyclopediaError extends Error {
@@ -123,7 +123,10 @@ export async function encyclopediaAction(action: string, body: Record<string, un
           cost: field(value.cost, "resource cost", 100),
         };
       });
-      entry = { id, name, skills, imagePath };
+      const alias = body.alias === undefined && previous && "alias" in previous
+        ? previous.alias
+        : field(body.alias, "hero alias/title", 100);
+      entry = { id, name, ...(alias ? { alias } : {}), skills, imagePath };
     }
   }
   const entries = catalog.entries.filter((existing) => existing.id !== id);

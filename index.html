@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("hokdb_color_theme") === "dark") {
+          document.documentElement.classList.add("dark-mode");
+        }
+      } catch {
+        // Use the default theme if storage is unavailable.
+      }
+    </script>
+    <style>
+      html:where(.dark-mode) { background-color: #101913; color-scheme: dark; }
+    </style>
     <title>HOK Database · Level Up Indonesia</title>
   </head>
   <body>
