@@ -728,6 +728,7 @@
   {
     "id": "agudo",
     "name": "Agudo",
+    "alias": "Wild Rider",
     "skills": [
       {
         "type": "Passive",
