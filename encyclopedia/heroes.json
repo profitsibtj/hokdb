@@ -12,41 +12,6 @@
     "imagePath": ""
   },
   {
-    "id": "arli",
-    "name": "Arli",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Falling Leaves",
-        "description": "Basic Attack hits place marks on the target. At max marks, damage is dealt to them. Using skills grants a follow-up Basic Attack. Gains Movement Speed and Attack Speed while parasol is away.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Lithe Step",
-        "description": "Shifts in the target direction.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Maple Dance",
-        "description": "Knocks down nearby projectiles and deals 2 strikes of damage.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Autumn Storm",
-        "description": "Knocks back enemies in the target area and deals damage.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/arli.webp"
-  },
-  {
     "id": "arthur",
     "name": "Arthur",
     "skills": [
@@ -772,5 +737,41 @@
       }
     ],
     "imagePath": "encyclopedia/images/arke.webp"
+  },
+  {
+    "id": "arli",
+    "name": "Arli",
+    "alias": "Parasola",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Falling Leaves",
+        "description": "Basic Attack hits place marks on the target. At max marks, damage is dealt to them. Using skills grants a follow-up Basic Attack. Gains Movement Speed and Attack Speed while parasol is away.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Lithe Step",
+        "description": "Shifts in the target direction.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Maple Dance",
+        "description": "Knocks down nearby projectiles and deals 2 strikes of damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Autumn Storm",
+        "description": "Knocks back enemies in the target area and deals damage.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/arli.webp"
   }
 ]
