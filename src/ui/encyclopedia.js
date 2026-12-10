@@ -22,7 +22,6 @@ function renderSkills(skills, escape) {
   </div>
   ${skills.map((skill, index) => `<article class="encyclopedia-skill" id="encyclopedia-skill-${index}" ${index ? "hidden" : ""}>
     <small>${escape(skill.type)}</small><h4>${escape(skill.name)}</h4>
-    ${skill.cooldown || skill.cost ? `<p class="encyclopedia-skill-meta">${[skill.cooldown && `Cooldown: ${escape(skill.cooldown)}`, skill.cost && `Cost: ${escape(skill.cost)}`].filter(Boolean).join(" · ")}</p>` : ""}
     <p class="encyclopedia-description">${escape(skill.description)}</p>
   </article>`).join("")}`;
 }
@@ -265,7 +264,7 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
           <div data-hero-photo-preview>${hero ? photo(hero) : ""}</div>
           <label class="field-label">${hero ? "Replace" : "Upload"} ${imageLabel}<input name="photo" type="file" accept="${acceptedImages.join(",")}"><small>JPEG, PNG or WebP · up to ${maxUploadMB} MB before compression</small></label>
         </div>
-        ${isItem ? `<div class="encyclopedia-skill-fields">
+        ${isItem ? `<div class="encyclopedia-item-fields">
           <label class="field-label">Category<input name="category" list="encyclopedia-item-categories" value="${escape(hero?.category)}" maxlength="40" required></label>
           <datalist id="encyclopedia-item-categories">${categories().map((value) => `<option value="${escape(value)}">`).join("")}</datalist>
           <label class="field-label">Price (gold)<input name="price" type="number" min="0" max="100000" step="1" required value="${escape(hero?.price ?? "")}"></label>
@@ -299,10 +298,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
         <label class="field-label">Slot<input name="type" list="encyclopedia-skill-slots" required maxlength="40" placeholder="Passive, Skill 1, Ultimate…" value="${escape(skill.type || "")}"></label>
         <label class="field-label">Skill name<input name="name" required maxlength="80" value="${escape(skill.name || "")}"></label>
         <label class="field-label">Effect<textarea name="description" required maxlength="3000" rows="3">${escape(skill.description || "")}</textarea></label>
-        <div class="encyclopedia-skill-fields">
-          <label class="field-label">Cooldown<input name="cooldown" maxlength="100" value="${escape(skill.cooldown || "")}"></label>
-          <label class="field-label">Resource cost<input name="cost" maxlength="100" value="${escape(skill.cost || "")}"></label>
-        </div>
         <button class="danger-button" type="button" data-remove-skill>Remove skill</button>
       </fieldset>`);
       addSkillButton.hidden = skills.children.length >= 12;

@@ -2,7 +2,7 @@ const branch = "encyclopedia-media";
 const maxImageBytes = 650 * 1024;
 const maxCatalogBytes = 950_000;
 
-type Skill = { type: string; name: string; description: string; cooldown: string; cost: string };
+type Skill = { type: string; name: string; description: string };
 type Hero = { id: string; name: string; alias?: string; imagePath: string; skills: Skill[]; deleted?: boolean };
 type Item = { id: string; name: string; imagePath: string; category: string; price: number; stats: string; effects: string; recipe: string };
 
@@ -119,8 +119,6 @@ export async function encyclopediaAction(action: string, body: Record<string, un
           type: field(value.type, "skill slot", 40, true),
           name: field(value.name, "skill name", 80, true),
           description: field(value.description, "skill description", 3000, true),
-          cooldown: field(value.cooldown, "cooldown", 100),
-          cost: field(value.cost, "resource cost", 100),
         };
       });
       const alias = body.alias === undefined && previous && "alias" in previous
