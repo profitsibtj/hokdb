@@ -12,41 +12,6 @@
     "imagePath": ""
   },
   {
-    "id": "arthur",
-    "name": "Arthur",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Holy Vanguard",
-        "description": "Invokes the protection of the divine light to recover Health continuously. If Movement Speed is impaired, the Health restored is doubled.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Valiant Charge",
-        "description": "Enhances the next Basic Attack into a dash, inflicting extra damage and silence.\n\nEnhanced Basic Attack also marks the target and deal extra Magical Damage from next Basic Attack and/or Skills.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Whirling Strike",
-        "description": "Deals damage over time to nearby enemies in range.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Might of Excalibur",
-        "description": "Jumps to the target enemy hero to deal damage. Launches all heroes within range.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/arthur.webp"
-  },
-  {
     "id": "ata",
     "name": "Ata",
     "skills": [
@@ -773,5 +738,41 @@
       }
     ],
     "imagePath": "encyclopedia/images/arli.webp"
+  },
+  {
+    "id": "arthur",
+    "name": "Arthur",
+    "alias": "Paladin",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Holy Vanguard",
+        "description": "Invokes the protection of the divine light to recover Health continuously. If Movement Speed is impaired, the Health restored is doubled.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Valiant Charge",
+        "description": "Enhances the next Basic Attack into a dash, inflicting extra damage and silence.\n\nEnhanced Basic Attack also marks the target and deal extra Magical Damage from next Basic Attack and/or Skills.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Whirling Strike",
+        "description": "Deals damage over time to nearby enemies in range.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Might of Excalibur",
+        "description": "Jumps to the target enemy hero to deal damage. Launches all heroes within range.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/arthur.webp"
   }
 ]
