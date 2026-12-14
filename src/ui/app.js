@@ -1,12 +1,14 @@
 import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
 import { buildPlayoffBracket, formatPlayoffStage } from "./playoff-bracket.js";
+import { collectHeroStats } from "./hero-stats.js";
 
 const pageLabels = {
   matches: "Matches",
   tournaments: "Tournaments",
   standings: "Standings",
   players: "Player stats",
+  heroes: "Hero stats",
   roster: "Roster",
   compare: "Head to head",
   awards: "Achievements",
@@ -117,6 +119,8 @@ let refreshComparison = null;
 const comparisonSelections = new Map();
 let standingsStage = "group";
 let playerStatsSort = { key: "kda", direction: "desc" };
+let heroStatsSort = { key: "presence", direction: "desc" };
+let heroStatsSearch = "";
 const playerStatsFilters = {};
 const themeStorageKey = "hokdb_color_theme";
 
@@ -377,6 +381,7 @@ function applyDatabaseRows({ matchRows, scheduleRows, rosterRows, tournamentRows
       team,
       abbreviation: data.teamAbbreviations?.[team] || team.slice(0, 3).toUpperCase(),
       route: data.teamQualifications?.[team] || "",
+      group: normalizeGroup(data.teamGroups?.[team]),
     }));
     nextSettings[name] = {
       id: String(row.id),
@@ -447,7 +452,7 @@ async function refreshProductionData() {
         selector.value = selectedLeague;
         updateLeagueView();
       }
-    } else if (selectedLeague && activePage !== "tournaments" && activePage !== "encyclopedia" && leagueOptions.includes(selectedLeague)) {
+    } else if (selectedLeague && activePage !== "tournaments" && activePage !== "encyclopedia" && (selectedLeague === "all" || leagueOptions.includes(selectedLeague))) {
       renderModulePage(activePage, selectedLeague);
     }
   } finally {
@@ -525,9 +530,11 @@ function getTournamentPayload() {
     delete rawData.defaultFormat;
     const abbreviations = {};
     const qualifications = {};
+    const groups = {};
     config.participants.forEach((participant) => {
       abbreviations[participant.team] = participant.abbreviation;
       qualifications[participant.team] = participant.route;
+      if (participant.group) groups[participant.team] = participant.group;
     });
     return {
       ...rawData,
@@ -540,6 +547,7 @@ function getTournamentPayload() {
       teamsText: config.participants.map((participant) => participant.team).join("\n"),
       teamAbbreviations: abbreviations,
       teamQualifications: qualifications,
+      teamGroups: groups,
     };
   });
 }
@@ -618,6 +626,11 @@ function getCompletedMatches(league = "all") {
 function getLeagueTeams(league) {
   if (league !== "all") return leagueTeams[league] || [];
   return [...new Set(leagueOptions.flatMap((tournament) => getLeagueTeams(tournament)))];
+}
+
+function normalizeGroup(value) {
+  const group = String(value ?? "").trim().replace(/^(?:group|grup)(?:\s+|$)/i, "").trim();
+  return group.length === 1 ? group.toUpperCase() : group;
 }
 
 function getTeamAbbreviation(tournament, team) {
@@ -720,11 +733,34 @@ function renderStandings(league) {
   if (!playoffAvailable && standingsStage === "playoffs") standingsStage = "group";
   const stageSelector = `<label class="select-wrap"><span class="sr-only">Standings stage</span><select data-standings-stage aria-label="Standings stage"><option value="group" ${standingsStage === "group" ? "selected" : ""}>Group Stage</option>${playoffAvailable ? `<option value="playoffs" ${standingsStage === "playoffs" ? "selected" : ""}>Playoffs</option>` : ""}</select><span class="select-chevron">⌄</span></label>`;
   if (standingsStage === "playoffs") return renderPlayoffBrackets(league, stageSelector);
-  const standings = getStandings(league);
+  const leagues = league === "all" ? leagueOptions : [league];
   return `<section class="content-card module-card">
     <div class="section-heading standings-heading"><div><h2>Group Stage standings</h2></div>${stageSelector}</div>
+    ${leagues.map((tournament) => {
+      const standings = getStandings(tournament);
+      const groups = new Map();
+      const groupByTeam = new Map((tournamentSettings[tournament]?.participants || []).map(({ team, group }) => [team, group || ""]));
+      for (const row of standings) {
+        const group = groupByTeam.get(row.team) || "";
+        const key = group.toLowerCase();
+        if (!groups.has(key)) groups.set(key, { group, rows: [] });
+        groups.get(key).rows.push(row);
+      }
+      const namedGroups = [...groups.values()].filter(({ group }) => group)
+        .sort((a, b) => a.group.localeCompare(b.group, undefined, { numeric: true }));
+      const tables = namedGroups.length
+        ? [...namedGroups.map(({ group, rows }) => renderStandingsTable(rows, `Group ${group}`)),
+          ...(groups.has("") ? [renderStandingsTable(groups.get("").rows, "Unassigned")] : [])].join("")
+        : renderStandingsTable(standings);
+      return `<div class="standings-tournament">${league === "all" ? `<h3 class="standings-tournament-title">${escapeHTML(tournament)}</h3>` : ""}${tables}</div>`;
+    }).join("") || '<p class="module-footnote">No tournaments found.</p>'}
+  </section>`;
+}
+
+function renderStandingsTable(standings, group = "") {
+  return `<section class="standings-group">${group ? `<h4>${escapeHTML(group)}</h4>` : ""}
     <div class="module-table-wrap"><table class="module-table"><thead><tr><th>#</th><th>TEAM</th><th>MP</th><th>W</th><th>L</th><th>GAME SCORE</th><th>GAME DIFF</th></tr></thead>
-      <tbody>${standings.map((row, index) => `<tr><td class="rank-cell">${String(index + 1).padStart(2, "0")}</td><td><strong class="module-team-name">${escapeHTML(row.team)}</strong></td><td>${row.played}</td><td>${row.wins}</td><td>${row.losses}</td><td>${row.gameWins}-${row.gameLosses}</td><td><strong>${row.gameDiff > 0 ? "+" : ""}${row.gameDiff}</strong></td></tr>`).join("")}</tbody>
+      <tbody>${standings.map((row, index) => `<tr><td class="rank-cell">${String(index + 1).padStart(2, "0")}</td><td><strong class="module-team-name">${escapeHTML(row.team)}</strong></td><td>${row.played}</td><td>${row.wins}</td><td>${row.losses}</td><td>${row.gameWins}-${row.gameLosses}</td><td><strong>${row.gameDiff > 0 ? "+" : ""}${row.gameDiff}</strong></td></tr>`).join("") || '<tr><td colspan="7">No teams registered.</td></tr>'}</tbody>
     </table></div>
   </section>`;
 }
@@ -782,6 +818,10 @@ function renderPlayoffBrackets(league, stageSelector) {
   </section>`;
 }
 
+function getStatsMatches(league) {
+  return Object.values(matchDetails).filter((match) => match.games.length && (league === "all" || match.league === league));
+}
+
 function renderPlayerStats(league) {
   const columns = [
     { key: "name", label: "PLAYER", numeric: false }, { key: "team", label: "TEAM", numeric: false },
@@ -794,7 +834,7 @@ function renderPlayerStats(league) {
     { key: "goldAverage", label: "AVG GOLD", numeric: true },
     ...[1, 2, 3, 4, 5].map((count) => ({ key: `multi${count}`, label: `${count}K`, numeric: true })),
   ];
-  const matches = Object.values(matchDetails).filter((match) => match.games.length && (league === "all" || match.league === league));
+  const matches = getStatsMatches(league);
   const players = collectPlayerStats(league, matches).map((player) => ({
     ...player,
     teamLabel: getTeamAbbreviation(player.tournament, player.team),
@@ -852,6 +892,67 @@ function renderPlayerStats(league) {
       }).join("")}</tr>`).join("")}</tbody>
     </table></div>
   </section>`;
+}
+
+function renderHeroStats(league) {
+  const columns = [
+    ["name", "HERO"], ["presence", "PRESENCE"], ["picks", "PICKS"], ["pickRate", "PICK %"],
+    ["bans", "BANS"], ["banRate", "BAN %"], ["wins", "WINS"], ["winRate", "WIN %"],
+    ["kda", "KDA"], ["kp", "KP"], ["bestOn", "BEST ON"], ["players", "PLAYERS"],
+  ];
+  const { games, heroes } = collectHeroStats(getStatsMatches(league));
+  for (const hero of heroes) {
+    if (hero.bestOn) hero.bestOn = getTeamAbbreviation(hero.bestLeague, hero.bestOn);
+  }
+  const { key, direction } = heroStatsSort;
+  heroes.sort((a, b) => {
+    if (a[key] === null || b[key] === null) return Number(a[key] === null) - Number(b[key] === null) || a.name.localeCompare(b.name);
+    const comparison = typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key];
+    return (direction === "asc" ? comparison : -comparison) || b.picks - a.picks || a.name.localeCompare(b.name);
+  });
+  const rateColumns = new Set(["pickRate", "banRate", "presence", "winRate", "kp"]);
+  return `<section class="content-card module-card">
+    <div class="section-heading player-stats-heading"><div><h2>Hero stats</h2><p>${games} ${games === 1 ? "game" : "games"}</p></div>
+      <label><span class="sr-only">Find a hero</span><input class="player-column-filter hero-stats-search" id="hero-stats-search" value="${escapeHTML(heroStatsSearch)}" placeholder="Find a hero" type="search" /></label></div>
+    <div class="module-table-wrap"><table class="module-table hero-stats-table"><thead><tr>${columns.map(([field, label]) => {
+      const active = key === field;
+      const icon = active ? (direction === "asc" ? "↑" : "↓") : "↕";
+      return `<th scope="col"${active ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" class="player-sort-button${active ? " active" : ""}" data-hero-sort="${field}">${label} <span aria-hidden="true">${icon}</span></button></th>`;
+    }).join("")}</tr></thead>
+      <tbody>${heroes.map((hero) => `<tr data-hero-stat="${escapeHTML(hero.name.toLowerCase())}">${columns.map(([field]) => {
+        if (field === "name") return `<td><strong class="module-team-name">${escapeHTML(hero.name)}</strong></td>`;
+        const value = hero[field];
+        if (value === null) return "<td>—</td>";
+        if (field === "bestOn") return `<td>${escapeHTML(value)} <span class="table-sub">(${hero.record})</span></td>`;
+        if (field === "players") return `<td title="${escapeHTML(hero.playerNames)}">${value}</td>`;
+        if (field === "kda") return `<td>${Number.isFinite(value) ? (Math.round(value * 10) / 10).toFixed(1) : "Perfect KDA"}</td>`;
+        return `<td>${rateColumns.has(field) ? `${value.toFixed(1)}%` : value}</td>`;
+      }).join("")}</tr>`).join("")}
+      <tr id="hero-stats-empty" hidden><td colspan="${columns.length}">${heroes.length ? "No heroes match the search." : "No game drafts recorded."}</td></tr></tbody>
+    </table></div>
+  </section>`;
+}
+
+function bindHeroStatsControls(league) {
+  const search = pageContent.querySelector("#hero-stats-search");
+  const rows = [...pageContent.querySelectorAll("[data-hero-stat]")];
+  const empty = pageContent.querySelector("#hero-stats-empty");
+  const applySearch = () => {
+    heroStatsSearch = search.value;
+    const query = heroStatsSearch.trim().toLowerCase();
+    for (const row of rows) row.hidden = !row.dataset.heroStat.includes(query);
+    empty.hidden = rows.some((row) => !row.hidden);
+  };
+  search.addEventListener("input", applySearch);
+  pageContent.querySelectorAll("[data-hero-sort]").forEach((button) => button.addEventListener("click", () => {
+    const key = button.dataset.heroSort;
+    const direction = heroStatsSort.key === key
+      ? (heroStatsSort.direction === "asc" ? "desc" : "asc") : ["name", "bestOn"].includes(key) ? "asc" : "desc";
+    heroStatsSort = { key, direction };
+    renderModulePage("heroes", league);
+    pageContent.querySelector(`[data-hero-sort="${key}"]`)?.focus();
+  }));
+  applySearch();
 }
 
 function bindPlayerStatsControls(league) {
@@ -1136,6 +1237,7 @@ function renderModulePage(page, league = leagueOptions[0]) {
   });
   if (page === "roster") bindRosterManagement();
   if (page === "players") bindPlayerStatsControls(league);
+  if (page === "heroes") bindHeroStatsControls(league);
   if (page === "standings" && standingsStage === "playoffs") {
     pageContent.querySelectorAll("[data-open-match]").forEach((card) => {
       const open = () => openMatchDetails(card.dataset.openMatch);
@@ -1157,6 +1259,7 @@ function renderModulePage(page, league = leagueOptions[0]) {
 function renderModuleContent(page, league) {
   if (page === "standings") return renderStandings(league);
   if (page === "players") return renderPlayerStats(league);
+  if (page === "heroes") return renderHeroStats(league);
   if (page === "roster") return renderRoster(league);
   if (page === "compare") return renderHeadToHead();
   return renderAchievements(league);
@@ -1171,7 +1274,7 @@ function renderTournamentPage() {
       );
       const hasRoster = getTeamRoster(tournament, participant.team).length > 0;
       const cannotRemove = usedByMatch || hasRoster;
-      return `<tr><td><strong>${escapeHTML(participant.team)}</strong></td><td>${escapeHTML(participant.abbreviation)}</td><td>${escapeHTML(participant.route)}</td><td>${usedByMatch ? "Match history" : hasRoster ? "Roster registered" : "No history"}</td><td><button type="button" class="participant-edit-toggle" data-toggle-participant="${escapeHTML(participant.team)}" aria-expanded="false">Edit</button><button type="button" class="danger-button" data-remove-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}" ${cannotRemove ? `disabled title="${usedByMatch ? "This team has match history" : "Remove the team's roster first"}."` : ""}>Remove</button></td></tr><tr class="participant-edit-row" data-participant-edit-row="${escapeHTML(participant.team)}" hidden><td colspan="5"><form class="participant-edit-form" data-edit-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}"><label>Team name<input name="team" required maxlength="60" value="${escapeHTML(participant.team)}" /></label><label>ABBR<input name="abbreviation" required maxlength="10" value="${escapeHTML(participant.abbreviation)}" /></label><label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option ${participant.route === route ? "selected" : ""}>${escapeHTML(route)}</option>`).join("")}</select></label><button type="submit" class="button button-secondary">Save team</button><button type="button" class="participant-edit-cancel" data-cancel-participant="${escapeHTML(participant.team)}">Cancel</button></form></td></tr>`;
+      return `<tr><td><strong>${escapeHTML(participant.team)}</strong></td><td>${escapeHTML(participant.abbreviation)}</td><td>${escapeHTML(participant.route)}</td><td>${escapeHTML(participant.group || "—")}</td><td>${usedByMatch ? "Match history" : hasRoster ? "Roster registered" : "No history"}</td><td><button type="button" class="participant-edit-toggle" data-toggle-participant="${escapeHTML(participant.team)}" aria-expanded="false">Edit</button><button type="button" class="danger-button" data-remove-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}" ${cannotRemove ? `disabled title="${usedByMatch ? "This team has match history" : "Remove the team's roster first"}."` : ""}>Remove</button></td></tr><tr class="participant-edit-row" data-participant-edit-row="${escapeHTML(participant.team)}" hidden><td colspan="6"><form class="participant-edit-form" data-edit-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}"><label>Team name<input name="team" required maxlength="60" value="${escapeHTML(participant.team)}" /></label><label>ABBR<input name="abbreviation" required maxlength="10" value="${escapeHTML(participant.abbreviation)}" /></label><label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option ${participant.route === route ? "selected" : ""}>${escapeHTML(route)}</option>`).join("")}</select></label><label>Group<input name="group" maxlength="24" placeholder="A" value="${escapeHTML(participant.group || "")}" /></label><button type="submit" class="button button-secondary">Save team</button><button type="button" class="participant-edit-cancel" data-cancel-participant="${escapeHTML(participant.team)}">Cancel</button></form></td></tr>`;
     }).join("");
     const fields = `<form class="tournament-edit-form" data-edit-tournament="${escapeHTML(tournament)}">
           <label>Tournament name<input name="name" required maxlength="80" value="${escapeHTML(tournament)}" /></label>
@@ -1186,6 +1289,7 @@ function renderTournamentPage() {
           <label>Participating team<input name="team" required maxlength="60" placeholder="Team name" /></label>
           <label>Team abbreviation<input name="abbreviation" required maxlength="10" placeholder="BTR" /></label>
           <label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option>${escapeHTML(route)}</option>`).join("")}</select></label>
+          <label>Group<input name="group" maxlength="24" placeholder="A" /></label>
           <button type="submit" class="button button-primary">Add participant</button>
         </form>`;
     const playoffDescription = config?.playoffsEnabled
@@ -1193,7 +1297,7 @@ function renderTournamentPage() {
       : "Group Stage only";
     return `<article class="content-card tournament-card"><header class="section-heading"><div><h2>${escapeHTML(tournament)}</h2><p>${escapeHTML(playoffDescription)} · ${config?.globalBanPick ? "Global Ban & Pick" : "Standard draft"} · ${(config?.participants || []).length} participants</p></div></header>
       ${fields}
-      <div class="module-table-wrap"><table class="module-table participant-table"><thead><tr><th>TEAM</th><th>ABBR</th><th>QUALIFICATION ROUTE</th><th>HISTORY</th><th></th></tr></thead><tbody>${teamRows || '<tr><td colspan="5">No participants added yet.</td></tr>'}</tbody></table></div>
+      <div class="module-table-wrap"><table class="module-table participant-table"><thead><tr><th>TEAM</th><th>ABBR</th><th>QUALIFICATION ROUTE</th><th>GROUP</th><th>HISTORY</th><th></th></tr></thead><tbody>${teamRows || '<tr><td colspan="6">No participants added yet.</td></tr>'}</tbody></table></div>
     </article>`;
   }).join("");
   const createForm = `<form id="create-tournament-form" class="tournament-create-form">
@@ -1295,7 +1399,7 @@ function bindTournamentControls() {
       showToast("This team is already in the tournament.");
       return;
     }
-    participants.push({ team, abbreviation, route: form.elements.namedItem("route").value });
+    participants.push({ team, abbreviation, route: form.elements.namedItem("route").value, group: normalizeGroup(form.elements.namedItem("group").value) });
     leagueTeams[tournament].push(team);
     teamRosters.set(rosterKey(tournament, team), []);
     try {
@@ -1307,7 +1411,7 @@ function bindTournamentControls() {
   }));
   document.querySelectorAll("[data-toggle-participant]").forEach((button) => button.addEventListener("click", () => {
     const team = button.dataset.toggleParticipant;
-    const row = document.querySelector(`[data-participant-edit-row="${CSS.escape(team)}"]`);
+    const row = button.closest(".tournament-card")?.querySelector(`[data-participant-edit-row="${CSS.escape(team)}"]`);
     if (!row) return;
     row.hidden = !row.hidden;
     button.setAttribute("aria-expanded", String(!row.hidden));
@@ -1315,7 +1419,7 @@ function bindTournamentControls() {
   document.querySelectorAll("[data-cancel-participant]").forEach((button) => button.addEventListener("click", () => {
     const row = button.closest("[data-participant-edit-row]");
     if (row) row.hidden = true;
-    document.querySelector(`[data-toggle-participant="${CSS.escape(button.dataset.cancelParticipant)}"]`)?.setAttribute("aria-expanded", "false");
+    button.closest(".tournament-card")?.querySelector(`[data-toggle-participant="${CSS.escape(button.dataset.cancelParticipant)}"]`)?.setAttribute("aria-expanded", "false");
   }));
   document.querySelectorAll("[data-edit-participant]").forEach((form) => form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1324,6 +1428,7 @@ function bindTournamentControls() {
     const newName = form.elements.namedItem("team").value.trim();
     const abbreviation = form.elements.namedItem("abbreviation").value.trim().toUpperCase();
     const route = form.elements.namedItem("route").value;
+    const group = normalizeGroup(form.elements.namedItem("group").value);
     const participants = tournamentSettings[tournament].participants;
     if (participants.some((participant) => participant.team !== oldName && participant.team.toLowerCase() === newName.toLowerCase())) {
       showToast("This team already exists in the tournament.");
@@ -1342,6 +1447,7 @@ function bindTournamentControls() {
         participant.team = newName;
         participant.abbreviation = abbreviation;
         participant.route = route;
+        participant.group = group;
       }
     });
     if (newName !== oldName) {

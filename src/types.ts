@@ -92,6 +92,7 @@ export interface LeaguePreset {
   teamsText: string;
   teamAbbreviations?: Record<string, string>;
   teamQualifications?: Record<string, string>;
+  teamGroups?: Record<string, string>;
   playoffsEnabled?: boolean;
   bracketFormat?: "single-elimination" | "double-elimination";
   playInEnabled?: boolean;
