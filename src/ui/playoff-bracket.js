@@ -1,6 +1,5 @@
 const sections = [
   ["play-in", "Play-In"],
-  ["rounds", "Playoff rounds"],
   ["upper", "Upper Bracket"],
   ["lower", "Lower Bracket"],
   ["finals", "Finals"],
@@ -9,13 +8,15 @@ const stageNames = new Intl.Collator("en", { numeric: true, sensitivity: "base" 
 
 function describeStage(stage) {
   const label = String(stage || "").trim().replace(/\s+/g, " ") || "Playoffs";
-  const key = label.toLowerCase().replace(/[’']/g, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
-  const side = key.match(/^(upper|lower|winners?|losers?)(?: bracket)?\s+(.+)$/);
+  const key = label.toLowerCase().replace(/[’']/g, "").replace(/[-_()]+/g, " ").replace(/\s+/g, " ").trim();
+  const leadingSide = key.match(/^(upper|lower|winners?|losers?)(?: bracket)?\b\s*(.*)$/);
+  const trailingSide = key.match(/^(.+?)\s+(upper|lower|winners?|losers?) bracket$/);
+  const side = leadingSide?.[1] ?? trailingSide?.[2];
   const playIn = key.match(/^play ?ins?\b\s*(.*)$/);
   const group = playIn ? "play-in"
-    : side ? (/^(upper|winners?)$/.test(side[1]) ? "upper" : "lower")
-      : /^(?:grand finals?\b|bracket reset\b|finals?$)/.test(key) ? "finals" : "rounds";
-  const name = (side?.[2] ?? playIn?.[1] ?? key).replace(/^playoffs? /, "");
+    : /^(?:lower|losers?)$/.test(side) ? "lower"
+      : /^(?:grand finals?\b|bracket reset\b)/.test(key) ? "finals" : "upper";
+  const name = (playIn?.[1] ?? leadingSide?.[2] ?? trailingSide?.[1] ?? key).replace(/^playoffs? /, "");
   const round = name.match(/^round\s*(\d+)$/);
   const canonical = /^quarter\s?finals?$/.test(name) ? "Quarterfinals"
     : /^semi\s?finals?$/.test(name) ? "Semifinals"
@@ -23,11 +24,11 @@ function describeStage(stage) {
         : /^grand finals?$/.test(name) ? "Grand Final"
           : round ? `Round ${Number(round[1])}` : "";
   const title = playIn && (!name || name === "stage") ? "Play-In Stage"
-    : canonical && side ? `${group === "upper" ? "Upper" : "Lower"} Bracket ${canonical}`
+    : canonical && (group === "upper" || group === "lower") ? `${group === "upper" ? "Upper" : "Lower"} Bracket ${canonical}`
       : canonical && playIn ? `Play-In ${canonical}` : canonical || label;
   const order = round ? Number(round[1])
     : { Quarterfinals: 100, Semifinals: 200, Final: 300, "Grand Final": 400 }[canonical];
-  return { group, title, order };
+  return { group, title, order, explicitSide: Boolean(side) };
 }
 
 export function buildPlayoffBracket(matches, getMatchStart) {
@@ -41,6 +42,7 @@ export function buildPlayoffBracket(matches, getMatchStart) {
     matchStarts.set(match, start);
     if (!rounds.has(key)) rounds.set(key, { ...stage, start, matches: [] });
     const entry = rounds.get(key);
+    entry.explicitSide ||= stage.explicitSide;
     entry.start = Math.min(entry.start, start);
     entry.matches.push(match);
   }

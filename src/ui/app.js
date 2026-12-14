@@ -738,7 +738,7 @@ function renderPlayoffBrackets(league, stageSelector) {
       const date = match.dateISO || toDateInputValue(match.date);
       return Date.parse(`${date}T23:59:59.999+07:00`);
     });
-    const hasBracketSides = sections.some(({ id }) => id === "upper" || id === "lower");
+    const hasBracketSides = sections.some(({ rounds }) => rounds.some(({ explicitSide }) => explicitSide));
     const format = hasBracketSides || tournamentSettings[tournament]?.bracketFormat !== "single-elimination"
       ? "Double elimination" : "Single elimination";
     function renderBracketSection({ id, title, rounds }) {
