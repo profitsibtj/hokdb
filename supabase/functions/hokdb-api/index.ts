@@ -101,7 +101,7 @@ function requireRow(row: unknown): Record<string, unknown> {
 
 function createDatabaseClient() {
   const url = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const serviceKey = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
   if (!url || !serviceKey) throw new Error("Supabase server credentials are not configured.");
   return createClient(url, serviceKey, {
     auth: { autoRefreshToken: false, persistSession: false },

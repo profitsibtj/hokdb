@@ -25,6 +25,5 @@ jobs:
             --retry-all-errors --write-out "\nSupabase database health check: HTTP %{http_code}\n" \
             "$SUPABASE_URL/functions/v1/hokdb-api" \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
             -H "Content-Type: application/json" \
             --data '{"action":"health"}'

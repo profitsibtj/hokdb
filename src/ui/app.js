@@ -1,5 +1,6 @@
 import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
+import { buildPlayoffBracket } from "./playoff-bracket.js";
 
 const pageLabels = {
   matches: "Matches",
@@ -634,38 +635,6 @@ function getPlayoffStageOptions(tournament) {
   return config.playInEnabled ? ["Play-In Stage", ...stages] : stages;
 }
 
-function normalizeBracketStage(stage, phase) {
-  const label = String(stage || "").trim();
-  if (!label) return phase === "Playoffs" ? "Playoffs" : "Group Stage";
-  const normalized = label.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
-  if (/\bplay[\s-]?in(s)?\b/.test(normalized)) return "Play-In Stage";
-  if (/\bgrand final\b/.test(normalized)) return "Grand Final";
-  if (/\bupper\b/.test(normalized) && /\bquarter ?finals?\b/.test(normalized)) return "Upper Bracket Quarterfinals";
-  if (/\bupper\b/.test(normalized) && /\bsemi ?finals?\b/.test(normalized)) return "Upper Bracket Semifinals";
-  if (/\bupper\b/.test(normalized) && /\bfinal\b/.test(normalized)) return "Upper Bracket Final";
-  if (/\blower\b/.test(normalized) && /\bround\s*1\b/.test(normalized)) return "Lower Bracket Round 1";
-  if (/\blower\b/.test(normalized) && /\bquarter ?finals?\b/.test(normalized)) return "Lower Bracket Quarterfinals";
-  if (/\blower\b/.test(normalized) && /\bsemi ?finals?\b/.test(normalized)) return "Lower Bracket Semifinals";
-  if (/\blower\b/.test(normalized) && /\bfinal\b/.test(normalized)) return "Lower Bracket Final";
-  if (/\bquarter ?finals?\b/.test(normalized)) return "Quarterfinals";
-  if (/\bsemi ?finals?\b/.test(normalized)) return "Semifinals";
-  if (/^round\s+\d+$/.test(normalized)) return `Round ${normalized.match(/\d+$/)[0]}`;
-  if (/^playoffs?\s+round\s+\d+$/.test(normalized)) return `Playoffs Round ${normalized.match(/\d+$/)[0]}`;
-  if (/^(group|group stage)(\s|$)/.test(normalized)) return label.replace(/^group$/i, "Group Stage");
-  return label;
-}
-
-function getBracketStageOrder(stage) {
-  const order = [
-    "Play-In Stage", "Round 1", "Playoffs Round 1", "Upper Bracket Quarterfinals",
-    "Lower Bracket Round 1", "Upper Bracket Semifinals", "Lower Bracket Quarterfinals",
-    "Upper Bracket Final", "Lower Bracket Semifinals",
-    "Lower Bracket Final", "Final", "Grand Final",
-  ];
-  const index = order.indexOf(stage);
-  return index < 0 ? order.length : index;
-}
-
 function renderModuleLeagueOptions() {
   return leagueOptions.map((league) =>
     `<option value="${escapeHTML(league)}">${escapeHTML(league)}</option>`
@@ -763,18 +732,19 @@ function renderPlayoffBrackets(league, stageSelector) {
     const matches = Object.entries(matchDetails)
       .filter(([, match]) => match.league === tournament && match.phase === "Playoffs")
       .map(([id, match]) => ({ ...match, id }));
-    const rounds = new Map();
-    matches.forEach((match) => {
-      const stage = normalizeBracketStage(match.stage, match.phase);
-      if (!rounds.has(stage)) rounds.set(stage, []);
-      rounds.get(stage).push(match);
+    const sections = buildPlayoffBracket(matches, (match) => {
+      const instant = getMatchInstant(match);
+      if (instant) return instant.getTime();
+      const date = match.dateISO || toDateInputValue(match.date);
+      return Date.parse(`${date}T23:59:59.999+07:00`);
     });
-    const sortedRounds = [...rounds.entries()].sort(([stageA], [stageB]) =>
-      getBracketStageOrder(stageA) - getBracketStageOrder(stageB) || stageA.localeCompare(stageB)
-    );
-    const roundMarkup = sortedRounds.map(([stage, stageMatches]) => `<section class="bracket-round">
+    const hasBracketSides = sections.some(({ id }) => id === "upper" || id === "lower");
+    const format = hasBracketSides || tournamentSettings[tournament]?.bracketFormat !== "single-elimination"
+      ? "Double elimination" : "Single elimination";
+    const sectionMarkup = sections.map(({ title, rounds }) => `<section class="bracket-section">
+      <h4>${title}</h4><div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches }) => `<section class="bracket-round">
       <header><span>${escapeHTML(stage)}</span><small>${stageMatches.length} ${stageMatches.length === 1 ? "match" : "matches"}</small></header>
-      <div class="bracket-round-matches">${stageMatches.sort((a, b) => getMatchInstant(a) - getMatchInstant(b)).map((match) => {
+      <div class="bracket-round-matches">${stageMatches.map((match) => {
         const completed = match.finished && Number.isInteger(match.scoreA) && Number.isInteger(match.scoreB);
         const winner = completed ? (match.scoreA > match.scoreB ? match.teamA : match.teamB) : "";
         return `<article class="bracket-match" data-open-match="${escapeHTML(match.id)}" tabindex="0" role="button" aria-label="Open ${escapeHTML(match.teamA)} versus ${escapeHTML(match.teamB)} details">
@@ -783,9 +753,9 @@ function renderPlayoffBrackets(league, stageSelector) {
           <div class="bracket-team ${winner === match.teamB ? "bracket-winner" : ""}"><span>${escapeHTML(match.teamB)}</span><strong>${completed ? match.scoreB : "–"}</strong></div>
         </article>`;
       }).join("")}</div>
-    </section>`).join("");
-    return `<section class="playoff-tournament"><div class="playoff-tournament-heading"><h3>${escapeHTML(tournament)}</h3><span>${tournamentSettings[tournament]?.bracketFormat === "single-elimination" ? "Single elimination" : "Double elimination"}</span></div>
-      ${roundMarkup ? `<div class="playoff-bracket-scroll"><div class="playoff-bracket">${roundMarkup}</div></div>` : '<p class="bracket-empty">No playoff matches have been scheduled yet.</p>'}
+    </section>`).join("")}</div></section>`).join("");
+    return `<section class="playoff-tournament"><div class="playoff-tournament-heading"><h3>${escapeHTML(tournament)}</h3><span>${format}</span></div>
+      ${sectionMarkup || '<p class="bracket-empty">No playoff matches have been scheduled yet.</p>'}
     </section>`;
   }).join("");
   return `<section class="content-card module-card playoff-module">
