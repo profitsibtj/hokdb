@@ -1,6 +1,6 @@
 import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
-import { buildPlayoffBracket } from "./playoff-bracket.js";
+import { buildPlayoffBracket, formatPlayoffStage } from "./playoff-bracket.js";
 
 const pageLabels = {
   matches: "Matches",
@@ -205,7 +205,7 @@ function normalizeMatchFormat(format) {
 }
 
 function isPlayoffStage(stage) {
-  return /\b(play[\s-]?ins?|playoffs?|upper bracket|lower bracket|quarter ?finals?|semi ?finals?|grand final)\b/i.test(String(stage || ""));
+  return /\b(play[\s-]?ins?|playoffs?|upper bracket|lower bracket|ub|lb|quarter ?finals?|semi ?finals?|grand final)\b/i.test(String(stage || ""));
 }
 
 function normalizedEntryName(value) {
@@ -645,38 +645,45 @@ function renderModuleHeading() {
   </section>`;
 }
 
-function collectPlayerStats(league) {
+function collectPlayerStats(league, matches = getCompletedMatches(league)) {
   const players = new Map();
-  getCompletedMatches(league).forEach((match) => match.games.forEach((game) => {
-    [["A", game.playersA], ["B", game.playersB]].forEach(([side, entries]) => entries.forEach((player) => {
+  matches.forEach((match) => match.games.forEach((game) => {
+    [["A", game.playersA], ["B", game.playersB]].forEach(([side, entries]) => {
       const team = side === "A" ? match.teamA : match.teamB;
-      const key = player.playerId || `${match.league}|${team}|${player.player}`;
-      const entry = players.get(key) || {
-        name: player.player, team, tournament: match.league, lane: player.lane, games: 0,
-        kills: 0, deaths: 0, assists: 0, gold: 0, damage: 0, damageTaken: 0,
-        teamKills: 0, multiKills: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, mvp: 0, firstBlood: 0
-      };
-      entry.games += 1;
-      entry.kills += player.kills || 0;
-      entry.deaths += player.deaths || 0;
-      entry.assists += player.assists || 0;
-      entry.gold += player.gold || 0;
-      entry.damage += player.damage || 0;
-      entry.damageTaken += player.damageTaken || 0;
-      entry.teamKills += (side === "A" ? game.playersA : game.playersB).reduce((sum, teammate) => sum + (teammate.kills || 0), 0);
-      Object.keys(entry.multiKills).forEach((count) => {
-        entry.multiKills[count] += player.multiKills?.[count] || 0;
+      const teamKills = entries.reduce((sum, teammate) => sum + (teammate.kills || 0), 0);
+      entries.forEach((player) => {
+        const key = player.playerId || `${match.league}|${team}|${player.player}`;
+        const entry = players.get(key) || {
+          name: player.player, team, tournament: match.league, lane: player.lane, games: 0, wins: 0,
+          kills: 0, deaths: 0, assists: 0, gold: 0, damage: 0, damageTaken: 0,
+          kpSum: 0, kpGames: 0, multiKills: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, mvp: 0, firstBlood: 0
+        };
+        entry.games += 1;
+        entry.wins += Number(game.winner === team);
+        entry.kills += player.kills || 0;
+        entry.deaths += player.deaths || 0;
+        entry.assists += player.assists || 0;
+        entry.gold += player.gold || 0;
+        entry.damage += player.damage || 0;
+        entry.damageTaken += player.damageTaken || 0;
+        if (teamKills) {
+          entry.kpSum += ((player.kills || 0) + (player.assists || 0)) / teamKills;
+          entry.kpGames += 1;
+        }
+        Object.keys(entry.multiKills).forEach((count) => {
+          entry.multiKills[count] += player.multiKills?.[count] || 0;
+        });
+        entry.mvp += player.mvp ? 1 : 0;
+        entry.firstBlood += player.firstBlood ? 1 : 0;
+        players.set(key, entry);
       });
-      entry.mvp += player.mvp ? 1 : 0;
-      entry.firstBlood += player.firstBlood ? 1 : 0;
-      players.set(key, entry);
-    }));
+    });
   }));
   return [...players.entries()].map(([id, player]) => ({
     ...player,
     id,
     kda: player.deaths ? ((player.kills + player.assists) / player.deaths).toFixed(2) : (player.kills + player.assists).toFixed(2),
-    kp: player.teamKills ? Math.round(((player.kills + player.assists) / player.teamKills) * 100) : 0,
+    kp: player.kpGames ? player.kpSum * 100 / player.kpGames : 0,
   })).sort((a, b) => b.kda - a.kda || b.kills - a.kills);
 }
 
@@ -740,8 +747,9 @@ function renderPlayoffBrackets(league, stageSelector) {
     const format = hasBracketSides || tournamentSettings[tournament]?.bracketFormat !== "single-elimination"
       ? "Double elimination" : "Single elimination";
     function renderBracketSection({ id, title, rounds }) {
+      const singleFinal = id === "finals" && rounds.length === 1;
       return `<section class="bracket-section bracket-section-${id}">
-      <h4>${title}</h4><div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches }) => `<section class="bracket-round">
+      ${singleFinal ? "" : `<h4>${title}</h4>`}<div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches }) => `<section class="bracket-round">
       <header><span>${escapeHTML(stage)}</span><small>${stageMatches.length} ${stageMatches.length === 1 ? "match" : "matches"}</small></header>
       <div class="bracket-round-matches">${stageMatches.map((match) => {
         const completed = match.finished && Number.isInteger(match.scoreA) && Number.isInteger(match.scoreB);
@@ -777,23 +785,37 @@ function renderPlayoffBrackets(league, stageSelector) {
 function renderPlayerStats(league) {
   const columns = [
     { key: "name", label: "PLAYER", numeric: false }, { key: "team", label: "TEAM", numeric: false },
-    { key: "games", label: "GAMES", numeric: true }, { key: "kdaLine", label: "K/D/A", numeric: false },
-    { key: "kda", label: "KDA", numeric: true }, { key: "kp", label: "KP", numeric: true },
-    { key: "goldAverage", label: "GOLD", numeric: true }, { key: "damageAverage", label: "HERO DMG", numeric: true },
-    { key: "damageTakenAverage", label: "DMG TAKEN", numeric: true },
+    { key: "games", label: "GAMES", numeric: true },
+    { key: "kda", label: "KDA", numeric: true },
+    { key: "kills", label: "K", numeric: true }, { key: "deaths", label: "D", numeric: true }, { key: "assists", label: "A", numeric: true },
+    { key: "kp", label: "KP", numeric: true }, { key: "wins", label: "WIN", numeric: true },
+    { key: "firstBlood", label: "FB", numeric: true }, { key: "mvp", label: "MVP", numeric: true },
+    { key: "damageAverage", label: "AVG HERO DMG", numeric: true }, { key: "damageTakenAverage", label: "AVG DMG TAKEN", numeric: true },
+    { key: "goldAverage", label: "AVG GOLD", numeric: true },
     ...[1, 2, 3, 4, 5].map((count) => ({ key: `multi${count}`, label: `${count}K`, numeric: true })),
-    { key: "mvp", label: "MVP", numeric: true }, { key: "firstBlood", label: "FIRST BLOOD", numeric: true },
   ];
-  const players = collectPlayerStats(league).map((player) => ({
+  const matches = Object.values(matchDetails).filter((match) => match.games.length && (league === "all" || match.league === league));
+  const players = collectPlayerStats(league, matches).map((player) => ({
     ...player,
     teamLabel: getTeamAbbreviation(player.tournament, player.team),
-    kdaLine: `${player.kills}/${player.deaths}/${player.assists}`,
-    goldAverage: Math.round(player.gold / player.games),
+    kda: player.deaths ? (player.kills + player.assists) / player.deaths : Infinity,
     damageAverage: Math.round(player.damage / player.games),
     damageTakenAverage: Math.round(player.damageTaken / player.games),
+    goldAverage: Math.round(player.gold / player.games),
     ...Object.fromEntries([1, 2, 3, 4, 5].map((count) => [`multi${count}`, player.multiKills[count]])),
   }));
   const valueFor = (player, key) => key === "team" ? player.teamLabel : player[key];
+  const compactColumns = new Set(["team", "kills", "deaths", "assists", "games", "wins", "kp", "firstBlood", "mvp", "multi1", "multi2", "multi3", "multi4", "multi5"]);
+  const wideColumns = new Set(["damageAverage", "damageTakenAverage"]);
+  const groupedAverages = new Set([...wideColumns, "goldAverage"]);
+  const displayValue = (player, key) => {
+    const value = valueFor(player, key);
+    if (key === "kda") return player.deaths
+      ? (Math.round((player.kills + player.assists) * 10 / player.deaths) / 10).toFixed(1)
+      : "Perfect KDA";
+    if (key === "kp") return `${value.toFixed(1)}%`;
+    return groupedAverages.has(key) ? value.toLocaleString("en-US") : String(value);
+  };
   players.sort((a, b) => {
     const column = columns.find((entry) => entry.key === playerStatsSort.key) || columns[0];
     const valueA = valueFor(a, column.key);
@@ -809,8 +831,6 @@ function renderPlayerStats(league) {
     const icon = active ? (direction === "asc" ? "↑" : "↓") : "↕";
     return `<button type="button" class="player-sort-button ${active ? "active" : ""}" data-player-sort="${column.key}" data-numeric="${column.numeric}" aria-label="Sort ${escapeHTML(column.label)} ${direction === "asc" ? "descending" : "ascending"}">${escapeHTML(column.label)} <span>${icon}</span></button>`;
   };
-  const compactColumns = new Set(["team", "games", "kp", "multi1", "multi2", "multi3", "multi4", "multi5", "mvp"]);
-  const wideColumns = new Set(["damageAverage", "damageTakenAverage", "firstBlood"]);
   const columnWidths = columns.map(({ key }) => {
     if (key === "name") return "<col>";
     const size = compactColumns.has(key) ? "compact" : wideColumns.has(key) ? "wide" : "standard";
@@ -821,11 +841,15 @@ function renderPlayerStats(league) {
   return `<section class="content-card module-card">
     <div class="section-heading player-stats-heading"><div><h2>Player leaderboard</h2><p id="player-filter-count">${players.length} players</p></div><button type="button" class="button button-secondary" id="clear-player-filters">Clear filters</button></div>
     <div class="module-table-wrap"><table class="module-table player-module-table"><colgroup>${columnWidths}</colgroup><thead><tr>${columns.map((column) => `<th${columnClass(column)}>${sortHeader(column)}</th>`).join("")}</tr><tr class="player-filter-row">${filterRow}</tr></thead>
-      <tbody>${players.map((player, index) => {
-        const values = columns.map((column) => String(valueFor(player, column.key)));
-        const valueAttributes = values.map((value, columnIndex) => ` data-filter-value="${escapeHTML(value.toLowerCase())}" data-filter-column="${columns[columnIndex].key}"`);
-        return `<tr class="player-stat-row"><td${valueAttributes[0]}><span class="player-rank">${String(index + 1).padStart(2, "0")}</span><strong class="module-team-name">${escapeHTML(player.name)}</strong><small class="table-sub">${renderLaneLabel(player.lane)}</small></td><td${valueAttributes[1]}>${escapeHTML(player.teamLabel)}</td><td${valueAttributes[2]}>${player.games}</td><td${valueAttributes[3]}>${player.kdaLine}</td><td${valueAttributes[4]}><strong>${player.kda}</strong></td><td${valueAttributes[5]}>${player.kp}%</td><td${valueAttributes[6]}>${player.goldAverage.toLocaleString("en-US")}</td><td${valueAttributes[7]}>${player.damageAverage.toLocaleString("en-US")}</td><td${valueAttributes[8]}>${player.damageTakenAverage.toLocaleString("en-US")}</td>${[1, 2, 3, 4, 5].map((count, offset) => `<td${valueAttributes[9 + offset]}>${player[`multi${count}`]}</td>`).join("")}<td${valueAttributes[14]}>${player.mvp}</td><td${valueAttributes[15]}>${player.firstBlood}</td></tr>`;
-      }).join("")}</tbody>
+      <tbody>${players.map((player, index) => `<tr class="player-stat-row">${columns.map(({ key }) => {
+        const display = displayValue(player, key);
+        const filter = groupedAverages.has(key) ? String(valueFor(player, key)) : display;
+        const value = escapeHTML(display);
+        const content = key === "name"
+          ? `<span class="player-rank">${String(index + 1).padStart(2, "0")}</span><strong class="module-team-name">${value}</strong><small class="table-sub">${renderLaneLabel(player.lane)}</small>`
+          : key === "kda" ? `<strong>${value}</strong>` : value;
+        return `<td data-filter-value="${escapeHTML(filter.toLowerCase())}" data-filter-column="${key}">${content}</td>`;
+      }).join("")}</tr>`).join("")}</tbody>
     </table></div>
   </section>`;
 }
@@ -1788,6 +1812,10 @@ function renderMatchRowActions(match) {
   return `<div class="match-row-actions"><span class="format-pill">${escapeHTML(match.format)}</span>${video}<button type="button" class="row-action" data-match-id="${escapeHTML(match.id)}" aria-label="View ${escapeHTML(match.teamA)} vs ${escapeHTML(match.teamB)} details" title="Match details">↗</button></div>`;
 }
 
+function matchStageLabel(match) {
+  return match.phase === "Playoffs" ? formatPlayoffStage(match.stage) : match.stage;
+}
+
 function renderLiveMatchRows(league) {
   const allMatches = Object.entries(matchDetails).map(([id, match]) => ({ id, ...match }));
   const scheduled = getFilteredSchedules(league);
@@ -1806,7 +1834,7 @@ function renderLiveMatchRows(league) {
       <div class="schedule-time">${escapeHTML(getMatchLocalTime(match) || "Time TBD")}</div>
       <div class="schedule-teams"><strong>${escapeHTML(match.teamA)}</strong><span class="schedule-vs">vs</span><strong>${escapeHTML(match.teamB)}</strong></div>
       <div class="schedule-league">${escapeHTML(match.league)}</div>
-      <span class="stage-pill">${escapeHTML(match.stage)}</span>
+      <span class="stage-pill" title="${escapeHTML(match.stage)}">${escapeHTML(matchStageLabel(match))}</span>
       ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
@@ -1819,7 +1847,7 @@ function renderLiveMatchRows(league) {
       <div class="schedule-time">${escapeHTML(getMatchLocalTime(match) || "Time TBD")}</div>
       <div class="schedule-teams result-schedule-teams"><strong class="${teamAWon ? "result-winner" : ""}">${escapeHTML(match.teamA)}</strong><span class="result-score">${match.scoreA}</span><span class="score-separator">–</span><span class="result-score">${match.scoreB}</span><strong class="${!teamAWon ? "result-winner" : ""}">${escapeHTML(match.teamB)}</strong></div>
       <div class="schedule-league">${escapeHTML(match.league)}</div>
-      <span class="stage-pill">${escapeHTML(match.stage)}</span>
+      <span class="stage-pill" title="${escapeHTML(match.stage)}">${escapeHTML(matchStageLabel(match))}</span>
       ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
@@ -1843,7 +1871,7 @@ function updateFeaturedMatch(match) {
   card.classList.toggle("fixture-in-progress", inProgress);
   card.querySelector(".fixture-status").hidden = !inProgress;
   card.querySelector(".versus").textContent = inProgress ? `${match.scoreA}–${match.scoreB}` : "VS";
-  card.querySelector(".match-format").textContent = `${match.stage.toUpperCase()} · ${match.format}`;
+  card.querySelector(".match-format").textContent = `${matchStageLabel(match).toUpperCase()} · ${match.format}`;
   const teamBlocks = card.querySelectorAll(".team-copy strong");
   teamBlocks[0].textContent = match.teamA;
   teamBlocks[1].textContent = match.teamB;
