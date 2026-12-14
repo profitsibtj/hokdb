@@ -2,6 +2,7 @@ import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
 import { buildPlayoffBracket, formatPlayoffStage } from "./playoff-bracket.js";
 import { collectHeroStats } from "./hero-stats.js";
+import { collectMilestones, milestones } from "./milestones.js";
 
 const pageLabels = {
   matches: "Matches",
@@ -27,7 +28,9 @@ const toast = document.querySelector("#toast");
 let productionDatabaseAdapter = null;
 let toastTimeout;
 let realtimeRefreshTimer;
-let refreshInProgress = false;
+let refreshRequest = 0;
+let activeRefresh = 0;
+let addingParticipant = false;
 let editingMatchId = "";
 let currentDetailMatchId = "";
 const collapsedGames = new Set();
@@ -123,6 +126,10 @@ let heroStatsSort = { key: "presence", direction: "desc" };
 let heroStatsSearch = "";
 const playerStatsFilters = {};
 const themeStorageKey = "hokdb_color_theme";
+const tournamentHighlightKey = "hokdb_highlighted_tournament";
+let highlightedTournament = "";
+try { highlightedTournament = localStorage.getItem(tournamentHighlightKey) || ""; } catch { /* Storage unavailable. */ }
+let openTournament = highlightedTournament;
 
 function rosterKey(tournament, team) {
   return `${tournament}|${team}`;
@@ -422,11 +429,13 @@ function applyDatabaseRows({ matchRows, scheduleRows, rosterRows, tournamentRows
   return { matches: nextMatches, rosters: nextRosters, settings: nextSettings };
 }
 
-async function refreshProductionData() {
-  if (!productionDatabaseAdapter || refreshInProgress) return;
-  refreshInProgress = true;
+async function refreshProductionData(background = false) {
+  if (!productionDatabaseAdapter || (background && activeRefresh)) return;
+  const request = ++refreshRequest;
+  activeRefresh = request;
   try {
     const rows = await productionDatabaseAdapter.load();
+    if (request !== activeRefresh || (background && !canRefreshRealtimeData())) return;
     const selectedLeague = activePage === "matches"
       ? document.querySelector("#league-select")?.value
       : document.querySelector("[data-module-league]")?.value;
@@ -445,6 +454,10 @@ async function refreshProductionData() {
       return;
     }
     if (activePage === "encyclopedia" && pageContent.querySelector("[data-encyclopedia-admin]")?.dataset.encyclopediaAdmin === String(!!productionDatabaseAdapter.canWrite)) return;
+    if (activePage === "awards" && (selectedLeague === "all" || leagueOptions.includes(selectedLeague))) {
+      renderModulePage("awards", selectedLeague);
+      return;
+    }
     setPage(activePage);
     if (selectedLeague && activePage === "matches") {
       const selector = document.querySelector("#league-select");
@@ -456,12 +469,27 @@ async function refreshProductionData() {
       renderModulePage(activePage, selectedLeague);
     }
   } finally {
-    refreshInProgress = false;
+    if (request === activeRefresh) activeRefresh = 0;
   }
+}
+
+function editingTournament() {
+  if (activePage !== "tournaments") return false;
+  if (pageContent.querySelector("form:focus-within, .tournament-heading:focus-within, [data-participant-edit-row]:not([hidden])")) return true;
+  return [...pageContent.querySelectorAll("form input, form select")].some(field => {
+    if (field.type === "checkbox") return field.checked !== field.defaultChecked;
+    if (field.tagName === "SELECT") {
+      const initial = [...field.options].findIndex(option => option.defaultSelected);
+      return field.selectedIndex !== Math.max(0, initial);
+    }
+    return field.value !== field.defaultValue;
+  });
 }
 
 function canRefreshRealtimeData() {
   return productionDatabaseAdapter
+    && !addingParticipant
+    && !editingTournament()
     && !appShell.hidden
     && document.visibilityState === "visible"
     && modal.hidden
@@ -472,7 +500,7 @@ function canRefreshRealtimeData() {
 function startRealtimeRefresh() {
   clearInterval(realtimeRefreshTimer);
   realtimeRefreshTimer = setInterval(() => {
-    if (canRefreshRealtimeData()) refreshProductionData().catch(() => {});
+    if (canRefreshRealtimeData()) refreshProductionData(true).catch(() => {});
   }, 15000);
 }
 
@@ -523,9 +551,8 @@ async function restoreProductionSession() {
   }
 }
 
-function getTournamentPayload() {
-  return leagueOptions.map((name) => {
-    const config = tournamentSettings[name];
+function getTournamentPayload(settings = tournamentSettings) {
+  return Object.entries(settings).map(([name, config]) => {
     const rawData = { ...(config.rawData || {}) };
     delete rawData.defaultFormat;
     const abbreviations = {};
@@ -552,9 +579,9 @@ function getTournamentPayload() {
   });
 }
 
-async function persistTournamentChanges() {
+async function persistTournamentChanges(settings = tournamentSettings) {
   if (!productionDatabaseAdapter?.canWrite) throw new Error("Admin database access is required.");
-  await productionDatabaseAdapter.saveTournaments(getTournamentPayload());
+  await productionDatabaseAdapter.saveTournaments(getTournamentPayload(settings));
 }
 
 async function finishDatabaseWrite(successMessage) {
@@ -646,31 +673,33 @@ function getPlayoffStageOptions(tournament) {
   return config.playInEnabled ? ["Play-In Stage", ...stages] : stages;
 }
 
-function renderModuleLeagueOptions() {
+function renderModuleLeagueOptions(allLabel = "All leagues") {
   return leagueOptions.map((league) =>
     `<option value="${escapeHTML(league)}">${escapeHTML(league)}</option>`
-  ).join("") + '<option value="all">All leagues</option>';
+  ).join("") + `<option value="all">${allLabel}</option>`;
 }
 
-function renderModuleHeading() {
+function renderModuleHeading(page) {
+  const seasons = page === "heroes" || page === "awards";
   return `<section class="page-heading module-page-heading">
-    <label class="select-wrap"><span class="sr-only">Filter by league</span><select data-module-league aria-label="Filter by league">${renderModuleLeagueOptions()}</select><span class="select-chevron">⌄</span></label>
+    <label class="select-wrap"><span class="sr-only">Filter by ${seasons ? "season" : "league"}</span><select data-module-league>${renderModuleLeagueOptions(seasons ? "All time" : "All leagues")}</select><span class="select-chevron">⌄</span></label>
   </section>`;
 }
 
-function collectPlayerStats(league, matches = getCompletedMatches(league)) {
+function collectPlayerStats(league, matches = getCompletedMatches(league), allTime = false) {
   const players = new Map();
   matches.forEach((match) => match.games.forEach((game) => {
     [["A", game.playersA], ["B", game.playersB]].forEach(([side, entries]) => {
       const team = side === "A" ? match.teamA : match.teamB;
       const teamKills = entries.reduce((sum, teammate) => sum + (teammate.kills || 0), 0);
       entries.forEach((player) => {
-        const key = player.playerId || `${match.league}|${team}|${player.player}`;
+        const key = allTime ? normalizedEntryName(player.player) : player.playerId || `${match.league}|${team}|${player.player}`;
         const entry = players.get(key) || {
           name: player.player, team, tournament: match.league, lane: player.lane, games: 0, wins: 0,
           kills: 0, deaths: 0, assists: 0, gold: 0, damage: 0, damageTaken: 0,
           kpSum: 0, kpGames: 0, multiKills: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, mvp: 0, firstBlood: 0
         };
+        if (allTime && entry.team !== team) entry.team = "Multiple teams";
         entry.games += 1;
         entry.wins += Number(game.winner === team);
         entry.kills += player.kills || 0;
@@ -894,13 +923,21 @@ function renderPlayerStats(league) {
   </section>`;
 }
 
+function getRecordedMatches(league) {
+  return Object.entries(matchDetails)
+    .filter(([, match]) => (league === "all" || match.league === league) && match.games.length)
+    .map(([id, match]) => ({ ...match, id, timeMs: getScheduleSortTime(match),
+      games: match.games.filter(game => game.winner === match.teamA || game.winner === match.teamB) }));
+}
+
 function renderHeroStats(league) {
   const columns = [
     ["name", "HERO"], ["presence", "PRESENCE"], ["picks", "PICKS"], ["pickRate", "PICK %"],
     ["bans", "BANS"], ["banRate", "BAN %"], ["wins", "WINS"], ["winRate", "WIN %"],
     ["kda", "KDA"], ["kp", "KP"], ["bestOn", "BEST ON"], ["players", "PLAYERS"],
+    ["streak", "STREAKS"], ["bigWin", "BIG WIN"], ["bigLoss", "BIG LOSS"],
   ];
-  const { games, heroes } = collectHeroStats(getStatsMatches(league));
+  const { games, heroes } = collectHeroStats(getRecordedMatches(league));
   for (const hero of heroes) {
     if (hero.bestOn) hero.bestOn = getTeamAbbreviation(hero.bestLeague, hero.bestOn);
   }
@@ -925,6 +962,10 @@ function renderHeroStats(league) {
         if (value === null) return "<td>—</td>";
         if (field === "bestOn") return `<td>${escapeHTML(value)} <span class="table-sub">(${hero.record})</span></td>`;
         if (field === "players") return `<td title="${escapeHTML(hero.playerNames)}">${value}</td>`;
+        if (["streak", "bigWin", "bigLoss"].includes(field)) {
+          const win = field !== "bigLoss" && value > 0;
+          return `<td><span class="hero-run ${win ? "win" : "loss"}">${Math.abs(value)}${win ? "W" : "L"}</span></td>`;
+        }
         if (field === "kda") return `<td>${Number.isFinite(value) ? (Math.round(value * 10) / 10).toFixed(1) : "Perfect KDA"}</td>`;
         return `<td>${rateColumns.has(field) ? `${value.toFixed(1)}%` : value}</td>`;
       }).join("")}</tr>`).join("")}
@@ -1200,35 +1241,69 @@ function renderComparedMatches(matches) {
     : `<p class="module-footnote">No direct recorded match between these teams in this league yet.</p>`;
 }
 
+let milestoneFilter = "all";
+let milestonePage = 1;
+
 function renderAchievements(league) {
-  const players = collectPlayerStats(league);
-  const matches = getCompletedMatches(league);
-  const mvpLeader = [...players].sort((a, b) => b.mvp - a.mvp)[0];
-  const seriesWins = new Map();
-  matches.forEach((match) => {
-    const winner = match.scoreA > match.scoreB ? match.teamA : match.teamB;
-    seriesWins.set(winner, (seriesWins.get(winner) || 0) + 1);
-  });
-  const teamLeader = [...seriesWins.entries()].sort((a, b) => b[1] - a[1])[0];
-  const firstBloodLeader = [...players].sort((a, b) => b.firstBlood - a.firstBlood)[0];
+  const matches = getRecordedMatches(league);
+  const players = collectPlayerStats(league, matches, league === "all");
+  const records = new Map();
+  for (const match of getCompletedMatches(league)) {
+    if (match.scoreA === match.scoreB) continue;
+    for (const team of [match.teamA, match.teamB]) {
+      const record = records.get(team) || { team, wins: 0, losses: 0 };
+      const winner = match.scoreA > match.scoreB ? match.teamA : match.teamB;
+      record[team === winner ? "wins" : "losses"]++;
+      records.set(team, record);
+    }
+  }
+  const series = [...records.values()].sort((a,b) => b.wins - a.wins || a.losses - b.losses)[0];
+  const top = [...players].sort((a,b) => (b.deaths ? +b.kda : Infinity) - (a.deaths ? +a.kda : Infinity) || b.games - a.games)[0];
+  function playerAward(icon, title, key) {
+    const leader = players.filter(p => p[key]).sort((a,b) => b[key] - a[key] || a.games - b.games)[0];
+    return [icon, title, leader?.name, leader?.[key], leader && `${leader.team} · ${leader.games} games`];
+  }
   const awards = [
-    { icon: "★", title: "MVP leader", recipient: mvpLeader?.name || "No MVP yet", detail: `${mvpLeader?.mvp || 0} game MVP awards · ${mvpLeader?.team || ""}` },
-    { icon: "⚔", title: "Series leader", recipient: teamLeader?.[0] || "No results yet", detail: `${teamLeader?.[1] || 0} series wins in this league` },
-    { icon: "◎", title: "Top KDA", recipient: players[0]?.name || "No player data", detail: `${players[0]?.kda || "0.00"} KDA · ${players[0]?.team || ""}` },
-    { icon: "♧", title: "First blood", recipient: firstBloodLeader?.name || "No first blood yet", detail: `${firstBloodLeader?.firstBlood || 0} first bloods recorded` }
+    playerAward("★", "MVP leader", "mvp"),
+    ["♛", "Series leader", series?.team, series && `${series.wins}–${series.losses}`, series && `${(100 * series.wins / (series.wins + series.losses)).toFixed(1)}% series win rate`],
+    ["◎", "Top KDA", top?.name, top?.deaths ? top.kda : "Perfect", top && `${top.team} · ${top.kills} / ${top.deaths} / ${top.assists}`],
+    playerAward("⚑", "First blood", "firstBlood"),
   ];
-  return `<section class="achievement-grid">${awards.map((award, index) => `<article class="achievement-card"><span class="achievement-icon achievement-icon-${index}">${award.icon}</span><small>${escapeHTML(award.title)}</small><strong>${escapeHTML(award.recipient)}</strong><p>${escapeHTML(award.detail)}</p></article>`).join("")}</section>
-    <section class="content-card module-card"><div class="section-heading"><div><h2>Milestone board</h2><p>Highlights are calculated from live Supabase match records.</p></div></div>
-      <div class="milestone-list"><div><strong>${matches.length}</strong><span>series recorded</span></div><div><strong>${players.reduce((sum, player) => sum + player.mvp, 0)}</strong><span>MVP awards assigned</span></div><div><strong>${players.reduce((sum, player) => sum + player.firstBlood, 0)}</strong><span>first bloods recorded</span></div></div></section>`;
+  const events = collectMilestones(matches, league === "all").filter(e => milestoneFilter === "all" || e.stat === milestoneFilter);
+  const size = 10;
+  const pages = Math.ceil(events.length / size);
+  milestonePage = Math.min(milestonePage, pages || 1);
+  const rows = events.slice((milestonePage - 1) * size, milestonePage * size);
+  return `<section class="achievement-grid">${awards.map(([icon, title, name, value, detail], index) =>
+    `<article class="achievement-card"><span aria-hidden="true" class="achievement-icon achievement-icon-${index}">${icon}</span>
+      <small>${title}</small><b>${name ? value : "—"}</b>
+      <strong>${escapeHTML(name || "No record yet")}</strong><p>${escapeHTML(detail || "")}</p></article>`).join("")}</section>
+    <section class="content-card module-card">
+      <div class="section-heading milestone-heading"><h2>Milestone board</h2>
+        <div class="milestone-filters">${Object.entries({all: {label: "All"}, ...milestones}).map(([key, item]) =>
+          `<button class="result-page-button" data-milestone-filter="${key}" aria-pressed="${key === milestoneFilter}">${item.label}</button>`).join("")}</div>
+      </div>
+      <div class="milestone-list">${rows.map(({match, team, opponent, game, stat, name, target}) =>
+        `<button class="milestone-row" data-open-match="${escapeHTML(match.id)}">
+          <time>${escapeHTML(getMatchLocalDate(match))}</time>
+          <span><strong>${escapeHTML(name)}</strong> has reached <b>${target.toLocaleString("en-US")} ${milestones[stat].label}</b></span>
+          <span>${escapeHTML(team)} vs ${escapeHTML(opponent)}<small>${escapeHTML(match.league)} · ${escapeHTML(match.stage)}</small></span>
+          <strong>Game ${game}</strong><span aria-hidden="true">↗</span>
+        </button>`).join("") || '<p class="module-footnote">No milestones reached yet.</p>'}</div>
+      ${pages > 1 ? `<nav class="result-pagination" aria-label="Milestone pages">${getResultPageButtons(pages, milestonePage).map(page => page
+        ? `<button class="result-page-button" data-milestone-page="${page}" ${page === milestonePage ? 'aria-current="page"' : ""}>${page}</button>`
+        : '<span aria-hidden="true">…</span>').join("")}</nav>` : ""}
+    </section>`;
 }
 
 function renderModulePage(page, league = leagueOptions[0]) {
   if (page === "compare" && !leagueOptions.includes(league)) league = "all";
-  pageContent.innerHTML = `${renderModuleHeading()}
+  pageContent.innerHTML = `${renderModuleHeading(page)}
     <div class="module-content" id="module-content">${renderModuleContent(page, league)}</div>
     <footer class="page-footer"><span>© 2026 Level Up Indonesia</span></footer>`;
   pageContent.querySelector("[data-module-league]").value = league;
   pageContent.querySelector("[data-module-league]").addEventListener("change", (event) => {
+    if (page === "awards") milestonePage = 1;
     renderModulePage(page, event.target.value);
   });
   pageContent.querySelector("[data-standings-stage]")?.addEventListener("change", (event) => {
@@ -1238,6 +1313,19 @@ function renderModulePage(page, league = leagueOptions[0]) {
   if (page === "roster") bindRosterManagement();
   if (page === "players") bindPlayerStatsControls(league);
   if (page === "heroes") bindHeroStatsControls(league);
+  if (page === "awards") {
+    pageContent.querySelector("#module-content").addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const { openMatch, milestoneFilter: filter, milestonePage: pageNumber } = button.dataset;
+      if (openMatch) return openMatchDetails(openMatch);
+      if (!filter && !pageNumber) return;
+      if (filter) milestoneFilter = filter;
+      milestonePage = Number(pageNumber) || 1;
+      renderModulePage("awards", league);
+      pageContent.querySelector(filter ? '[data-milestone-filter][aria-pressed="true"]' : '[data-milestone-page][aria-current="page"]')?.focus({ preventScroll: true });
+    });
+  }
   if (page === "standings" && standingsStage === "playoffs") {
     pageContent.querySelectorAll("[data-open-match]").forEach((card) => {
       const open = () => openMatchDetails(card.dataset.openMatch);
@@ -1265,9 +1353,15 @@ function renderModuleContent(page, league) {
   return renderAchievements(league);
 }
 
+function highlightTournament(id) {
+  highlightedTournament = id;
+  try { localStorage.setItem(tournamentHighlightKey, id); } catch { /* Keep this session's selection. */ }
+}
+
 function renderTournamentPage() {
-  const tournamentCards = leagueOptions.map((tournament) => {
+  const tournamentCards = leagueOptions.map((tournament, index) => {
     const config = tournamentSettings[tournament];
+    const id = escapeHTML(config.id || tournament);
     const teamRows = (config?.participants || []).map((participant) => {
       const usedByMatch = Object.values(matchDetails).some((match) =>
         match.league === tournament && (match.teamA === participant.team || match.teamB === participant.team)
@@ -1295,9 +1389,18 @@ function renderTournamentPage() {
     const playoffDescription = config?.playoffsEnabled
       ? `${config.bracketFormat === "single-elimination" ? "Single elimination" : "Double elimination"}${config.playInEnabled ? " · Play-in" : ""}`
       : "Group Stage only";
-    return `<article class="content-card tournament-card"><header class="section-heading"><div><h2>${escapeHTML(tournament)}</h2><p>${escapeHTML(playoffDescription)} · ${config?.globalBanPick ? "Global Ban & Pick" : "Standard draft"} · ${(config?.participants || []).length} participants</p></div></header>
+    return `<article class="content-card tournament-card" data-tournament-id="${id}">
+      <header class="tournament-heading">
+        <button type="button" class="tournament-star" aria-label="Highlight ${escapeHTML(tournament)}" title="Highlight tournament">★</button>
+        <h2><button type="button" class="tournament-toggle" aria-controls="tournament-panel-${index}">
+          <span>${escapeHTML(tournament)}<small>${escapeHTML(playoffDescription)} · ${config.globalBanPick ? "Global Ban & Pick" : "Standard draft"} · ${config.participants.length} participants</small></span>
+          <span class="tournament-chevron" aria-hidden="true"></span>
+        </button></h2>
+      </header>
+      <div id="tournament-panel-${index}" hidden>
       ${fields}
       <div class="module-table-wrap"><table class="module-table participant-table"><thead><tr><th>TEAM</th><th>ABBR</th><th>QUALIFICATION ROUTE</th><th>GROUP</th><th>HISTORY</th><th></th></tr></thead><tbody>${teamRows || '<tr><td colspan="6">No participants added yet.</td></tr>'}</tbody></table></div>
+      </div>
     </article>`;
   }).join("");
   const createForm = `<form id="create-tournament-form" class="tournament-create-form">
@@ -1316,6 +1419,40 @@ function renderTournamentPage() {
 }
 
 function bindTournamentControls() {
+  const list = pageContent.querySelector(".tournament-list");
+  const cards = [...list.querySelectorAll(".tournament-card")];
+  function updateCards() {
+    for (const card of cards) {
+      const id = card.dataset.tournamentId;
+      const expanded = id === openTournament;
+      const pinned = id === highlightedTournament;
+      const toggle = card.querySelector(".tournament-toggle");
+      toggle.setAttribute("aria-expanded", String(expanded));
+      card.querySelector("#" + toggle.getAttribute("aria-controls")).hidden = !expanded;
+      card.classList.toggle("is-open", expanded);
+      const star = card.querySelector(".tournament-star");
+      star.setAttribute("aria-pressed", String(pinned));
+      star.title = pinned ? "Remove highlight" : "Highlight tournament";
+      if (pinned && card !== list.firstElementChild) list.prepend(card);
+    }
+  }
+  updateCards();
+  list.addEventListener("click", event => {
+    const button = event.target.closest(".tournament-heading button");
+    if (!button) return;
+    const card = button.closest(".tournament-card");
+    const id = card.dataset.tournamentId;
+    if (button.classList.contains("tournament-star")) {
+      highlightTournament(id === highlightedTournament ? "" : id);
+      list.append(...cards);
+      if (highlightedTournament) openTournament = id;
+    } else {
+      openTournament = openTournament === id ? "" : id;
+    }
+    updateCards();
+    button.focus({ preventScroll: true });
+    button.scrollIntoView({ block: "nearest" });
+  });
   document.querySelector("#create-tournament-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -1336,6 +1473,7 @@ function bindTournamentControls() {
     };
     try {
       await persistTournamentChanges();
+      openTournament = tournamentSettings[name].id;
       await finishDatabaseWrite("Tournament created in Supabase.");
     } catch (error) {
       await showDatabaseWriteError("Tournament", error);
@@ -1391,22 +1529,36 @@ function bindTournamentControls() {
   }));
   document.querySelectorAll("[data-add-participant]").forEach((form) => form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (addingParticipant) return;
     const tournament = form.dataset.addParticipant;
     const team = form.elements.namedItem("team").value.trim();
     const abbreviation = form.elements.namedItem("abbreviation").value.trim().toUpperCase();
-    const participants = tournamentSettings[tournament].participants;
-    if (participants.some((participant) => participant.team.toLowerCase() === team.toLowerCase())) {
-      showToast("This team is already in the tournament.");
+    if (!team || !abbreviation) {
+      showToast("Enter a team name and abbreviation.");
       return;
     }
-    participants.push({ team, abbreviation, route: form.elements.namedItem("route").value, group: normalizeGroup(form.elements.namedItem("group").value) });
-    leagueTeams[tournament].push(team);
-    teamRosters.set(rosterKey(tournament, team), []);
+    const participant = { team, abbreviation, route: form.elements.namedItem("route").value, group: normalizeGroup(form.elements.namedItem("group").value) };
+    addingParticipant = true;
+    const workspace = form.closest(".tournament-list");
+    workspace.inert = true;
     try {
-      await persistTournamentChanges();
+      // The sync endpoint replaces the tournament list. Merge into a fresh snapshot.
+      const { settings } = applyDatabaseRows(await productionDatabaseAdapter.load());
+      const config = settings[tournament];
+      if (!config || config.id !== tournamentSettings[tournament]?.id) throw new Error("Tournament changed. Reopen Tournaments.");
+      if (config.participants.some(entry => entry.team.toLowerCase() === team.toLowerCase())) {
+        showToast("This team is already in the tournament.");
+        return;
+      }
+      config.participants.push(participant);
+      await persistTournamentChanges(settings);
+      form.reset();
       await finishDatabaseWrite("Team added to tournament in Supabase.");
     } catch (error) {
-      await showDatabaseWriteError("Team registration", error);
+      showToast(`Team registration was not saved: ${error.message}`);
+    } finally {
+      workspace.inert = false;
+      addingParticipant = false;
     }
   }));
   document.querySelectorAll("[data-toggle-participant]").forEach((button) => button.addEventListener("click", () => {
@@ -1491,12 +1643,15 @@ function bindTournamentControls() {
     if (button.disabled) return;
     const tournament = button.dataset.deleteTournament;
     if (!window.confirm(`Delete ${tournament} and its participants?`)) return;
+    const id = tournamentSettings[tournament].id || tournament;
     leagueOptions.splice(leagueOptions.indexOf(tournament), 1);
     delete leagueTeams[tournament];
     delete tournamentSettings[tournament];
     for (const key of teamRosters.keys()) if (key.startsWith(`${tournament}|`)) teamRosters.delete(key);
     try {
       await persistTournamentChanges();
+      if (highlightedTournament === id) highlightTournament("");
+      if (openTournament === id) openTournament = "";
       await finishDatabaseWrite("Tournament deleted from Supabase.");
     } catch (error) {
       await showDatabaseWriteError("Tournament deletion", error);
@@ -3042,10 +3197,10 @@ document.querySelector("#theme-button").addEventListener("click", toggleTheme);
 document.querySelector("#gate-theme-button").addEventListener("click", toggleTheme);
 
 document.addEventListener("visibilitychange", () => {
-  if (canRefreshRealtimeData()) refreshProductionData().catch(() => {});
+  if (canRefreshRealtimeData()) refreshProductionData(true).catch(() => {});
 });
 
 window.addEventListener("focus", () => {
-  if (canRefreshRealtimeData()) refreshProductionData().catch(() => {});
+  if (canRefreshRealtimeData()) refreshProductionData(true).catch(() => {});
 });
 

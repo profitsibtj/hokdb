@@ -11,16 +11,18 @@ export function collectHeroStats(matches) {
         name, picks: 0, pickGames: 0, bans: 0, presence: 0, wins: 0,
         kills: 0, deaths: 0, assists: 0, kpSum: 0, kpGames: 0,
         teams: new Map(), players: new Map(),
+        streak: 0, bigWin: 0, bigLoss: 0,
       });
     }
     return heroes.get(key);
   }
 
-  for (const match of matches) {
-    for (const game of match.games) {
+  const ordered = [...matches].sort((a, b) => a.timeMs - b.timeMs || a.id.localeCompare(b.id, "en", { numeric: true }));
+  for (const match of ordered) {
+    for (const game of [...match.games].sort((a, b) => a.gameNumber - b.gameNumber)) {
       if (game.winner !== match.teamA && game.winner !== match.teamB) continue;
       games += 1;
-      const picked = new Set();
+      const picked = new Map();
       const sides = [[match.teamA, game.playersA], [match.teamB, game.playersB]];
       for (const [team, players] of sides) {
         const teamKills = players.reduce((sum, player) => sum + (player.kills || 0), 0);
@@ -29,9 +31,10 @@ export function collectHeroStats(matches) {
           const hero = getHero(player.hero);
           if (!hero || picks.has(hero)) continue;
           picks.add(hero);
-          picked.add(hero);
           hero.picks += 1;
           const win = Number(game.winner === team);
+          // A mirror pick has no single outcome for this hero.
+          picked.set(hero, picked.has(hero) ? 0 : win ? 1 : -1);
           hero.wins += win;
           const record = hero.teams.get(team) || { team, league: match.league, wins: 0, games: 0 };
           record.games++;
@@ -52,9 +55,15 @@ export function collectHeroStats(matches) {
         }
       }
       const banned = new Set([...game.bansA, ...game.bansB].map(getHero).filter(Boolean));
-      for (const hero of picked) hero.pickGames += 1;
+      for (const [hero, outcome] of picked) {
+        hero.pickGames += 1;
+        if (!outcome || !Number.isFinite(match.timeMs)) continue;
+        hero.streak = Math.sign(hero.streak) === outcome ? hero.streak + outcome : outcome;
+        hero.bigWin = Math.max(hero.bigWin, hero.streak);
+        hero.bigLoss = Math.max(hero.bigLoss, -hero.streak);
+      }
       for (const hero of banned) hero.bans += 1;
-      for (const hero of new Set([...picked, ...banned])) hero.presence += 1;
+      for (const hero of new Set([...picked.keys(), ...banned])) hero.presence += 1;
     }
   }
 
@@ -78,6 +87,9 @@ export function collectHeroStats(matches) {
         kp: !hero.picks ? null : hero.kpGames ? 100 * hero.kpSum / hero.kpGames : 0,
         bestOn: best?.team ?? null,
         bestLeague: best?.league,
+        streak: hero.streak || null,
+        bigWin: hero.bigWin || null,
+        bigLoss: hero.bigLoss || null,
         record: best ? `${best.wins}–${best.games - best.wins}` : "",
         players: hero.players.size,
         playerNames: [...hero.players.values()].sort().join(", "),

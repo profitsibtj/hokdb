@@ -729,7 +729,14 @@ body.dark-mode .access-lock { color: var(--dark-accent-text); background: var(--
 .rank-cell, .player-rank { color: #869289 !important; font-variant-numeric: tabular-nums; font-weight: 800; }
 .player-rank { display: inline-block; min-width: 22px; margin-right: 8px; }
 .module-table td .table-sub { color: #849087; font-size: 10px; }
-.hero-stats-table :is(th, td) { padding-inline: clamp(6px, .7vw, 14px); font-variant-numeric: tabular-nums; }
+.hero-stats-table :is(th, td) { padding-inline: clamp(5px, .45vw, 10px); font-variant-numeric: tabular-nums; }
+.hero-stats-table th { letter-spacing: .025em; }
+.hero-stats-table .player-sort-button { gap: 3px; }
+.hero-run { display: inline-block; min-width: 32px; text-align: center; font-size: 11px; font-weight: 800; padding: 3px 6px; border-radius: 5px; }
+.hero-run.win { color: #126845; background: #e4f4eb; }
+.hero-run.loss { color: #a13838; background: #fceaea; }
+body.dark-mode .hero-run.win { color: #91e4bb; background: #204636; }
+body.dark-mode .hero-run.loss { color: #ffb7af; background: #512f32; }
 .hero-stats-table td[title]:not([title=""]) { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .module-footnote { margin: 0; padding: 12px 16px; border-top: 1px solid #eef1ed; color: #78857c; font-size: 11px; line-height: 1.5; }
 .module-table + .module-footnote { border: 0; }
@@ -822,7 +829,7 @@ body.dark-mode .access-lock { color: var(--dark-accent-text); background: var(--
 .compare-match-row > span { color: #7e8a81; font-size: 10px; }
 .compare-match-row > strong { grid-row: span 2; align-self: center; color: #3d4c42; font-size: 12px; }
 .compare-match-row > small { color: #8a958d; font-size: 10px; }
-.achievement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.achievement-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .achievement-card { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 8px; padding: 18px; border: 1px solid #e5eae4; border-radius: 10px; background: linear-gradient(145deg, #fff, #f8fbf7); }
 .achievement-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: #267650; background: #e8f3e9; font-size: 18px; font-weight: 800; }
 .achievement-icon-1 { color: #896d22; background: #f8f0db; }
@@ -831,10 +838,26 @@ body.dark-mode .access-lock { color: var(--dark-accent-text); background: var(--
 .achievement-card > small { color: #7c8980; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .achievement-card > strong { overflow: hidden; max-width: 100%; color: #35443a; font: 800 16px "Manrope", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
 .achievement-card > p { margin: 0; color: #758178; font-size: 11px; }
-.milestone-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; }
-.milestone-list > div { display: grid; gap: 5px; padding: 12px; border: 1px solid #e8ede7; border-radius: 8px; }
-.milestone-list strong { color: #247650; font: 800 22px "Manrope", sans-serif; }
-.milestone-list span { color: #77847a; font-size: 9px; }
+.achievement-card > b { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; font: 800 clamp(16px, 1.6vw, 24px) "Manrope", sans-serif; color: var(--green-dark); }
+.achievement-card > :is(small,strong,p) { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.milestone-heading, .milestone-filters { display: flex; flex-wrap: wrap; align-items: center; }
+.milestone-filters { gap: 5px; }
+.milestone-filters button { padding-inline: 10px; }
+.milestone-filters button[aria-pressed="true"] { color: var(--green-dark); background: var(--soft-green); border-color: var(--green); }
+.milestone-list { padding: 0 19px 12px; }
+.milestone-row { width: 100%; display: grid; grid-template-columns: 100px 1.2fr 1fr 58px 14px; gap: 14px; align-items: center; padding: 13px 6px; border: 0; border-top: 1px solid var(--line); background: transparent; color: #4b5e52; font-size: 12px; text-align: left; overflow-wrap: anywhere; }
+.milestone-row:hover { background: var(--soft-green); }
+.milestone-row small { display: block; margin-top: 3px; font-size: 10px; }
+.milestone-row b { color: var(--green-dark); }
+@media (max-width: 760px) {
+  .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .achievement-card { padding: 12px; }
+  .milestone-list { padding-inline: 10px; }
+  .milestone-row { grid-template-columns: 1fr auto; gap: 6px; }
+  .milestone-row span:first-of-type { grid-area: 1 / 1 / 2 / -1; }
+  .milestone-row time { grid-area: 3 / 1; font-size: 10px; }
+  .milestone-row span:last-child { justify-self: end; }
+}
 .input-helper { margin: -4px 0 8px; color: #7c8980; font-size: 9px; }
 .entry-objectives { display: grid; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e9eee8; }
 .entry-objective-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
@@ -904,9 +927,10 @@ body.dark-mode .compare-match-row > strong { color: var(--dark-text); }
 body.dark-mode .achievement-card { border-color: var(--dark-border); background: linear-gradient(145deg, var(--dark-surface-raised), var(--dark-surface)); }
 body.dark-mode .achievement-card > small, body.dark-mode .achievement-card > p { color: var(--dark-muted); }
 body.dark-mode .achievement-card > strong { color: var(--dark-text); }
-body.dark-mode .milestone-list > div { border-color: var(--dark-border); background: var(--dark-surface-raised); }
-body.dark-mode .milestone-list strong { color: var(--dark-accent-text); }
-body.dark-mode .milestone-list span { color: var(--dark-muted); }
+body.dark-mode .milestone-row { border-color: var(--dark-border); color: var(--dark-muted); }
+body.dark-mode .milestone-row:hover { background: var(--dark-surface-raised); }
+body.dark-mode .milestone-row b, body.dark-mode .achievement-card > b { color: var(--dark-accent-text); }
+body.dark-mode .milestone-filters button[aria-pressed="true"] { background: var(--dark-surface-active); color: var(--dark-accent-text); border-color: var(--dark-accent); }
 body.dark-mode .input-helper { color: var(--dark-muted); }
 body.dark-mode .entry-objectives { border-color: var(--dark-border); }
 body.dark-mode .entry-objective-heading strong, body.dark-mode .entry-objective-team > strong { color: var(--dark-muted); }
@@ -919,7 +943,7 @@ body.dark-mode .entry-objective-team input { border-color: var(--dark-border-str
   .roster-summary > span { font-size: 7px; }
   .roster-summary > strong { font-size: 19px; }
   .roster-summary > small { font-size: 10px; }
-  .roster-team-grid, .achievement-grid { grid-template-columns: 1fr; padding: 10px; }
+  .roster-team-grid { grid-template-columns: 1fr; padding: 10px; }
   .compare-controls { gap: 7px; padding: 12px; }
   .compare-controls .field-label { font-size: 10px; }
   .compare-score-card { gap: 6px; margin: 0 10px 12px; padding: 12px 8px; }
@@ -928,10 +952,6 @@ body.dark-mode .entry-objective-team input { border-color: var(--dark-border-str
   .compare-match-list { padding-right: 10px; padding-left: 10px; }
   .compare-match-row { grid-template-columns: 1fr; }
   .compare-match-row > strong { grid-row: auto; }
-  .milestone-list { gap: 6px; padding: 10px; }
-  .milestone-list > div { padding: 8px 6px; }
-  .milestone-list strong { font-size: 18px; }
-  .milestone-list span { font-size: 9px; }
   .entry-objective-team { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 9px; border: 1px solid #e5eae4; border-radius: 7px; }
   .entry-objective-team > strong { grid-column: 1 / -1; }
   body.dark-mode .entry-objective-team { border-color: var(--dark-border); }
@@ -957,8 +977,22 @@ body.dark-mode .entry-objective-team input { border-color: var(--dark-border-str
 .game-score-strip > span:first-child { text-align: right; }
 .game-score-strip > span:last-child { text-align: left; }
 .game-score-strip > strong { flex: 0 0 auto; }
-.tournament-list { margin-top: 16px; }
-.tournament-card { min-width: 0; }
+.tournament-list { margin-top: 16px; gap: 10px; }
+.tournament-card { min-width: 0; margin-bottom: 0; --event-accent: #167451; --event-bg: #edf7f0; --event-text: #26372c; --event-muted: #65756a; }
+body.dark-mode .tournament-card { --event-accent: var(--dark-accent-text); --event-bg: var(--dark-surface-active); --event-text: var(--dark-text); --event-muted: var(--dark-muted); }
+.tournament-card.is-open { border-color: var(--event-accent); }
+.tournament-heading { display: flex; align-items: center; gap: 8px; padding-left: 10px; }
+.tournament-card.is-open .tournament-heading { background: var(--event-bg); box-shadow: inset 3px 0 var(--event-accent); }
+.tournament-heading h2 { flex: 1; min-width: 0; margin: 0; font: 800 15px "Manrope", sans-serif; }
+.tournament-heading button { border: 0; background: transparent; }
+.tournament-heading button:focus-visible { outline: 2px solid var(--event-accent); outline-offset: -3px; }
+.tournament-star { flex: none; width: 34px; height: 34px; border-radius: 8px; color: var(--event-muted); font-size: 19px; }
+.tournament-star:hover, .tournament-star[aria-pressed="true"] { color: #985a00; background: #ffedbd; }
+.tournament-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 21px 12px 0; text-align: left; overflow-wrap: anywhere; color: var(--event-text); }
+.tournament-toggle:hover, .tournament-toggle[aria-expanded="true"] { color: var(--event-accent); }
+.tournament-toggle small { display: block; margin-top: 3px; color: var(--event-muted); font-size: 11px; font-weight: 500; }
+.tournament-chevron { flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.is-open .tournament-chevron { transform: rotate(225deg); }
 .tournament-edit-form, .tournament-create-form, .participant-add-form, .roster-add-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 14px 16px; }
 .tournament-edit-form label, .tournament-create-form label, .participant-add-form label, .roster-add-form label { display: grid; flex: 1 1 160px; gap: 5px; color: #59665d; font-size: 11px; font-weight: 700; }
 .tournament-edit-form input, .tournament-edit-form select, .tournament-create-form input, .tournament-create-form select, .participant-add-form input, .participant-add-form select, .roster-add-form input, .roster-add-form select { width: 100%; min-width: 0; height: 36px; padding: 0 9px; border: 1px solid #dfe7df; border-radius: 6px; color: #36443b; background: #fff; font-size: 12px; }
