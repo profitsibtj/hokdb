@@ -55,6 +55,7 @@ const mapScheduleFromDb = (row: any): ScheduleEntry => ({
   scheduledAt: row.scheduled_at || "",
   liveLink: row.live_link || "",
   matchNotes: row.match_notes || undefined,
+  isPlayoff: row.is_playoff ?? undefined,
   isFinished: !!row.is_finished,
 });
 
@@ -67,6 +68,7 @@ const mapScheduleToDb = (data: ScheduleEntry) => ({
   scheduled_at: data.scheduledAt || null,
   live_link: data.liveLink || null,
   ...(data.matchNotes === undefined ? {} : { match_notes: data.matchNotes || null }),
+  ...(data.isPlayoff === undefined ? {} : { is_playoff: data.isPlayoff }),
   is_finished: !!data.isFinished,
 });
 

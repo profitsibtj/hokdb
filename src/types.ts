@@ -80,6 +80,7 @@ export interface ScheduleEntry {
   scheduledAt: string;
   liveLink?: string;
   matchNotes?: string;
+  isPlayoff?: boolean;
   isFinished?: boolean;
 }
 

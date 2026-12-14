@@ -198,6 +198,7 @@ function toSchedule(match: PreviewMatch): ScheduleEntry {
     scheduledAt: gmt7ToIso(match.dateISO, match.time || "00:00"),
     liveLink: match.streamUrl,
     matchNotes: match.matchNotes,
+    isPlayoff: match.phase === "Playoffs",
     isFinished: match.finished,
   };
 }

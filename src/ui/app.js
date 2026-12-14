@@ -313,9 +313,7 @@ function mapDatabaseMatch(row, rosterByTeam) {
 function mapDatabaseSchedule(row) {
   const scheduledAt = row.scheduled_at || "";
   const stage = row.match_code || "Scheduled match";
-  const phase = isPlayoffStage(stage)
-    ? "Playoffs"
-    : "Group Stage";
+  const isPlayoff = row.is_playoff ?? (isPlayoffStage(stage) || /^finals?$/i.test(stage.trim()));
   return {
     scheduledAt,
     league: row.league || "Unassigned tournament",
@@ -323,7 +321,7 @@ function mapDatabaseSchedule(row) {
     teamB: row.team_b || "Team B",
     format: normalizeMatchFormat(row.format),
     stage,
-    phase,
+    phase: isPlayoff ? "Playoffs" : "Group Stage",
     date: formatDatabaseDate(scheduledAt),
     dateISO: getGmt7Parts(scheduledAt)?.date || "",
     entryTime: getGmt7Parts(scheduledAt)?.time || "",
@@ -2277,8 +2275,8 @@ function buildEntryPreviewMatch() {
   const scoreA = games.filter((game) => game.winner === teamA).length;
   const scoreB = games.filter((game) => game.winner === teamB).length;
   const rawDate = document.querySelector("#match-form input[type='date']").value;
-  const stage = getEntryStageValue() || document.querySelector("#entry-phase").value;
-  const phase = document.querySelector("#entry-phase").value === "Playoffs" || isPlayoffStage(stage) ? "Playoffs" : "Group Stage";
+  const phase = document.querySelector("#entry-phase").value;
+  const stage = getEntryStageValue() || phase;
   const matchNotes = document.querySelector("#entry-match-notes").value.trim();
   return {
     league: document.querySelector("#entry-league").value,
