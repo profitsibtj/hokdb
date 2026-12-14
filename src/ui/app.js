@@ -741,7 +741,8 @@ function renderPlayoffBrackets(league, stageSelector) {
     const hasBracketSides = sections.some(({ id }) => id === "upper" || id === "lower");
     const format = hasBracketSides || tournamentSettings[tournament]?.bracketFormat !== "single-elimination"
       ? "Double elimination" : "Single elimination";
-    const sectionMarkup = sections.map(({ title, rounds }) => `<section class="bracket-section">
+    function renderBracketSection({ id, title, rounds }) {
+      return `<section class="bracket-section bracket-section-${id}">
       <h4>${title}</h4><div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches }) => `<section class="bracket-round">
       <header><span>${escapeHTML(stage)}</span><small>${stageMatches.length} ${stageMatches.length === 1 ? "match" : "matches"}</small></header>
       <div class="bracket-round-matches">${stageMatches.map((match) => {
@@ -753,9 +754,20 @@ function renderPlayoffBrackets(league, stageSelector) {
           <div class="bracket-team ${winner === match.teamB ? "bracket-winner" : ""}"><span>${escapeHTML(match.teamB)}</span><strong>${completed ? match.scoreB : "–"}</strong></div>
         </article>`;
       }).join("")}</div>
-    </section>`).join("")}</div></section>`).join("");
+    </section>`).join("")}</div></section>`;
+    }
+    const playIn = sections.find(({ id }) => id === "play-in");
+    const mainRounds = sections.filter(({ id }) => id !== "play-in" && id !== "finals");
+    const finals = sections.find(({ id }) => id === "finals");
+    const bracketMarkup = sections.length ? `<div class="bracket-scroll" tabindex="0" role="region" aria-label="${escapeHTML(tournament)} playoff bracket">
+      <div class="bracket-layout">
+        ${playIn ? renderBracketSection(playIn) : ""}
+        ${mainRounds.length ? `<div class="bracket-main">${mainRounds.map(renderBracketSection).join("")}</div>` : ""}
+        ${finals ? renderBracketSection(finals) : ""}
+      </div>
+    </div>` : '<p class="bracket-empty">No playoff matches have been scheduled yet.</p>';
     return `<section class="playoff-tournament"><div class="playoff-tournament-heading"><h3>${escapeHTML(tournament)}</h3><span>${format}</span></div>
-      ${sectionMarkup || '<p class="bracket-empty">No playoff matches have been scheduled yet.</p>'}
+      ${bracketMarkup}
     </section>`;
   }).join("");
   return `<section class="content-card module-card playoff-module">
