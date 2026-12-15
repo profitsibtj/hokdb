@@ -1,486 +1,5 @@
 [
   {
-    "id": "devara",
-    "name": "Devara",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "florentino",
-    "name": "Florentino",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "ata",
-    "name": "Ata",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Child of the Sea",
-        "description": "His lost Health is preserved in a temporary Health buffer. Dealing damage converts buffered Health into actual Health. After a while, the buffered Health will begin to gradually diminish. His Basic Attacks deal extra damage.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Wavewalking",
-        "description": "Leaps into the air and slams down twice, dealing damage with each slam. The second slam launched enemies. Gains crowd control immunity while using the skill.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Sea Anchor",
-        "description": "Hurls an anchor in the target direction, dealing damage and slowing enemies. If the anchor hits terrain, he will be dragged to the contact point, dealing damage and knocking back enemies. His next Basic Attack will be enhanced with a pulling effect.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Ghost Ship",
-        "description": "Builds temporary terrain along the outer edge of a cone-shaped area, dealing damage to enemies within it. Gains crowd control immunity while using the skill. He can use the skill again to make the temporary terrain disappear early.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/ata.webp"
-  },
-  {
-    "id": "bai-qi",
-    "name": "Bai Qi",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Reaper's Revenge",
-        "description": "Gains Energy when dealing or taking damage, increasing his Movement Speed and enhancing his recovery effects.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Blood Echo",
-        "description": "Deals damage to nearby enemies and recovers Health. Charging up will boost the skill's effects.\n\nPassive: When taking damage, there is a chance to automatically trigger Skill 1.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Deathscythe",
-        "description": "Summons scythes in the target direction, pulling back enemies within range while inflicting damage and slow.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Lay Waste",
-        "description": "Leaps to the target location and taunts enemies while dealing damage and enhancing his recovery effects.\n\nTaunt duration increases with Max Health.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/bai-qi.webp"
-  },
-  {
-    "id": "athena",
-    "name": "Athena",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Divine Awakening",
-        "description": "Able to move in her true form (Divine form) after dying. When resurrected, flies toward the nearest allied tower, dealing damage and launching enemies within takeoff range.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Holy Advance",
-        "description": "Raises her shield and dashes, knocking back and dealing damage to enemies, while gaining a shield. During the shield's duration, she gains crowd control immunity.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Unstoppable Spear",
-        "description": "Dashes in the target direction and enhances the next Basic Attack, charging at the enemy and dealing damage to them. Hitting the same target 3 times successively deals extra damage equal to lost Health.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Immovable Aegis",
-        "description": "Raises a shield that grants crowd control immunity. Damage taken while the shield is up will be returned after a brief delay, dealing damage to enemies within range.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/athena.webp"
-  },
-  {
-    "id": "augran",
-    "name": "Augran",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Soul Resonance",
-        "description": "Basic Attacks can connect to an enemy's soul, dealing damage continuously unless the enemy breaks free. When the connection ends, it deals a large amount of damage.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Path of Passing",
-        "description": "Carves a path to the afterlife, dealing damage to enemies hit (full contact damage against non-hero units). The path accelerates when it hits walls or the Life-Death Border, then deals extra damage. By traversing on the path, he can ignore terrain and gain Movement Speed. Hitting a wall for the first time generates an afterlife bridge, and he gains Movement Speed when crossing the bridge while enemies nearby are slows. Using this skill again causes him to enter the Seer State.\nSeer State: Basic Attacks will kill targets with low Health instantly.\nThe dagger-axe can be summoned back when the cooldown ends.\nOnly hero Dyadia Dyadia can traverse active afterlife bridge properly.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Death's Precipice",
-        "description": "Deals damage and inflicts slows on enemies to the front, then generates a Life-Death Border which damages, slows, and marks enemies who touch it. His next Basic Attack attacks up to 3 additional marked targets, dealing extra damage and recovering his Health (half recovery effect against non-hero units).",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Conductor of Souls",
-        "description": "Descends from the sky, damaging and knocking back nearby enemies. Hitting an enemy hero will recovering his Health (and increases recovery effect) and summon their spirit counterpart to assist him. Enters the Seer State after, in which his Basic Attacks will kill targets with low Health instantly.\nSpirit counterparts inherit some of his Physical Damage percentage as only Basic Attacks used but higher Movement Speed and Attack Speed.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/augran.webp"
-  },
-  {
-    "id": "biron",
-    "name": "Biron",
-    "skills": [
-      {
-        "type": "Passive",
-        "name": "Fearless Chariot",
-        "description": "Charges up when Basic Attacks and unenhanced skills hit. Charged skills gain extra effects. When charged to at least 1 bars, Basic Attacks recover Health on hit.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 1",
-        "name": "Electrifying Charge",
-        "description": "Swings his weapon in the target direction, dealing damage and recovering Health with every hit.\n\nWhile charged, deals more damage and recovers more Health.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Skill 2",
-        "name": "Storm Strike",
-        "description": "Dashes in the target direction, gaining an enhanced Basic Attack that deals damage and slows targets.\n\nWhile charged, the next Basic Attack deals more damage, and the slow effect is changed to a launching effect.",
-        "cooldown": "",
-        "cost": ""
-      },
-      {
-        "type": "Ultimate",
-        "name": "Force Field Suppression",
-        "description": "Damages and slows nearby enemies while gaining a shield.\n\nWhen charged, deals more damage, grants a stronger shield, and generates an electric wave that damage nearby enemies while stealing Movement Speed from enemy heroes.",
-        "cooldown": "",
-        "cost": ""
-      }
-    ],
-    "imagePath": "encyclopedia/images/biron.webp"
-  },
-  {
-    "id": "butterfly",
-    "name": "Butterfly",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "cai-yan",
-    "name": "Cai Yan",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "chano",
-    "name": "Chano",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "charlotte",
-    "name": "Charlotte",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "chicha",
-    "name": "Chicha",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "cirrus",
-    "name": "Cirrus",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "consort-yu",
-    "name": "Consort Yu",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "da-qiao",
-    "name": "Da Qiao",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "daji",
-    "name": "Daji",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dharma",
-    "name": "Dharma",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "di-renjie",
-    "name": "Di Renjie",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dian-wei",
-    "name": "Dian Wei",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "diaochan",
-    "name": "Diaochan",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dolia",
-    "name": "Dolia",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "donghuang",
-    "name": "Donghuang",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dr-bian",
-    "name": "Dr Bian",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dun",
-    "name": "Dun",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dunshan",
-    "name": "Dunshan",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "dyadia",
-    "name": "Dyadia",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "erin",
-    "name": "Erin",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "fang",
-    "name": "Fang",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "fatih",
-    "name": "Fatih",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "feyd",
-    "name": "Feyd",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "flowborn-assassin",
-    "name": "Flowborn (Assassin)",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "flowborn-mage",
-    "name": "Flowborn (Mage)",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "flowborn-marksman",
-    "name": "Flowborn (Marksman)",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "flowborn-roamer",
-    "name": "Flowborn (Roamer)",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "flowborn-tank",
-    "name": "Flowborn (Tank)",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "fuzi",
-    "name": "Fuzi",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "gan-mo",
-    "name": "Gan & Mo",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "gao",
-    "name": "Gao",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "gao-changgong",
-    "name": "Gao Changgong",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "garo",
-    "name": "Garo",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "garuda",
-    "name": "Garuda",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "guan-yu",
-    "name": "Guan Yu",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "guiguzi",
-    "name": "Guiguzi",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "han-xin",
-    "name": "Han Xin",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "haya",
-    "name": "Haya",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "heino",
-    "name": "Heino",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "hou-yi",
-    "name": "Hou Yi",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "huang-zhong",
-    "name": "Huang Zhong",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "jing",
-    "name": "Jing",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "kaizer",
-    "name": "Kaizer",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "kongming",
-    "name": "Kongming",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "kui",
-    "name": "Kui",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "lady-sun",
-    "name": "Lady Sun",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "lady-zhen",
-    "name": "Lady Zhen",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "lam",
-    "name": "Lam",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
-    "id": "lapulapu",
-    "name": "Lapulapu",
-    "skills": [],
-    "imagePath": ""
-  },
-  {
     "id": "agudo",
     "name": "Agudo",
     "alias": "Wild Rider",
@@ -774,5 +293,3148 @@
       }
     ],
     "imagePath": "encyclopedia/images/arthur.webp"
+  },
+  {
+    "id": "ata",
+    "name": "Ata",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Child of the Sea",
+        "description": "His lost Health is preserved in a temporary Health buffer. Dealing damage converts buffered Health into actual Health. After a while, the buffered Health will begin to gradually diminish. His Basic Attacks deal extra damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Wavewalking",
+        "description": "Leaps into the air and slams down twice, dealing damage with each slam. The second slam launched enemies. Gains crowd control immunity while using the skill.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Sea Anchor",
+        "description": "Hurls an anchor in the target direction, dealing damage and slowing enemies. If the anchor hits terrain, he will be dragged to the contact point, dealing damage and knocking back enemies. His next Basic Attack will be enhanced with a pulling effect.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Ghost Ship",
+        "description": "Builds temporary terrain along the outer edge of a cone-shaped area, dealing damage to enemies within it. Gains crowd control immunity while using the skill. He can use the skill again to make the temporary terrain disappear early.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/ata.webp",
+    "alias": "White Anchor"
+  },
+  {
+    "id": "athena",
+    "name": "Athena",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Divine Awakening",
+        "description": "Able to move in her true form (Divine form) after dying. When resurrected, flies toward the nearest allied tower, dealing damage and launching enemies within takeoff range.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Holy Advance",
+        "description": "Raises her shield and dashes, knocking back and dealing damage to enemies, while gaining a shield. During the shield's duration, she gains crowd control immunity.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Unstoppable Spear",
+        "description": "Dashes in the target direction and enhances the next Basic Attack, charging at the enemy and dealing damage to them. Hitting the same target 3 times successively deals extra damage equal to lost Health.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Immovable Aegis",
+        "description": "Raises a shield that grants crowd control immunity. Damage taken while the shield is up will be returned after a brief delay, dealing damage to enemies within range.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/athena.webp",
+    "alias": "Sacred Warrior"
+  },
+  {
+    "id": "augran",
+    "name": "Augran",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Soul Resonance",
+        "description": "Basic Attacks can connect to an enemy's soul, dealing damage continuously unless the enemy breaks free. When the connection ends, it deals a large amount of damage.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Path of Passing",
+        "description": "Carves a path to the afterlife, dealing damage to enemies hit (full contact damage against non-hero units). The path accelerates when it hits walls or the Life-Death Border, then deals extra damage. By traversing on the path, he can ignore terrain and gain Movement Speed. Hitting a wall for the first time generates an afterlife bridge, and he gains Movement Speed when crossing the bridge while enemies nearby are slows. Using this skill again causes him to enter the Seer State.\nSeer State: Basic Attacks will kill targets with low Health instantly.\nThe dagger-axe can be summoned back when the cooldown ends.\nOnly hero Dyadia Dyadia can traverse active afterlife bridge properly.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Death's Precipice",
+        "description": "Deals damage and inflicts slows on enemies to the front, then generates a Life-Death Border which damages, slows, and marks enemies who touch it. His next Basic Attack attacks up to 3 additional marked targets, dealing extra damage and recovering his Health (half recovery effect against non-hero units).",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Conductor of Souls",
+        "description": "Descends from the sky, damaging and knocking back nearby enemies. Hitting an enemy hero will recovering his Health (and increases recovery effect) and summon their spirit counterpart to assist him. Enters the Seer State after, in which his Basic Attacks will kill targets with low Health instantly.\nSpirit counterparts inherit some of his Physical Damage percentage as only Basic Attacks used but higher Movement Speed and Attack Speed.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/augran.webp",
+    "alias": "Soulguide"
+  },
+  {
+    "id": "bai-qi",
+    "name": "Bai Qi",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Reaper's Revenge",
+        "description": "Gains Energy when dealing or taking damage, increasing his Movement Speed and enhancing his recovery effects.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Blood Echo",
+        "description": "Deals damage to nearby enemies and recovers Health. Charging up will boost the skill's effects.\n\nPassive: When taking damage, there is a chance to automatically trigger Skill 1.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Deathscythe",
+        "description": "Summons scythes in the target direction, pulling back enemies within range while inflicting damage and slow.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Lay Waste",
+        "description": "Leaps to the target location and taunts enemies while dealing damage and enhancing his recovery effects.\n\nTaunt duration increases with Max Health.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/bai-qi.webp",
+    "alias": "Ultimate Weapon"
+  },
+  {
+    "id": "biron",
+    "name": "Biron",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Fearless Chariot",
+        "description": "Charges up when Basic Attacks and unenhanced skills hit. Charged skills gain extra effects. When charged to at least 1 bars, Basic Attacks recover Health on hit.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 1",
+        "name": "Electrifying Charge",
+        "description": "Swings his weapon in the target direction, dealing damage and recovering Health with every hit.\n\nWhile charged, deals more damage and recovers more Health.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Skill 2",
+        "name": "Storm Strike",
+        "description": "Dashes in the target direction, gaining an enhanced Basic Attack that deals damage and slows targets.\n\nWhile charged, the next Basic Attack deals more damage, and the slow effect is changed to a launching effect.",
+        "cooldown": "",
+        "cost": ""
+      },
+      {
+        "type": "Ultimate",
+        "name": "Force Field Suppression",
+        "description": "Damages and slows nearby enemies while gaining a shield.\n\nWhen charged, deals more damage, grants a stronger shield, and generates an electric wave that damage nearby enemies while stealing Movement Speed from enemy heroes.",
+        "cooldown": "",
+        "cost": ""
+      }
+    ],
+    "imagePath": "encyclopedia/images/biron.webp",
+    "alias": "Sparkmace"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "skills": [
+      {
+        "name": "Assassination",
+        "type": "Passive",
+        "description": "Three marks from takedowns or farming let her cast a skill without starting its cooldown."
+      },
+      {
+        "name": "Whirlwind",
+        "type": "Skill 1",
+        "description": "Spins through nearby foes, shielding herself and gaining speed."
+      },
+      {
+        "name": "Sword Propel",
+        "type": "Skill 2",
+        "description": "Sends a slowing sword strike forward."
+      },
+      {
+        "name": "Death Dealer",
+        "type": "Ultimate",
+        "description": "Jumps onto an enemy and can jump again if they die soon after."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Death's Whisper"
+  },
+  {
+    "id": "cai-yan",
+    "name": "Cai Yan",
+    "skills": [
+      {
+        "name": "Can't Touch This",
+        "type": "Passive",
+        "description": "Taking a hit periodically triggers healing and a burst of speed."
+      },
+      {
+        "name": "Healing Hymn",
+        "type": "Skill 1",
+        "description": "Speeds up while healing nearby allies in pulses."
+      },
+      {
+        "name": "Earworm",
+        "type": "Skill 2",
+        "description": "Bounces a stunning note between opponents."
+      },
+      {
+        "name": "Tune of Tranquility",
+        "type": "Ultimate",
+        "description": "Protects the weakest nearby ally with healing and both defenses."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Healing Tone"
+  },
+  {
+    "id": "chano",
+    "name": "Chano",
+    "skills": [
+      {
+        "name": "Hunting",
+        "type": "Passive",
+        "description": "Brush grants a speed boost, a leap on exit and a stronger double shot."
+      },
+      {
+        "name": "Soaring Signal",
+        "type": "Skill 1",
+        "description": "Vaults over terrain and fires a knockback arrow from the air."
+      },
+      {
+        "name": "Lupine Trap",
+        "type": "Skill 2",
+        "description": "Places a trap that calls a wolf to attack whoever triggers it."
+      },
+      {
+        "name": "Leader Stance",
+        "type": "Ultimate",
+        "description": "Calls wolves and gains faster, stronger shots while moving."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Packleader"
+  },
+  {
+    "id": "charlotte",
+    "name": "Charlotte",
+    "skills": [
+      {
+        "name": "SPLASH GRADATION",
+        "type": "Passive",
+        "description": "Landing a skill upgrades a different move and builds marks for a stronger attack."
+      },
+      {
+        "name": "TRI-SLASH",
+        "type": "Skill 1",
+        "description": "Cuts a triangle ahead and gains speed on impact."
+      },
+      {
+        "name": "SPLASH FOUNT",
+        "type": "Skill 2",
+        "description": "Lunges with repeated thrusts that heal on contact."
+      },
+      {
+        "name": "POWER GRADATION",
+        "type": "Ultimate",
+        "description": "Traces a seven-point star, slowing foes while resisting control and damage."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Rose Fencer"
+  },
+  {
+    "id": "chicha",
+    "name": "Chicha",
+    "skills": [
+      {
+        "name": "Successor Of The Five Arms",
+        "type": "Passive",
+        "description": "Attacking changes weapons and heals Chicha; hits build speed and Fighting Spirit."
+      },
+      {
+        "name": "Peak-Crushing Polearm",
+        "type": "Skill 1",
+        "description": "Dashes and launches foes. Offensive form uses Hell-Binding Dagger-Axe; Sky-Shattering Bow kicks and shoots enemies toward walls."
+      },
+      {
+        "name": "World-Splitting Spear",
+        "type": "Skill 2",
+        "description": "Pushes enemies back and heals. Realm-Sweeping Halberd sweeps instead, while Star-Felling Arrow grants protection during a volley."
+      },
+      {
+        "name": "Return of the Armsmaster",
+        "type": "Ultimate",
+        "description": "Raises movement and attack speed and sustains Overkill form."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Forge Maiden"
+  },
+  {
+    "id": "cirrus",
+    "name": "Cirrus",
+    "skills": [
+      {
+        "name": "Through the Clouds",
+        "type": "Passive",
+        "description": "Attacks grant speed. From level four, Cirrus can cross terrain freely."
+      },
+      {
+        "name": "Cloud Descending",
+        "type": "Skill 1",
+        "description": "Charges a stunning dash and can retreat after hitting a hero."
+      },
+      {
+        "name": "Razor Wind",
+        "type": "Skill 2",
+        "description": "Slowing blades strike twice and temporarily turn attacks into faster ranged shots."
+      },
+      {
+        "name": "Soaring Whirlwind",
+        "type": "Ultimate",
+        "description": "Grabs a hero, flies up and slams them down in an area."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Razorwing"
+  },
+  {
+    "id": "consort-yu",
+    "name": "Consort Yu",
+    "skills": [
+      {
+        "name": "Blessing of the Dryads",
+        "type": "Passive",
+        "description": "Attacks may fire a slowing pair of bolts."
+      },
+      {
+        "name": "Oak Bolt",
+        "type": "Skill 1",
+        "description": "Fires through a line of enemies after a windup that shrinks with attack speed."
+      },
+      {
+        "name": "Protecting Winds",
+        "type": "Skill 2",
+        "description": "Blocks physical damage, grants speed and empowers the next shot."
+      },
+      {
+        "name": "Vaulting Shot",
+        "type": "Ultimate",
+        "description": "Vaults off a target, briefly disabling them and firing on the way back."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Woodland Ranger"
+  },
+  {
+    "id": "da-qiao",
+    "name": "Da Qiao",
+    "skills": [
+      {
+        "name": "Law of Infinity",
+        "type": "Passive",
+        "description": "Moves faster and can reactivate tides for another hit."
+      },
+      {
+        "name": "Leaping Koi Tide",
+        "type": "Skill 1",
+        "description": "Sends koi forward, launching foes and leaving a damaging current."
+      },
+      {
+        "name": "Sea of Fate",
+        "type": "Skill 2",
+        "description": "Opens a route for an ally to return to base and back."
+      },
+      {
+        "name": "Severing Surge",
+        "type": "Skill 3",
+        "description": "Disrupts enemies with a wave that continues to hurt them."
+      },
+      {
+        "name": "Eye of the Whirlpool",
+        "type": "Ultimate",
+        "description": "Creates a damaging teleport destination for allies and gains a shield."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Lanternlight"
+  },
+  {
+    "id": "daji",
+    "name": "Daji",
+    "skills": [
+      {
+        "name": "Captivate",
+        "type": "Passive",
+        "description": "Spell hits strip magic defense up to three times."
+      },
+      {
+        "name": "Soul Impact",
+        "type": "Skill 1",
+        "description": "Projects a damaging wave in a straight line."
+      },
+      {
+        "name": "Strike a Pose",
+        "type": "Skill 2",
+        "description": "Charms one enemy, stunning them on impact."
+      },
+      {
+        "name": "Heartbreaker",
+        "type": "Ultimate",
+        "description": "Fires five magical strikes at nearby targets."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Heartseeker"
+  },
+  {
+    "id": "devara",
+    "name": "Devara",
+    "skills": [
+      {
+        "name": "Wish of the Living",
+        "type": "Passive",
+        "description": "Swings faster up close and follows basic skills with a healing strike."
+      },
+      {
+        "name": "Thunderblaze",
+        "type": "Skill 1",
+        "description": "Dashes through opponents under a shield."
+      },
+      {
+        "name": "Divine Judgment",
+        "type": "Skill 2",
+        "description": "Repels enemies in front, pushing closer targets farther."
+      },
+      {
+        "name": "Millennium Echo",
+        "type": "Ultimate",
+        "description": "Crosses terrain during transformation and strikes nearby targets with magic, favoring heroes."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Thunderous Deep"
+  },
+  {
+    "id": "dharma",
+    "name": "Dharma",
+    "skills": [
+      {
+        "name": "Heart Meridian Mantra",
+        "type": "Passive",
+        "description": "Casting strengthens both defenses and adds a slow to empowered punches."
+      },
+      {
+        "name": "Formlessness Mantra",
+        "type": "Skill 1",
+        "description": "Rushes into enemies to interrupt them."
+      },
+      {
+        "name": "Enlightenment Mantra",
+        "type": "Skill 2",
+        "description": "Heals while punching foes ahead."
+      },
+      {
+        "name": "Truth Mantra",
+        "type": "Ultimate",
+        "description": "Kicks enemies away. Wall collisions stun and deal bonus damage."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Martial Monk"
+  },
+  {
+    "id": "di-renjie",
+    "name": "Di Renjie",
+    "skills": [
+      {
+        "name": "Swift Justice",
+        "type": "Passive",
+        "description": "Successive attacks build movement and attack speed up to five times."
+      },
+      {
+        "name": "Respect the Law",
+        "type": "Skill 1",
+        "description": "Throws tokens and randomly empowers every third shot."
+      },
+      {
+        "name": "Legal Immunity",
+        "type": "Skill 2",
+        "description": "Cleanses himself with a burst of tokens and briefly evades damage."
+      },
+      {
+        "name": "Imperial Order",
+        "type": "Ultimate",
+        "description": "Stuns the first hero struck and lowers both defenses."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Magistrate"
+  },
+  {
+    "id": "dian-wei",
+    "name": "Dian Wei",
+    "skills": [
+      {
+        "name": "Mounting Rage",
+        "type": "Passive",
+        "description": "Cleansing control with skills increases attack power and reach."
+      },
+      {
+        "name": "Holding on to Sanity",
+        "type": "Skill 1",
+        "description": "Accelerates and powers up the next strike."
+      },
+      {
+        "name": "Outburst",
+        "type": "Skill 2",
+        "description": "Slows surrounding targets and gains stronger lifesteal and attack speed on hit."
+      },
+      {
+        "name": "Leap of Fury",
+        "type": "Ultimate",
+        "description": "Leaps onto an opponent, slowing them and boosting subsequent damage."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Berserker"
+  },
+  {
+    "id": "diaochan",
+    "name": "Diaochan",
+    "skills": [
+      {
+        "name": "Explosion of Fragrance",
+        "type": "Passive",
+        "description": "Completing a mark triggers a slowing blast and heals Diaochan."
+      },
+      {
+        "name": "Returning Lotus",
+        "type": "Skill 1",
+        "description": "Sends a lotus out and back, hitting along both paths."
+      },
+      {
+        "name": "Petals in the Wind",
+        "type": "Skill 2",
+        "description": "Dodges during a dash and fires petals that shorten the wait for another dash."
+      },
+      {
+        "name": "Flowery Potential",
+        "type": "Ultimate",
+        "description": "Creates a circle where her first two skills recharge faster."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Lotusdancer"
+  },
+  {
+    "id": "dolia",
+    "name": "Dolia",
+    "skills": [
+      {
+        "name": "Mermaid's Gift",
+        "type": "Passive",
+        "description": "Water grants regeneration, slow resistance and splashing attacks."
+      },
+      {
+        "name": "Ode",
+        "type": "Skill 1",
+        "description": "Sings a series of slowing waves. In water the finale pushes enemies away."
+      },
+      {
+        "name": "Wavebreaker",
+        "type": "Skill 2",
+        "description": "Forms a pool that restores health and mana to allies inside."
+      },
+      {
+        "name": "Celestial Melody",
+        "type": "Ultimate",
+        "description": "Takes over an ally's longest remaining cooldown, prioritizing her bonded partner."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Seasinger"
+  },
+  {
+    "id": "donghuang",
+    "name": "Donghuang",
+    "skills": [
+      {
+        "name": "Soul Sacrifice",
+        "type": "Passive",
+        "description": "Orbiting spheres drain health from enemies they touch."
+      },
+      {
+        "name": "Eclipse",
+        "type": "Skill 1",
+        "description": "Creates a sphere while damaging nearby foes."
+      },
+      {
+        "name": "Dark Impact",
+        "type": "Skill 2",
+        "description": "Expends spheres to bombard an area, slowing then stunning targets."
+      },
+      {
+        "name": "Forsaken Contract",
+        "type": "Ultimate",
+        "description": "Suppresses one hero and links the damage taken by both participants."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Harbinger"
+  },
+  {
+    "id": "dr-bian",
+    "name": "Dr Bian",
+    "skills": [
+      {
+        "name": "Malicious Practice",
+        "type": "Passive",
+        "description": "Stacks poison on opponents and healing marks on allies."
+      },
+      {
+        "name": "Deadly Panacea",
+        "type": "Skill 1",
+        "description": "Stores up to three flasks that create slowing poison zones."
+      },
+      {
+        "name": "Fatal Diagnosis",
+        "type": "Skill 2",
+        "description": "Throws medicine through units, healing allies and poisoning foes."
+      },
+      {
+        "name": "Master of Life",
+        "type": "Ultimate",
+        "description": "Consumes marks to amplify nearby healing and damage."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Curious Mixture"
+  },
+  {
+    "id": "dun",
+    "name": "Dun",
+    "skills": [
+      {
+        "name": "Unyeilding Might",
+        "type": "Passive",
+        "description": "When wounded, Dun can trigger a period of healing on hit."
+      },
+      {
+        "name": "Wind Slash",
+        "type": "Skill 1",
+        "description": "Slows with a slash and unlocks a follow-up on contact."
+      },
+      {
+        "name": "Gale's Benediction",
+        "type": "Skill 2",
+        "description": "Shields Dun and adds true damage to three attacks."
+      },
+      {
+        "name": "Unruly Blade",
+        "type": "Ultimate",
+        "description": "Hooks a location or enemy with his chain blade and pulls himself forward."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Belligerence"
+  },
+  {
+    "id": "dunshan",
+    "name": "Dunshan",
+    "skills": [
+      {
+        "name": "Moving Mountain",
+        "type": "Passive",
+        "description": "Gains bonus attack damage and can fire slowing shots while guarding."
+      },
+      {
+        "name": "Bastion",
+        "type": "Skill 1",
+        "description": "Attaches to shield an ally or helps restore a tower."
+      },
+      {
+        "name": "Collision Course",
+        "type": "Skill 2",
+        "description": "Charges into a hero and throws them behind him, stunning nearby enemies."
+      },
+      {
+        "name": "Allshield",
+        "type": "Ultimate",
+        "description": "Slams a shield down to repel foes, then advances it to launch them."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Shield Eternal"
+  },
+  {
+    "id": "dyadia",
+    "name": "Dyadia",
+    "skills": [
+      {
+        "name": "Melodic Swing",
+        "type": "Passive",
+        "description": "Periodically swings toward a foe with a disruptive attack."
+      },
+      {
+        "name": "Heartlink",
+        "type": "Skill 1",
+        "description": "Links allies with blessings that heal when they meet."
+      },
+      {
+        "name": "Bitter Farewell",
+        "type": "Skill 2",
+        "description": "Reveals and hurts cursed enemies, punishing them for gathering."
+      },
+      {
+        "name": "Destined Encounter",
+        "type": "Ultimate",
+        "description": "Sends wisps through the fight to bless allies and curse opponents."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Bondweaver"
+  },
+  {
+    "id": "erin",
+    "name": "Erin",
+    "skills": [
+      {
+        "name": "Elf Dance",
+        "type": "Passive",
+        "description": "Full energy grants speed, a Laurel and an empowered shot."
+      },
+      {
+        "name": "Dance - Leaf Greeting",
+        "type": "Skill 1",
+        "description": "Fires a leaf that creates a slowing ring and builds marks."
+      },
+      {
+        "name": "Twirl - Forest Whisper",
+        "type": "Skill 2",
+        "description": "Refills energy, resists slows and speeds up attacks."
+      },
+      {
+        "name": "Waltz - Laurel Bloom",
+        "type": "Ultimate",
+        "description": "Spends accumulated Laurels to fire while moving faster."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Laurel Princess"
+  },
+  {
+    "id": "fang",
+    "name": "Fang",
+    "skills": [
+      {
+        "name": "Going Undercover",
+        "type": "Passive",
+        "description": "Detects nearby heroes at intervals and hits monsters and minions harder."
+      },
+      {
+        "name": "Target Sighted",
+        "type": "Skill 1",
+        "description": "Extends attack range and speed to stack hits on a marked target."
+      },
+      {
+        "name": "Wheel Away",
+        "type": "Skill 2",
+        "description": "Dashes out of reach, leaving a slowing trail."
+      },
+      {
+        "name": "Bladestorm",
+        "type": "Ultimate",
+        "description": "Spins a blade in place to slow and repeatedly hit foes."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Private Ear"
+  },
+  {
+    "id": "fatih",
+    "name": "Fatih",
+    "skills": [
+      {
+        "name": "Only the Strong",
+        "type": "Passive",
+        "description": "Skills prime a sword wave for his following attack."
+      },
+      {
+        "name": "The King's Blade",
+        "type": "Skill 1",
+        "description": "Dashes through enemies and launches them on the third use."
+      },
+      {
+        "name": "The King's Return",
+        "type": "Skill 2",
+        "description": "Projects a slowing sword wave and restores health."
+      },
+      {
+        "name": "Sacred Tree Blessing",
+        "type": "Ultimate",
+        "description": "Breaks control and damages surrounding foes."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Mighty Conqueror"
+  },
+  {
+    "id": "feyd",
+    "name": "Feyd",
+    "skills": [
+      {
+        "name": "Jade Carriage - View from Above",
+        "type": "Passive",
+        "description": "Wall travel improves vision and helps recharge movement."
+      },
+      {
+        "name": "Jade Chase - Returning Strike",
+        "type": "Skill 1",
+        "description": "Launches foes during a dash and enhances three hits to heal on land or bounce from walls."
+      },
+      {
+        "name": "Stepping on Jade",
+        "type": "Skill 2",
+        "description": "Leaps onto a wall or crosses between walls."
+      },
+      {
+        "name": "Hardened Jade Seal",
+        "type": "Ultimate",
+        "description": "Marks nearby targets before a second cast delivers four strikes."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Featherfoot"
+  },
+  {
+    "id": "florentino",
+    "name": "Florentino",
+    "skills": [],
+    "imagePath": ""
+  },
+  {
+    "id": "flowborn-assassin",
+    "name": "Flowborn (Assassin)",
+    "skills": [
+      {
+        "name": "Flow of the World",
+        "type": "Passive",
+        "description": "Adjusts stats at base and spends Flow on stronger strikes."
+      },
+      {
+        "name": "Convergence",
+        "type": "Skill 1",
+        "description": "Repels foes, restores health and replenishes Flow while accelerating skill recovery."
+      },
+      {
+        "name": "Claw Flurry",
+        "type": "Skill 2",
+        "description": "Passes through enemies repeatedly to heal and hurt them. Four Flow allow another cast."
+      },
+      {
+        "name": "Mortal Talons",
+        "type": "Ultimate",
+        "description": "Dashes through control effects and knocks enemies away on arrival. Five Flow allow a repeat."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Jixia Academy Student"
+  },
+  {
+    "id": "flowborn-mage",
+    "name": "Flowborn (Mage)",
+    "skills": [
+      {
+        "name": "Flow of the World",
+        "type": "Passive",
+        "description": "Spends Flow to make attacks hit an area."
+      },
+      {
+        "name": "Convergence",
+        "type": "Skill 1",
+        "description": "Channels to build Flow and halve remaining skill cooldowns."
+      },
+      {
+        "name": "Flow Formation",
+        "type": "Skill 2",
+        "description": "Creates a slowing damage zone that can be cast repeatedly."
+      },
+      {
+        "name": "Arcane Arts",
+        "type": "Ultimate",
+        "description": "Channels a beam that releases explosive pulses while connected to a hero."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Arcane Heart"
+  },
+  {
+    "id": "flowborn-marksman",
+    "name": "Flowborn (Marksman)",
+    "skills": [
+      {
+        "name": "Flow of the World",
+        "type": "Passive",
+        "description": "Chooses an attribute bonus at base and gains attack speed through Flow."
+      },
+      {
+        "name": "Convergence",
+        "type": "Skill 1",
+        "description": "Builds Flow and accelerates recovery of other skills."
+      },
+      {
+        "name": "Arrow of No Retreat",
+        "type": "Skill 2",
+        "description": "Launches a massive shot that pushes lesser units aside."
+      },
+      {
+        "name": "Arrowstorm",
+        "type": "Ultimate",
+        "description": "Gains mobility while raining light projectiles over an area."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Steady Will"
+  },
+  {
+    "id": "flowborn-roamer",
+    "name": "Flowborn (Roamer)",
+    "skills": [
+      {
+        "name": "Flow of the World",
+        "type": "Passive",
+        "description": "Flow empowers attacks to bounce between targets for damage or healing."
+      },
+      {
+        "name": "Convergence",
+        "type": "Skill 1",
+        "description": "Pushes foes back and restores health and Flow, with bonuses near allies."
+      },
+      {
+        "name": "Protection Melody",
+        "type": "Skill 2",
+        "description": "Raises a platform that shares a shield and extends allied vision and range."
+      },
+      {
+        "name": "Lingering Melody",
+        "type": "Ultimate",
+        "description": "Speeds up and sends sound bouncing off walls to heal friends and hurt foes."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Jixia Academy Student"
+  },
+  {
+    "id": "flowborn-tank",
+    "name": "Flowborn (Tank)",
+    "skills": [
+      {
+        "name": "Flow of the World",
+        "type": "Passive",
+        "description": "Expends Flow to heal through empowered strikes."
+      },
+      {
+        "name": "Convergence",
+        "type": "Skill 1",
+        "description": "Builds Flow and speeds up the return of other abilities."
+      },
+      {
+        "name": "Power From Within",
+        "type": "Skill 2",
+        "description": "Dashes into a rising slash and gains a shield."
+      },
+      {
+        "name": "All In",
+        "type": "Ultimate",
+        "description": "Leaps into an area and knocks enemies airborne."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Jixia Academy Student"
+  },
+  {
+    "id": "fuzi",
+    "name": "Fuzi",
+    "skills": [
+      {
+        "name": "Ancient Wisdom",
+        "type": "Passive",
+        "description": "Five hits trigger a burst of movement and attack speed."
+      },
+      {
+        "name": "Corporal Punishment",
+        "type": "Skill 1",
+        "description": "Hooks foes with his staff and pulls them closer."
+      },
+      {
+        "name": "Intuition",
+        "type": "Skill 2",
+        "description": "Reflects the first attack from each enemy hero and slows them."
+      },
+      {
+        "name": "Sage's Might",
+        "type": "Ultimate",
+        "description": "Rushes forward and tethers the first hero struck to a small area."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Wise Sage"
+  },
+  {
+    "id": "gan-mo",
+    "name": "Gan & Mo",
+    "skills": [
+      {
+        "name": "Forever Entwined",
+        "type": "Passive",
+        "description": "Sword hits leave energy that increases later blade damage."
+      },
+      {
+        "name": "Guard Her Grave",
+        "type": "Skill 1",
+        "description": "Recoils while repelling opponents with a sword strike."
+      },
+      {
+        "name": "Coupled Blades - Short",
+        "type": "Skill 2",
+        "description": "Sends converging swords through nearby targets."
+      },
+      {
+        "name": "Coupled Blades - Long",
+        "type": "Skill 3",
+        "description": "Launches paired swords that intersect farther away."
+      },
+      {
+        "name": "Freshly Forged",
+        "type": "Ultimate",
+        "description": "Extends vision and grants extra use of the paired blades."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Smith and Blade"
+  },
+  {
+    "id": "gao",
+    "name": "Gao",
+    "skills": [
+      {
+        "name": "Guitar Solo",
+        "type": "Passive",
+        "description": "Each third attack or cast powers up a basic hit."
+      },
+      {
+        "name": "Wild Chord",
+        "type": "Skill 1",
+        "description": "Sends a note ricocheting through opponents."
+      },
+      {
+        "name": "String Bender",
+        "type": "Skill 2",
+        "description": "Slows nearby enemies and heals on hero hits while reducing damage taken."
+      },
+      {
+        "name": "Rock Out!",
+        "type": "Ultimate",
+        "description": "Moves faster and withstands attacks while pulsing damage around himself."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Fatal Lyrist"
+  },
+  {
+    "id": "gao-changgong",
+    "name": "Gao Changgong",
+    "skills": [
+      {
+        "name": "Secret Skill - Rush",
+        "type": "Passive",
+        "description": "Accelerates when pursuing nearby enemies."
+      },
+      {
+        "name": "Secret Skill - Split",
+        "type": "Skill 1",
+        "description": "Slashes nearby targets and strikes one of them again."
+      },
+      {
+        "name": "Secret Skill - Sling",
+        "type": "Skill 2",
+        "description": "Marks and slows the first foe struck by a thrown dagger."
+      },
+      {
+        "name": "Secret Skill - Strike",
+        "type": "Skill 3",
+        "description": "Breaks stealth with a damaging dash."
+      },
+      {
+        "name": "Secret Skill - Shadow",
+        "type": "Ultimate",
+        "description": "Fades into stealth, moving faster and gaining attack speed on exit."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Shadowblade"
+  },
+  {
+    "id": "garo",
+    "name": "Garo",
+    "skills": [
+      {
+        "name": "Piercing Arrow",
+        "type": "Passive",
+        "description": "Deals bonus damage against shields."
+      },
+      {
+        "name": "Enchanted Arrows",
+        "type": "Skill 1",
+        "description": "Trades mana and firing speed for longer shots that burn enemies."
+      },
+      {
+        "name": "Silent Arrow",
+        "type": "Skill 2",
+        "description": "Silences and slows enemies along the arrow's path."
+      },
+      {
+        "name": "Sphere of Purity",
+        "type": "Ultimate",
+        "description": "Places a damaging field that boosts critical chance and mobility."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Piercing Arrow"
+  },
+  {
+    "id": "garuda",
+    "name": "Garuda",
+    "skills": [
+      {
+        "name": "Keen Feathers",
+        "type": "Passive",
+        "description": "Shots pierce opponents in a line."
+      },
+      {
+        "name": "Arrows of Gold",
+        "type": "Skill 1",
+        "description": "Creates a slowing formation of arrows that hits repeatedly."
+      },
+      {
+        "name": "Golden Winged Blessing",
+        "type": "Skill 2",
+        "description": "Shields and accelerates Garuda while striking nearby enemies."
+      },
+      {
+        "name": "Wings of Judgement",
+        "type": "Ultimate",
+        "description": "Launches a stream of arrows and can discharge the remainder at once."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Majestic Guardian"
+  },
+  {
+    "id": "guan-yu",
+    "name": "Guan Yu",
+    "skills": [
+      {
+        "name": "Rider of Triumph",
+        "type": "Passive",
+        "description": "Riding builds a charge that strengthens the next attack or skill."
+      },
+      {
+        "name": "Heroic Charge",
+        "type": "Skill 1",
+        "description": "Sweeps with his blade or tramples foes while charging."
+      },
+      {
+        "name": "Soaring Green Dragon",
+        "type": "Skill 2",
+        "description": "Cleanses control and can leap into a knockback while charged."
+      },
+      {
+        "name": "Razor Cavalry",
+        "type": "Ultimate",
+        "description": "Calls cavalry to push opponents back in charge stance."
+      }
+    ],
+    "imagePath": "",
+    "alias": "War Saint"
+  },
+  {
+    "id": "guiguzi",
+    "name": "Guiguzi",
+    "skills": [
+      {
+        "name": "The Laws of Nature",
+        "type": "Passive",
+        "description": "Leaving sight empowers his next hit with damage and a slow."
+      },
+      {
+        "name": "Prophecy - Hidden Hand",
+        "type": "Skill 1",
+        "description": "Camouflages and runs through enemies to weaken their defenses."
+      },
+      {
+        "name": "The Animist",
+        "type": "Skill 2",
+        "description": "Draws enemies inward after a delay and stuns them."
+      },
+      {
+        "name": "Prophecy - Out of Sight",
+        "type": "Ultimate",
+        "description": "Conceals nearby allies until they take offensive action."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Animist"
+  },
+  {
+    "id": "han-xin",
+    "name": "Han Xin",
+    "skills": [
+      {
+        "name": "Killing Spear",
+        "type": "Passive",
+        "description": "Every fourth hit launches enemies. Skill hits accelerate attacks."
+      },
+      {
+        "name": "Ruthless Assault",
+        "type": "Skill 1",
+        "description": "Jumps twice, knocking enemies up on the first landing."
+      },
+      {
+        "name": "Fight or Die!",
+        "type": "Skill 2",
+        "description": "Hops backward to prepare a sweeping strike."
+      },
+      {
+        "name": "The Unrivaled Spear",
+        "type": "Ultimate",
+        "description": "Strikes four times with control immunity and reduced incoming damage."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Windspear"
+  },
+  {
+    "id": "haya",
+    "name": "Haya",
+    "skills": [
+      {
+        "name": "Moon's Farewell",
+        "type": "Passive",
+        "description": "Uses moon crystals to fuel spells and alternate casts."
+      },
+      {
+        "name": "Crescent Wave",
+        "type": "Skill 1",
+        "description": "Fires a beam that detonates marks for bonus damage."
+      },
+      {
+        "name": "Wayward Rays",
+        "type": "Skill 2",
+        "description": "Summons attacking orbs while gaining speed and a shield."
+      },
+      {
+        "name": "Moonscape Mirage",
+        "type": "Ultimate",
+        "description": "Isolates a hero in a mirage and can reposition away from them."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Evernight Aspiration"
+  },
+  {
+    "id": "heino",
+    "name": "Heino",
+    "skills": [
+      {
+        "name": "Fate's Guidance",
+        "type": "Passive",
+        "description": "Switches attack patterns with range and marks foes through skills."
+      },
+      {
+        "name": "Scepter of Fate",
+        "type": "Skill 1",
+        "description": "Throws a ranged spear or slows nearby enemies and heals from marks."
+      },
+      {
+        "name": "Leap of Fate",
+        "type": "Skill 2",
+        "description": "Leaps and changes stance based on enemy proximity."
+      },
+      {
+        "name": "Fate Rewind",
+        "type": "Ultimate",
+        "description": "Rewinds his state and can restore a nearby allied tower to its earlier condition."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Fateturner"
+  },
+  {
+    "id": "hou-yi",
+    "name": "Hou Yi",
+    "skills": [
+      {
+        "name": "Chastising Shot",
+        "type": "Passive",
+        "description": "Repeated shots build attack speed and unlock multi-shot attacks."
+      },
+      {
+        "name": "Arrow Volley",
+        "type": "Skill 1",
+        "description": "Fires stronger arrows at several targets."
+      },
+      {
+        "name": "Afterglow",
+        "type": "Skill 2",
+        "description": "Calls down a slowing blast."
+      },
+      {
+        "name": "Burning Sun Arrow",
+        "type": "Ultimate",
+        "description": "Fires a distant stun shot that explodes on impact."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Solarus"
+  },
+  {
+    "id": "huang-zhong",
+    "name": "Huang Zhong",
+    "skills": [
+      {
+        "name": "Gunner's Spirit",
+        "type": "Passive",
+        "description": "Repeated hits boost attack power and speed."
+      },
+      {
+        "name": "Unleash Your Potential",
+        "type": "Skill 1",
+        "description": "Sprints out of turret mode and permanently gains attack power when learned."
+      },
+      {
+        "name": "Lay the Mines",
+        "type": "Skill 2",
+        "description": "Sets a mine to reveal and hinder approaching enemies."
+      },
+      {
+        "name": "Bring out the Artillery",
+        "type": "Ultimate",
+        "description": "Repositions and plants a stationary cannon with extended reach."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Artillerist"
+  },
+  {
+    "id": "jing",
+    "name": "Jing",
+    "skills": [
+      {
+        "name": "Lethal Reflections",
+        "type": "Passive",
+        "description": "Jing and her reflection leave separate marks that combine on the same target."
+      },
+      {
+        "name": "Reflective Assault",
+        "type": "Skill 1",
+        "description": "Dashes through enemies, slowing them and creating a reflection if needed."
+      },
+      {
+        "name": "Shattered Illusions",
+        "type": "Skill 2",
+        "description": "Strikes around herself to heal and accelerate, summoning a missing reflection."
+      },
+      {
+        "name": "Dimensional Shift",
+        "type": "Skill 3",
+        "description": "Trades places with her reflection using one of four charges."
+      },
+      {
+        "name": "Mirror Domain",
+        "type": "Ultimate",
+        "description": "Dashes into a mirror field that gathers and immobilizes enemies at its center."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Broken Mirage"
+  },
+  {
+    "id": "kaizer",
+    "name": "Kaizer",
+    "skills": [
+      {
+        "name": "Demon Soul",
+        "type": "Passive",
+        "description": "Single opponents take extra damage from attacks and Blade Tempest."
+      },
+      {
+        "name": "Vortex Brand",
+        "type": "Skill 1",
+        "description": "Throws a bouncing blade that slows targets before returning."
+      },
+      {
+        "name": "Blade Tempest",
+        "type": "Skill 2",
+        "description": "Slashes twice, launching on the second swing and powering up a follow-up hit."
+      },
+      {
+        "name": "Invisible Warrior",
+        "type": "Ultimate",
+        "description": "Transforms to block damage and gain health, attack power and speed."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Demonplate"
+  },
+  {
+    "id": "kongming",
+    "name": "Kongming",
+    "skills": [
+      {
+        "name": "Time for Tactics",
+        "type": "Passive",
+        "description": "Five spell hits summon prisms that hunt nearby foes."
+      },
+      {
+        "name": "Arcane Assault",
+        "type": "Skill 1",
+        "description": "Fans three prisms forward."
+      },
+      {
+        "name": "Time Shift",
+        "type": "Skill 2",
+        "description": "Blinks and strikes at both ends of the teleport."
+      },
+      {
+        "name": "Winning Strategy",
+        "type": "Ultimate",
+        "description": "Charges a homing bomb to finish off a weakened target."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Mastermind"
+  },
+  {
+    "id": "kui",
+    "name": "Kui",
+    "skills": [
+      {
+        "name": "Ethereal Outburst",
+        "type": "Passive",
+        "description": "Heavy hits and death trigger damaging explosions."
+      },
+      {
+        "name": "Mortals!",
+        "type": "Skill 1",
+        "description": "Slams the ground, slowing enemies and marking those closest."
+      },
+      {
+        "name": "Join Me",
+        "type": "Skill 2",
+        "description": "Hooks a target into reach. Takedowns permanently increase health."
+      },
+      {
+        "name": "Into the Void",
+        "type": "Ultimate",
+        "description": "Repeatedly strikes and slows nearby enemies, with stronger control against marked heroes."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Voidcaller"
+  },
+  {
+    "id": "lady-sun",
+    "name": "Lady Sun",
+    "skills": [
+      {
+        "name": "Energy Burst",
+        "type": "Passive",
+        "description": "Each attack shortens the wait for another roll."
+      },
+      {
+        "name": "Rolling Raid",
+        "type": "Skill 1",
+        "description": "Rolls to prepare a longer shot that pierces targets."
+      },
+      {
+        "name": "Frag Grenade",
+        "type": "Skill 2",
+        "description": "Grenade blasts mark enemies and lower their armor."
+      },
+      {
+        "name": "Ultimate Shell",
+        "type": "Ultimate",
+        "description": "Launches a shell that bursts on contact or at maximum distance."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Cannon Belle"
+  },
+  {
+    "id": "lady-zhen",
+    "name": "Lady Zhen",
+    "skills": [
+      {
+        "name": "Frozen Touch",
+        "type": "Passive",
+        "description": "Three quick spell hits freeze the target and inflict bonus damage."
+      },
+      {
+        "name": "Ocean of Tears",
+        "type": "Skill 1",
+        "description": "Raises ice to block passage and throw opponents airborne."
+      },
+      {
+        "name": "Flowing Sigh",
+        "type": "Skill 2",
+        "description": "Sends a water orb bouncing among enemies."
+      },
+      {
+        "name": "Destructive Deluge",
+        "type": "Ultimate",
+        "description": "Creates a pool that slows and repeatedly damages enemies standing inside."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Cascada"
+  },
+  {
+    "id": "lam",
+    "name": "Lam",
+    "skills": [
+      {
+        "name": "Hunter",
+        "type": "Passive",
+        "description": "Wounded opponents take additional true damage."
+      },
+      {
+        "name": "Wavebreaker",
+        "type": "Skill 1",
+        "description": "Dives to move faster and resurfaces with a dash. River travel extends the dive."
+      },
+      {
+        "name": "Space Split",
+        "type": "Skill 2",
+        "description": "Slashes surrounding targets to heal and build marks, adding a dash underwater."
+      },
+      {
+        "name": "Death From Below",
+        "type": "Ultimate",
+        "description": "Throws a dagger and rushes after it, skipping the delay when submerged."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Stealthfin"
+  },
+  {
+    "id": "lapulapu",
+    "name": "Lapulapu",
+    "skills": [
+      {
+        "name": "Sea Serpent's Favor",
+        "type": "Passive",
+        "description": "Strengthens both defenses for himself and the weakest nearby ally."
+      },
+      {
+        "name": "Torrential Blade",
+        "type": "Skill 1",
+        "description": "Sweeps an area to slow enemies."
+      },
+      {
+        "name": "Island Blessing",
+        "type": "Skill 2",
+        "description": "Dashes through opponents and tosses them airborne."
+      },
+      {
+        "name": "Raging Sea",
+        "type": "Ultimate",
+        "description": "Fractures the ground, launching foes and leaving a damaging fissure."
+      }
+    ],
+    "imagePath": "",
+    "alias": "Reefheart Datu"
+  },
+  {
+    "id": "li-bai",
+    "name": "Li Bai",
+    "alias": "Lyricist",
+    "skills": [
+      {
+        "name": "Way of the Sword",
+        "type": "Passive",
+        "description": "Four attack hits increase his power and unlock his finishing move."
+      },
+      {
+        "name": "Stupor Slash",
+        "type": "Skill 1",
+        "description": "Dashes through targets to stun them and leaves a return point."
+      },
+      {
+        "name": "Stroke of Genius",
+        "type": "Skill 2",
+        "description": "Cleanses himself and avoids targeting as he cuts a circle around him."
+      },
+      {
+        "name": "Flickering Flurry",
+        "type": "Ultimate",
+        "description": "Becomes untargetable while a phantom delivers repeated slashes."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "li-xin",
+    "name": "Li Xin",
+    "alias": "Vengeance",
+    "skills": [
+      {
+        "name": "Ashen Razor",
+        "type": "Passive",
+        "description": "Hero hits with attacks or Chaos Wave earn experience. Void Slice doubles strikes in Revenge, while Scorched Strikes empowers attacks after casts in Domination."
+      },
+      {
+        "name": "Lightning Dash",
+        "type": "Skill 1",
+        "description": "Dashes forward. Revenge uses Righteous Fervor to charge through control, while Domination uses Righteous Charge to strike along the route."
+      },
+      {
+        "name": "Chaos Wave",
+        "type": "Skill 2",
+        "description": "Projects sword energy. Revenge uses Brutal Gouge to slow enemies, while Domination uses Blade Flurry for successive waves."
+      },
+      {
+        "name": "Light Awakening",
+        "type": "Skill 3",
+        "description": "Unlocks Domination. Searing Edge fires three waves in Domination, while Shadow Seal launches nearby targets in Revenge."
+      },
+      {
+        "name": "Dark Awakening",
+        "type": "Ultimate",
+        "description": "Unlocks Revenge. Force Mastery switches to Domination and Force Break returns to Revenge after a delay."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "lian-po",
+    "name": "Lian Po",
+    "alias": "Earthshaker",
+    "skills": [
+      {
+        "name": "Warrior's Soul",
+        "type": "Passive",
+        "description": "Fighting builds Battle Spirit to reduce incoming damage."
+      },
+      {
+        "name": "Burst Ram",
+        "type": "Skill 1",
+        "description": "Rams forward and launches targets."
+      },
+      {
+        "name": "Magma Slam",
+        "type": "Skill 2",
+        "description": "Shields himself while preparing a blast that slows nearby enemies."
+      },
+      {
+        "name": "Tremor Smash",
+        "type": "Ultimate",
+        "description": "Leaps in and strikes the ground three times, ending with a knockup."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "liang",
+    "name": "Liang",
+    "alias": "Tomemaster",
+    "skills": [
+      {
+        "name": "Power Word - Trance",
+        "type": "Passive",
+        "description": "Rapid consecutive hits on one target trigger extra true damage."
+      },
+      {
+        "name": "Power Word - Barrier",
+        "type": "Skill 1",
+        "description": "Creates four breakable barriers that stun and slow enemies crossing them."
+      },
+      {
+        "name": "Power Word - Fate",
+        "type": "Skill 2",
+        "description": "Reveals an area with a damaging circle that boosts Liang's speed inside."
+      },
+      {
+        "name": "Power Word - Control",
+        "type": "Ultimate",
+        "description": "Channels to suppress a single hero and deal sustained damage."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "liu-bang",
+    "name": "Liu Bang",
+    "alias": "Dominant Ruler",
+    "skills": [
+      {
+        "name": "Royal Ambition",
+        "type": "Passive",
+        "description": "Accumulates marks to add magic damage, gaining a ranged strike at full marks."
+      },
+      {
+        "name": "Dominator's Shield",
+        "type": "Skill 1",
+        "description": "Forms a shield that can explode to damage nearby foes."
+      },
+      {
+        "name": "Staggering Charge",
+        "type": "Skill 2",
+        "description": "Charges up a dash that stuns opponents along its path."
+      },
+      {
+        "name": "Battlefield Command",
+        "type": "Ultimate",
+        "description": "Teleports to an ally to shield and reinforce them."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "liu-bei",
+    "name": "Liu Bei",
+    "alias": "Pointblank",
+    "skills": [
+      {
+        "name": "Reinforced Shells",
+        "type": "Passive",
+        "description": "Hits against heroes build armor penetration."
+      },
+      {
+        "name": "Dual Shot",
+        "type": "Skill 1",
+        "description": "Accelerates and fires twice on the next attack."
+      },
+      {
+        "name": "Leading the Charge",
+        "type": "Skill 2",
+        "description": "Rushes forward and pushes enemies away."
+      },
+      {
+        "name": "Hearts and Minds",
+        "type": "Ultimate",
+        "description": "Breaks control, gains a shield and raises attack power while resisting further control."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "liu-shan",
+    "name": "Liu Shan",
+    "alias": "Mecha Brat",
+    "skills": [
+      {
+        "name": "Magnetic Barrier",
+        "type": "Passive",
+        "description": "Skills disable and damage structures while repairing his own health."
+      },
+      {
+        "name": "Overcharge!",
+        "type": "Skill 1",
+        "description": "Speeds up behind a shield and primes a launching strike."
+      },
+      {
+        "name": "Robo Smash",
+        "type": "Skill 2",
+        "description": "Claps his mechanical arms together to stun targets."
+      },
+      {
+        "name": "Take It for a Spin",
+        "type": "Ultimate",
+        "description": "Spins through nearby enemies for repeated damage."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "lu-bu",
+    "name": "Lu Bu",
+    "alias": "Unrivaled Warrior",
+    "skills": [
+      {
+        "name": "Bloodthirsty Ancestry",
+        "type": "Passive",
+        "description": "Hitting heroes with a sweep or landing enchants his weapon for healing and true damage."
+      },
+      {
+        "name": "Impaling Thrust",
+        "type": "Skill 1",
+        "description": "Sweeps his halberd and heals for each hero struck."
+      },
+      {
+        "name": "Souleater",
+        "type": "Skill 2",
+        "description": "Slows foes and builds a shield from up to three targets that converts into health."
+      },
+      {
+        "name": "Tremble. Mortals",
+        "type": "Ultimate",
+        "description": "Leaps into battle and launches enemies inside a newly formed arena."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "luara",
+    "name": "Luara",
+    "alias": "Firesnake",
+    "skills": [
+      {
+        "name": "Serpent's Envoy",
+        "type": "Passive",
+        "description": "Serpent blade hits help recharge Deadly Fang."
+      },
+      {
+        "name": "Deadly Fang",
+        "type": "Skill 1",
+        "description": "Activates a blade, accelerates and climbs walls."
+      },
+      {
+        "name": "Furtive Attack",
+        "type": "Skill 2",
+        "description": "Calls a serpent that returns toward her, slowing foes along its route."
+      },
+      {
+        "name": "Blazing Glare",
+        "type": "Ultimate",
+        "description": "Sends a blinding serpent through the enemy line."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "luban-no-7",
+    "name": "Luban No.7",
+    "alias": "Mecha Shooter",
+    "skills": [
+      {
+        "name": "Suppressive Fire",
+        "type": "Passive",
+        "description": "Every fourth shot or skill prepares a sustained spread attack."
+      },
+      {
+        "name": "Blowfish Grenade",
+        "type": "Skill 1",
+        "description": "Throws an explosive that slows foes caught in its blast."
+      },
+      {
+        "name": "Shark Cannon",
+        "type": "Skill 2",
+        "description": "Repels close targets with a long-range rocket."
+      },
+      {
+        "name": "Air Support",
+        "type": "Ultimate",
+        "description": "Calls an airship to bombard and slow enemies below."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "luna",
+    "name": "Luna",
+    "alias": "Moonblade",
+    "skills": [
+      {
+        "name": "Moonlight Dance",
+        "type": "Passive",
+        "description": "Switches between ranged and melee attacks, opening melee combat with a lunge."
+      },
+      {
+        "name": "Crescent Slice",
+        "type": "Skill 1",
+        "description": "Fires a crescent wave that marks everyone hit."
+      },
+      {
+        "name": "Searing Stab",
+        "type": "Skill 2",
+        "description": "Shields herself and pulls enemies inward, marking and disabling them."
+      },
+      {
+        "name": "New Moon",
+        "type": "Ultimate",
+        "description": "Cuts through targets and refreshes the dash when it consumes a mark."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "mai-shiranui",
+    "name": "Mai Shiranui",
+    "alias": "Fireninja",
+    "skills": [
+      {
+        "name": "HISSATSU SHINOBI-BACHI",
+        "type": "Passive",
+        "description": "Periodically primes a lunge that knocks enemies backward."
+      },
+      {
+        "name": "HISHOU RYUUENJIN",
+        "type": "Skill 1",
+        "description": "Rushes into a rising strike and restores energy on hit."
+      },
+      {
+        "name": "KACHOUSEN",
+        "type": "Skill 2",
+        "description": "Throws a fan to slow a foe, lower magic defense and restore energy."
+      },
+      {
+        "name": "CHOU HISSATSU SHINOBI-BACHI",
+        "type": "Ultimate",
+        "description": "Pushes through enemies and weakens their physical attacks."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "marco-polo",
+    "name": "Marco Polo",
+    "alias": "Gunslinger",
+    "skills": [
+      {
+        "name": "Chain Reaction",
+        "type": "Passive",
+        "description": "Repeated hits on a target unlock bonus true damage."
+      },
+      {
+        "name": "Resplendent Revolver",
+        "type": "Skill 1",
+        "description": "Runs faster while firing a stream of bullets."
+      },
+      {
+        "name": "Roaming Gun",
+        "type": "Skill 2",
+        "description": "Blinks a short distance and gains speed and damage near opposing heroes."
+      },
+      {
+        "name": "Fevered Barrage",
+        "type": "Ultimate",
+        "description": "Blinks into position and fires continuously in all directions."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "mayene",
+    "name": "Mayene",
+    "alias": "Martial Genius",
+    "skills": [
+      {
+        "name": "Slack Off a Lil Bit",
+        "type": "Passive",
+        "description": "Chains punch and kick techniques to unlock different follow-ups."
+      },
+      {
+        "name": "Whatever (I)",
+        "type": "Skill 1",
+        "description": "Rushes in and pulls enemies together. Follow with a slam or a punch combination."
+      },
+      {
+        "name": "Whatever (II)",
+        "type": "Skill 2",
+        "description": "Flips forward to evade damage and heal, enabling a counterattack or retreat."
+      },
+      {
+        "name": "Get Serious",
+        "type": "Ultimate",
+        "description": "Hits nearby enemies and refills both strength pools while temporarily raising their limits."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "meng-ya",
+    "name": "Meng Ya",
+    "alias": "Loose Cannon",
+    "skills": [
+      {
+        "name": "Fiery Temper",
+        "type": "Passive",
+        "description": "Attack speed shortens cooldowns, and hits build Anger."
+      },
+      {
+        "name": "Awesome Barrage",
+        "type": "Skill 1",
+        "description": "Sweeps the area with gunfire that pierces when excited."
+      },
+      {
+        "name": "Heavy Shot",
+        "type": "Skill 2",
+        "description": "Fires a slowing shell that breaks apart on impact."
+      },
+      {
+        "name": "Missile Mayhem",
+        "type": "Ultimate",
+        "description": "Scans for enemies allies are attacking and provides missile support."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "menki",
+    "name": "Menki",
+    "alias": "Dream Spirit",
+    "skills": [
+      {
+        "name": "Dream-eating",
+        "type": "Passive",
+        "description": "Casting builds Mass to increase attack power and both defenses."
+      },
+      {
+        "name": "Lingering Dream",
+        "type": "Skill 1",
+        "description": "Generates Mass and a shield as he hits enemies. Attacks recharge this skill."
+      },
+      {
+        "name": "Dream Bubble",
+        "type": "Skill 2",
+        "description": "Throws and retrieves a bubble twice before launching it as a bomb."
+      },
+      {
+        "name": "Dream Roam",
+        "type": "Ultimate",
+        "description": "Circles through opponents, dealing magic damage and accumulating Mass."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "mi-yue",
+    "name": "Mi Yue",
+    "alias": "Raveness",
+    "skills": [
+      {
+        "name": "Eternal Youth",
+        "type": "Passive",
+        "description": "Spells summon servants that drain enemy health for Mi Yue."
+      },
+      {
+        "name": "Dark Transfer",
+        "type": "Skill 1",
+        "description": "Sends a damaging shadow forward and can teleport to it."
+      },
+      {
+        "name": "Ravenous Tether",
+        "type": "Skill 2",
+        "description": "Tethers a target to slow them, siphon attack power and heal."
+      },
+      {
+        "name": "Umbral Moon",
+        "type": "Ultimate",
+        "description": "Cleanses herself and speeds away while untargetable, damaging nearby foes."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "milady",
+    "name": "Milady",
+    "alias": "Mechaboss",
+    "skills": [
+      {
+        "name": "Mechanical Minions",
+        "type": "Passive",
+        "description": "Defeated units create mechanical helpers that fight and merge into stronger bots."
+      },
+      {
+        "name": "Air Superiority",
+        "type": "Skill 1",
+        "description": "Sends out an aircraft that splits on recast to slow targets."
+      },
+      {
+        "name": "Forced Invasion",
+        "type": "Skill 2",
+        "description": "Drops attacking robots that damage the landing area."
+      },
+      {
+        "name": "Chaos Field",
+        "type": "Ultimate",
+        "description": "Marks a target for an explosion based on damage suffered during the mark."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "ming",
+    "name": "Ming",
+    "alias": "Star Teller",
+    "skills": [
+      {
+        "name": "Good Omens",
+        "type": "Passive",
+        "description": "Periodic attacks deal magic damage and restore health to Ming and his linked ally."
+      },
+      {
+        "name": "Time - Carefree",
+        "type": "Skill 1",
+        "description": "Connects to an ally to bolster their offensive power."
+      },
+      {
+        "name": "Mastery - Glide",
+        "type": "Skill 2",
+        "description": "Establishes a hostile link that lowers enemy defenses."
+      },
+      {
+        "name": "Peace - Longevity",
+        "type": "Ultimate",
+        "description": "Spends health to heal a linked friend or inflict true damage through an enemy link."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "mozi",
+    "name": "Mozi",
+    "alias": "Peacekeeper",
+    "skills": [
+      {
+        "name": "Fight for Peace",
+        "type": "Passive",
+        "description": "Every fourth strike repels enemies, while casts build shielding."
+      },
+      {
+        "name": "Peacebringer",
+        "type": "Skill 1",
+        "description": "Charges through targets and empowers the next hit."
+      },
+      {
+        "name": "Cannon Blast",
+        "type": "Skill 2",
+        "description": "Fires a stunning explosive shell that bursts on the first target."
+      },
+      {
+        "name": "Think Inside the Box",
+        "type": "Ultimate",
+        "description": "Maintains a field that repeatedly stuns and damages enemies inside."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "mulan",
+    "name": "Mulan",
+    "alias": "Ironbloom",
+    "skills": [
+      {
+        "name": "Great Wall Guardian",
+        "type": "Passive",
+        "description": "Twin blades grant speed and stack marks. The heavy blade trades mobility for protection."
+      },
+      {
+        "name": "Snaking Strike",
+        "type": "Skill 1",
+        "description": "Chains directional dashes or charges Sundering Slash for a stronger hit."
+      },
+      {
+        "name": "Dagger Waltz",
+        "type": "Skill 2",
+        "description": "Throws a slowing blade or uses Blade Flurry for repeated heavy swings."
+      },
+      {
+        "name": "Blooming Blade",
+        "type": "Ultimate",
+        "description": "Switches blades with an area strike, gaining protection or attack speed depending on stance."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "musashi",
+    "name": "Musashi",
+    "alias": "Swordmaster",
+    "skills": [
+      {
+        "name": "Niten Ichiryuu",
+        "type": "Passive",
+        "description": "Casting builds Vigor that changes his next attack into an enhanced strike."
+      },
+      {
+        "name": "Illuminating Slash",
+        "type": "Skill 1",
+        "description": "Cuts forward with a wave of sword energy while resisting control."
+      },
+      {
+        "name": "Extreme Speed",
+        "type": "Skill 2",
+        "description": "Dashes through a target to gain a shield and accelerate recovery."
+      },
+      {
+        "name": "Duel to the Death",
+        "type": "Ultimate",
+        "description": "Locks onto a target and launches enemies on arrival, resisting disruption during the approach."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "nakoruru",
+    "name": "Nakoruru",
+    "alias": "Hawk Whisperer",
+    "skills": [
+      {
+        "name": "DANCING SWORD ARTS",
+        "type": "Passive",
+        "description": "Connecting with a skill strengthens her next hit."
+      },
+      {
+        "name": "AMUBE YATORO",
+        "type": "Skill 1",
+        "description": "Marks a target for bonus damage on the next hit."
+      },
+      {
+        "name": "RERA MUTSUBE",
+        "type": "Skill 2",
+        "description": "Dashes through enemies and heals on contact."
+      },
+      {
+        "name": "KAMUI MUTSUBE",
+        "type": "Ultimate",
+        "description": "Takes flight for speed and dives on recast to slow enemies."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "nezha",
+    "name": "Nezha",
+    "alias": "Wild Spark",
+    "skills": [
+      {
+        "name": "Scorching Ember",
+        "type": "Passive",
+        "description": "Attacking heroes grants speed and a shield that absorbs true damage."
+      },
+      {
+        "name": "Fire-tipped Spear - Sweep",
+        "type": "Skill 1",
+        "description": "Sweeps nearby foes and weakens their healing."
+      },
+      {
+        "name": "Red Armillary Sash - Bind",
+        "type": "Skill 2",
+        "description": "Vaults behind an opponent and gains a shield."
+      },
+      {
+        "name": "Universe Ring - Skyfall",
+        "type": "Skill 3",
+        "description": "Flies to a selected target and drives them backward."
+      },
+      {
+        "name": "Universe Ring",
+        "type": "Ultimate",
+        "description": "Releases a ring that strikes enemy heroes across the battlefield."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "nuwa",
+    "name": "Nuwa",
+    "alias": "Celestial",
+    "skills": [
+      {
+        "name": "Divine Consciousness",
+        "type": "Passive",
+        "description": "Gains sight and reach as she levels up."
+      },
+      {
+        "name": "Divine Glow - Creation",
+        "type": "Skill 1",
+        "description": "Pushes opponents away with energy that creates a matrix."
+      },
+      {
+        "name": "Divine Glow - Coalescence",
+        "type": "Skill 2",
+        "description": "Builds obstacles that block enemy heroes and can fuse together."
+      },
+      {
+        "name": "Divine Glow - Emergence",
+        "type": "Skill 3",
+        "description": "Teleports after a windup that shortens with magic power."
+      },
+      {
+        "name": "Divine Glow - Annihilation",
+        "type": "Ultimate",
+        "description": "Projects a beam across the entire battlefield."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "pei",
+    "name": "Pei",
+    "alias": "Tigerous",
+    "skills": [
+      {
+        "name": "Blast",
+        "type": "Passive",
+        "description": "Human attacks gain reach and magic damage. Tiger form boosts movement and combat stats."
+      },
+      {
+        "name": "Striker Stance",
+        "type": "Skill 1",
+        "description": "Fires energy as a human. Roaring Tiger Stance bites and refunds energy on a kill."
+      },
+      {
+        "name": "Guarding Stance",
+        "type": "Skill 2",
+        "description": "Raises a damaging shield as a human. Leaping Tiger Stance pounces and can rebound off terrain."
+      },
+      {
+        "name": "Tiger Form / Human Form",
+        "type": "Ultimate",
+        "description": "Changes between tiger and human forms, briefly accelerating and enhancing subsequent strikes."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "sakeer",
+    "name": "Sakeer",
+    "alias": "Brushstrider",
+    "skills": [
+      {
+        "name": "Firefly Protection",
+        "type": "Passive",
+        "description": "Fireflies from attacks and casts heal allies or strike opponents."
+      },
+      {
+        "name": "Mulberry Power",
+        "type": "Skill 1",
+        "description": "Launches enemies ahead and sends fireflies to nearby units. Stored charges increase reach."
+      },
+      {
+        "name": "Ride the Wind",
+        "type": "Skill 2",
+        "description": "Flies to brush and releases healing or attacking fireflies."
+      },
+      {
+        "name": "Firefly Fields",
+        "type": "Ultimate",
+        "description": "Grows brush that reveals intruders and produces fireflies. Recast to enter it."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "shangguan",
+    "name": "Shangguan",
+    "alias": "Calligrapher",
+    "skills": [
+      {
+        "name": "Piercing Brush",
+        "type": "Passive",
+        "description": "Every third attack pierces. Intersecting ink strokes deal additional damage."
+      },
+      {
+        "name": "Ink Burst",
+        "type": "Skill 1",
+        "description": "Flicks ink through enemies before it bursts at the end of its path."
+      },
+      {
+        "name": "Seething Script",
+        "type": "Skill 2",
+        "description": "Draws a slowing stroke with a summoned brush."
+      },
+      {
+        "name": "Finishing Stroke",
+        "type": "Ultimate",
+        "description": "Dashes through enemies or ink to chain further strokes."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "shi",
+    "name": "Shi",
+    "alias": "Silkweaver",
+    "skills": [
+      {
+        "name": "Maiden's Trick",
+        "type": "Passive",
+        "description": "Spells hit harder at longer distances."
+      },
+      {
+        "name": "Silk Imprint",
+        "type": "Skill 1",
+        "description": "Throws an artifact that pulls enemies inward and can redirect a marked foe."
+      },
+      {
+        "name": "Silky Beauty",
+        "type": "Skill 2",
+        "description": "Launches an energy orb that can track the marked target."
+      },
+      {
+        "name": "Sole Focus",
+        "type": "Ultimate",
+        "description": "Refreshes Silky Beauty and improves vision and control over marked targets."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "shouyue",
+    "name": "Shouyue",
+    "alias": "Longshot",
+    "skills": [
+      {
+        "name": "Accuracy",
+        "type": "Passive",
+        "description": "Builds armor penetration and stronger shots out of combat."
+      },
+      {
+        "name": "The Tranquil Eye",
+        "type": "Skill 1",
+        "description": "Deploys a scouting device and gains mobility near devices or terrain."
+      },
+      {
+        "name": "Wild Wind",
+        "type": "Skill 2",
+        "description": "Aims a long-range shot that slows on impact."
+      },
+      {
+        "name": "Getaway",
+        "type": "Ultimate",
+        "description": "Fires a slowing shot while leaping backward and passively increases firing range."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "sima-yi",
+    "name": "Sima Yi",
+    "alias": "Shadowreaper",
+    "skills": [
+      {
+        "name": "Quiet Whispers",
+        "type": "Passive",
+        "description": "Casting empowers his scythe and accelerates movement."
+      },
+      {
+        "name": "Shadow Stings",
+        "type": "Skill 1",
+        "description": "Sends out an untargetable spirit and brings his body to its position."
+      },
+      {
+        "name": "Barren Lands",
+        "type": "Skill 2",
+        "description": "Silences nearby enemies and restores energy if he remains in the zone."
+      },
+      {
+        "name": "Death Descends",
+        "type": "Ultimate",
+        "description": "Flies to a distant point after a delay and strikes at the destination."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "sun-bin",
+    "name": "Sun Bin",
+    "alias": "Timebender",
+    "skills": [
+      {
+        "name": "Hourglass of Time",
+        "type": "Passive",
+        "description": "Casting grants a brief burst of speed."
+      },
+      {
+        "name": "Time Bomb",
+        "type": "Skill 1",
+        "description": "Sticks a timed explosive to the first target struck."
+      },
+      {
+        "name": "Time Flux",
+        "type": "Skill 2",
+        "description": "Speeds up allies and later restores part of the damage they suffered."
+      },
+      {
+        "name": "Time Lapse",
+        "type": "Ultimate",
+        "description": "Throws a bomb that silences and slows enemies in its blast."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "sun-ce",
+    "name": "Sun Ce",
+    "alias": "Seafarer",
+    "skills": [
+      {
+        "name": "Raging Tide",
+        "type": "Passive",
+        "description": "Periodically empowers a strike to heal while dealing bonus damage."
+      },
+      {
+        "name": "Wave Render",
+        "type": "Skill 1",
+        "description": "Surges forward and triggers another impact at the destination."
+      },
+      {
+        "name": "Typhoon",
+        "type": "Skill 2",
+        "description": "Advances with up to three slowing sweeps."
+      },
+      {
+        "name": "Set Sail!",
+        "type": "Ultimate",
+        "description": "Pilots a ship into enemies and can jump off before it collides."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "ukyo-tachibana",
+    "name": "Ukyo Tachibana",
+    "alias": "Swift Strike",
+    "skills": [
+      {
+        "name": "CONCEALED SABRE HAZY BLADE",
+        "type": "Passive",
+        "description": "Periodically gains a longer reaching strike with healing."
+      },
+      {
+        "name": "CONCEALED SABRE SWALLOW SWIPE",
+        "type": "Skill 1",
+        "description": "Leaps backward while cutting foes inside his domain."
+      },
+      {
+        "name": "CONCEALED SABRE HEAVENLY HACK",
+        "type": "Skill 2",
+        "description": "Slashes ahead and stuns targets at the far edge."
+      },
+      {
+        "name": "CONCEALED SABRE SNOWFALL SLASH",
+        "type": "Ultimate",
+        "description": "Delivers four consecutive cuts that restore health on hit."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "umbrosa",
+    "name": "Umbrosa",
+    "alias": "Dark Feathered Austren",
+    "skills": [
+      {
+        "name": "Whirling Featherblades",
+        "type": "Passive",
+        "description": "Ranged attacks throw a returning blade that can be struck again."
+      },
+      {
+        "name": "Feverish Dance",
+        "type": "Skill 1",
+        "description": "Sweeps around herself to slow enemies and enter a frenzy."
+      },
+      {
+        "name": "Feathered Tempest",
+        "type": "Skill 2",
+        "description": "Dashes through enemies, pushing them back before throwing healing blades."
+      },
+      {
+        "name": "Final Frenzy",
+        "type": "Ultimate",
+        "description": "Gains speed and temporary health that sustains her Indomitable state."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "wang-wei",
+    "name": "Wang Wei",
+    "alias": "Mist Sage",
+    "skills": [
+      {
+        "name": "Shifting Mists",
+        "type": "Passive",
+        "description": "Periodically stores marks and dodges damage once five accumulate."
+      },
+      {
+        "name": "Misty Mountain",
+        "type": "Skill 1",
+        "description": "Raises a mountain of mist that repeatedly hits nearby enemies."
+      },
+      {
+        "name": "Endless River",
+        "type": "Skill 2",
+        "description": "Directs a river forward to sweep foes backward."
+      },
+      {
+        "name": "One With All",
+        "type": "Ultimate",
+        "description": "Steers a damaging hairpin through opponents and appears at its destination."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "wang-zhaojun",
+    "name": "Wang Zhaojun",
+    "alias": "Princess Frost",
+    "skills": [
+      {
+        "name": "Frozen Heart",
+        "type": "Passive",
+        "description": "Leaving combat grants an icy shield that chills attackers."
+      },
+      {
+        "name": "Shattered Ice",
+        "type": "Skill 1",
+        "description": "Reveals an area and slows enemies with an ice burst."
+      },
+      {
+        "name": "Frigid Prison",
+        "type": "Skill 2",
+        "description": "Freezes enemies after a delay, setting them up for extra damage."
+      },
+      {
+        "name": "Winter is Here",
+        "type": "Ultimate",
+        "description": "Blankets an area in a sustained slowing snowstorm."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "wukong",
+    "name": "Wukong",
+    "alias": "Monkey King",
+    "skills": [
+      {
+        "name": "The Great Sage",
+        "type": "Passive",
+        "description": "Skills prime a lunging strike. Critical hits are more frequent but less powerful."
+      },
+      {
+        "name": "Protective Shroud",
+        "type": "Skill 1",
+        "description": "Accelerates and blocks a spell, earning a shield and brief immunity on success."
+      },
+      {
+        "name": "Furious Advance",
+        "type": "Skill 2",
+        "description": "Dashes and can spring off an enemy to travel farther."
+      },
+      {
+        "name": "Golden Cudgel",
+        "type": "Ultimate",
+        "description": "Slams the staff down to launch nearby enemies and apply three marks."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "wuyan",
+    "name": "Wuyan",
+    "alias": "Sledgehammer",
+    "skills": [
+      {
+        "name": "Petrifying Strike",
+        "type": "Passive",
+        "description": "Attacks and skills can turn heroes to stone. A shield refreshes periodically."
+      },
+      {
+        "name": "Storm and Stress",
+        "type": "Skill 1",
+        "description": "Dashes into position and primes a slowing hammer strike."
+      },
+      {
+        "name": "Shock and Awe",
+        "type": "Skill 2",
+        "description": "Smashes the ground to damage enemies in the impact zone."
+      },
+      {
+        "name": "Hurricane Hammer",
+        "type": "Ultimate",
+        "description": "Whirls her hammer for repeated hits around herself."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "xiang-yu",
+    "name": "Xiang Yu",
+    "alias": "Unyielding Overlord",
+    "skills": [
+      {
+        "name": "Resolute Will",
+        "type": "Passive",
+        "description": "Gains protection at low health and empowered strikes after casting."
+      },
+      {
+        "name": "Righteous Fervor",
+        "type": "Skill 1",
+        "description": "Charges through enemies and launches them at the end."
+      },
+      {
+        "name": "No Retreat",
+        "type": "Skill 2",
+        "description": "Weakens nearby targets by slowing them and cutting their damage output."
+      },
+      {
+        "name": "Hegemon's Slash",
+        "type": "Ultimate",
+        "description": "Resists control and cannot die during a powerful directional slash."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "xiao-qiao",
+    "name": "Xiao Qiao",
+    "alias": "Breezeheart",
+    "skills": [
+      {
+        "name": "Encouraging Thoughts",
+        "type": "Passive",
+        "description": "Spell hits increase movement speed."
+      },
+      {
+        "name": "Blossoming Fan",
+        "type": "Skill 1",
+        "description": "Throws a fan that can strike twice on its round trip."
+      },
+      {
+        "name": "Honeysweet Breeze",
+        "type": "Skill 2",
+        "description": "Summons a gust to toss enemies into the air."
+      },
+      {
+        "name": "Meteor Storm",
+        "type": "Ultimate",
+        "description": "Rains meteors around Xiao Qiao, prioritizing enemy heroes."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "xuance",
+    "name": "Xuance",
+    "alias": "Madlash",
+    "skills": [
+      {
+        "name": "Crazed Prelude",
+        "type": "Passive",
+        "description": "Long-range hits slow enemies and accelerate Xuance while dealing extra damage."
+      },
+      {
+        "name": "Flailing Sickles",
+        "type": "Skill 1",
+        "description": "Dashes and pulls the hooked enemy along."
+      },
+      {
+        "name": "Nightmare Hooks",
+        "type": "Skill 2",
+        "description": "Winds up while moving faster and throws a sickle to immobilize a target."
+      },
+      {
+        "name": "Crimson Blur",
+        "type": "Ultimate",
+        "description": "Dashes behind the hooked foe or closes the gap from farther away."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "yang-jian",
+    "name": "Yang Jian",
+    "alias": "Trilight",
+    "skills": [
+      {
+        "name": "Mind Games",
+        "type": "Passive",
+        "description": "Landing hits builds resistance until control immunity activates."
+      },
+      {
+        "name": "Unleash the Hound",
+        "type": "Skill 1",
+        "description": "Sends a hound to mark the first opponent, enabling a pursuit."
+      },
+      {
+        "name": "Vain Disillusionment",
+        "type": "Skill 2",
+        "description": "Sweeps ahead to slow or stun and empower his next strike."
+      },
+      {
+        "name": "Sight of Origin",
+        "type": "Ultimate",
+        "description": "Fires successive beams that heal him as they hit."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "yango",
+    "name": "Yango",
+    "alias": "Avici Puppeteer",
+    "skills": [
+      {
+        "name": "Occult Arts - Manipulation",
+        "type": "Passive",
+        "description": "Attacks may restore health and collect shards toward a disguise."
+      },
+      {
+        "name": "Occult Arts - Umbra",
+        "type": "Skill 1",
+        "description": "Throws the puppet to launch foes. Return recalls it through enemies."
+      },
+      {
+        "name": "Occult Arts - Zhi Chu Luan",
+        "type": "Skill 2",
+        "description": "Fans out paper birds. Substitution exchanges positions with the puppet."
+      },
+      {
+        "name": "Occult Arts - Shadow Crucifixion",
+        "type": "Skill 3",
+        "description": "Cuts with multiple strings. Binding slows enemies before stunning them."
+      },
+      {
+        "name": "Occult Arts - Dispersal",
+        "type": "Ultimate",
+        "description": "Vanishes to cleanse control and reposition. Breakout moves the puppet and pulls Yango along."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "yao",
+    "name": "Yao",
+    "alias": "Starblade",
+    "skills": [
+      {
+        "name": "Gift of the Stars",
+        "type": "Passive",
+        "description": "Casting builds Star Power for an upgraded technique and a lunging attack."
+      },
+      {
+        "name": "Starlight Slice",
+        "type": "Skill 1",
+        "description": "Slashes nearby targets. A successful double hit boosts attack speed."
+      },
+      {
+        "name": "Star Rush",
+        "type": "Skill 2",
+        "description": "Dashes through enemies to slow them. The enhanced repeat can launch them."
+      },
+      {
+        "name": "Return to Dust",
+        "type": "Ultimate",
+        "description": "Rewinds two seconds of movement, clearing delayed damage and striking along the return path."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "yaria",
+    "name": "Yaria",
+    "alias": "Deerie",
+    "skills": [
+      {
+        "name": "Deer Spirit",
+        "type": "Passive",
+        "description": "Most control effects trigger a protected deer transformation."
+      },
+      {
+        "name": "Wandering Beam",
+        "type": "Skill 1",
+        "description": "Tracks a foe with a spirit beam. Deer form uses this slot to transform back."
+      },
+      {
+        "name": "Accelerating Blitz",
+        "type": "Skill 2",
+        "description": "Automatically strikes nearby opponents or leaps forward as a deer."
+      },
+      {
+        "name": "Verdant Protector",
+        "type": "Ultimate",
+        "description": "Attaches to protect an ally with a shield. In deer form expands the slowing aura."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "ying",
+    "name": "Ying",
+    "alias": "Firespear",
+    "skills": [
+      {
+        "name": "Spear Will - Sweeping Fire",
+        "type": "Passive",
+        "description": "Each skill adds a spear mark. The number stored determines the empowered attack."
+      },
+      {
+        "name": "Moonslash",
+        "type": "Skill 1",
+        "description": "Launches foes with a spear arc. One mark enables a shielded spinning strike."
+      },
+      {
+        "name": "Cloudchaser",
+        "type": "Skill 2",
+        "description": "Rushes into a sweep. Two marks enable three healing strikes."
+      },
+      {
+        "name": "Starburn",
+        "type": "Ultimate",
+        "description": "Charges out and back to launch enemies. Three marks unlock a terrain-crossing finisher."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "yixing",
+    "name": "Yixing",
+    "alias": "Boardmaster",
+    "skills": [
+      {
+        "name": "Maintaining Initiative",
+        "type": "Passive",
+        "description": "Attacks inflict magic damage and repeated skill hits generate stones."
+      },
+      {
+        "name": "Sliding Stones",
+        "type": "Skill 1",
+        "description": "Places stones that strike and slow enemies as they move into a formation."
+      },
+      {
+        "name": "Taking Liberties",
+        "type": "Skill 2",
+        "description": "Creates a formation that draws opponents inward."
+      },
+      {
+        "name": "The World is My Board",
+        "type": "Ultimate",
+        "description": "Traps foes on a game board that launches, marks and reveals them."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "yuhuan",
+    "name": "Yuhuan",
+    "alias": "Tunecaster",
+    "skills": [
+      {
+        "name": "Poignant Melodies",
+        "type": "Passive",
+        "description": "Each cast either damages nearby enemies or heals allies depending on melody."
+      },
+      {
+        "name": "Tragic Beauty",
+        "type": "Skill 1",
+        "description": "Slows nearby foes and strengthens the next shot."
+      },
+      {
+        "name": "Mournful Tempo",
+        "type": "Skill 2",
+        "description": "Speeds up before stunning enemies within the designated ring."
+      },
+      {
+        "name": "Unending Sorrow",
+        "type": "Skill 3",
+        "description": "Plays a powerful area performance that heals allies and hurts enemies."
+      },
+      {
+        "name": "Melody of Peace",
+        "type": "Ultimate",
+        "description": "Switches between War for extra damage and Peace for healing."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "zhang-fei",
+    "name": "Zhang Fei",
+    "alias": "The Beast",
+    "skills": [
+      {
+        "name": "Dark Potential",
+        "type": "Passive",
+        "description": "Human attacks build Madness. Transformed skills slow nearby foes."
+      },
+      {
+        "name": "Forbidden Domain",
+        "type": "Skill 1",
+        "description": "Sweeps enemies away in human form or strikes the surrounding area when transformed."
+      },
+      {
+        "name": "Leaping Savior",
+        "type": "Skill 2",
+        "description": "Leaps to shield allies and build Madness or launches opponents in Ferali form."
+      },
+      {
+        "name": "Unbridled Outburst",
+        "type": "Ultimate",
+        "description": "Transforms with a roar that shields him, repels and stuns enemies and creates a speed zone."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "zhou-yu",
+    "name": "Zhou Yu",
+    "alias": "Inferno",
+    "skills": [
+      {
+        "name": "Blaze",
+        "type": "Passive",
+        "description": "Four marks ignite enemy units or structures."
+      },
+      {
+        "name": "Wildfire",
+        "type": "Skill 1",
+        "description": "Pushes enemies with wind and spreads existing flames."
+      },
+      {
+        "name": "Scorching Bolt",
+        "type": "Skill 2",
+        "description": "Ignites a patch of ground to burn enemies over time."
+      },
+      {
+        "name": "Flames of War",
+        "type": "Ultimate",
+        "description": "Sends fire forward and triggers extra damage and stuns in burning zones."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "zhuangzi",
+    "name": "Zhuangzi",
+    "alias": "Dreamwanderer",
+    "skills": [
+      {
+        "name": "Nature's Will",
+        "type": "Passive",
+        "description": "Periodically shakes off control, moves faster and takes less damage."
+      },
+      {
+        "name": "Kaleidoscope",
+        "type": "Skill 1",
+        "description": "Activates his passive and releases butterflies that slow enemies ahead."
+      },
+      {
+        "name": "Sleep Starts",
+        "type": "Skill 2",
+        "description": "Pulses damage nearby and speeds up allies, gaining stacks through hits."
+      },
+      {
+        "name": "Butterfly Effect",
+        "type": "Ultimate",
+        "description": "Frees nearby allies from control and shields them."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "zilong",
+    "name": "Zilong",
+    "alias": "Fearless Spear",
+    "skills": [
+      {
+        "name": "Dragon's Roar",
+        "type": "Passive",
+        "description": "Losing health strengthens basic skills and reduces incoming damage."
+      },
+      {
+        "name": "Thunderbreaker",
+        "type": "Skill 1",
+        "description": "Charges forward to prepare a stronger strike."
+      },
+      {
+        "name": "Stormpiercer",
+        "type": "Skill 2",
+        "description": "Thrusts repeatedly, gaining additional effects as health falls."
+      },
+      {
+        "name": "Skysplitter",
+        "type": "Ultimate",
+        "description": "Jumps into combat and launches enemies near the center of his landing."
+      }
+    ],
+    "imagePath": ""
+  },
+  {
+    "id": "ziya",
+    "name": "Ziya",
+    "alias": "Divine Enforcer",
+    "skills": [
+      {
+        "name": "Sanctification",
+        "type": "Passive",
+        "description": "Can bless an ally to raise their level limit and share experience benefits."
+      },
+      {
+        "name": "Divine Seal",
+        "type": "Skill 1",
+        "description": "Seals enemies to slow them and lower both defenses."
+      },
+      {
+        "name": "Divine Punishment",
+        "type": "Skill 2",
+        "description": "Creates a delayed three-hit spell circle that launches foes."
+      },
+      {
+        "name": "Universal Law",
+        "type": "Ultimate",
+        "description": "Charges three shockwaves. At level fifteen he can move while charging."
+      }
+    ],
+    "imagePath": ""
   }
 ]
