@@ -441,7 +441,7 @@ async function refreshProductionData(background = false) {
   try {
     const rows = await productionDatabaseAdapter.load();
     if (request !== activeRefresh || (background && !canRefreshRealtimeData())) return;
-    const selectedLeague = activePage === "matches"
+    const selectedLeague = appShell.hidden ? undefined : activePage === "matches"
       ? document.querySelector("#league-select")?.value
       : document.querySelector("[data-module-league]")?.value;
     const snapshot = applyDatabaseRows(rows);
@@ -465,16 +465,9 @@ async function refreshProductionData(background = false) {
       renderModulePage("awards", selectedLeague);
       return;
     }
-    setPage(activePage);
-    if (selectedLeague && activePage === "matches") {
-      const selector = document.querySelector("#league-select");
-      if ([...selector.options].some((option) => option.value === selectedLeague)) {
-        selector.value = selectedLeague;
-        updateLeagueView();
-      }
-    } else if (selectedLeague && activePage !== "tournaments" && activePage !== "encyclopedia" && (selectedLeague === "all" || leagueOptions.includes(selectedLeague))) {
-      renderModulePage(activePage, selectedLeague);
-    }
+    const keepFilter = leagueOptions.includes(selectedLeague)
+      || selectedLeague === (activePage === "matches" ? "All leagues" : "all");
+    setPage(activePage, keepFilter ? selectedLeague : undefined);
     if (offsets.length) pageContent.querySelectorAll(scrollers).forEach((el, i) => {
       el.scrollLeft = offsets[i] || 0;
     });
@@ -626,7 +619,7 @@ function showToast(message) {
   toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-function setPage(page) {
+function setPage(page, league) {
   const label = pageLabels[page];
   if (!label) return;
   if (page === "tournaments" && !productionDatabaseAdapter?.canWrite) return;
@@ -643,7 +636,7 @@ function setPage(page) {
 
   if (page === "matches") {
     pageContent.innerHTML = startingContent;
-    bindMatchPage();
+    bindMatchPage(league);
     return;
   }
   if (page === "tournaments") {
@@ -659,7 +652,7 @@ function setPage(page) {
     return;
   }
 
-  renderModulePage(page, page === "compare" ? comparisonLeague || undefined : undefined);
+  renderModulePage(page, league ?? getHighlightedLeague() ?? (page === "compare" ? comparisonLeague || undefined : undefined));
 }
 
 function getCompletedMatches(league = "all") {
@@ -1418,8 +1411,17 @@ function renderModuleContent(page, league) {
   return renderAchievements(league);
 }
 
+function getHighlightedLeague() {
+  return leagueOptions.find(name => String(tournamentSettings[name].id || name) === highlightedTournament);
+}
+
 function highlightTournament(id) {
   highlightedTournament = id;
+  comparisonLeague = "";
+  milestonePage = 1;
+  achievementPlayer = "";
+  Object.keys(playerStatsFilters).forEach(key => delete playerStatsFilters[key]);
+  standingsStage = "group";
   try { localStorage.setItem(tournamentHighlightKey, id); } catch { /* Keep this session's selection. */ }
 }
 
@@ -1959,7 +1961,7 @@ function bindCompareControls(league) {
   };
 }
 
-function bindMatchPage() {
+function bindMatchPage(league) {
   const addMatchButton = document.querySelector("#add-match-button");
   addMatchButton.hidden = !productionDatabaseAdapter?.canWrite;
   addMatchButton.addEventListener("click", () => requestAdminAccess());
@@ -1995,16 +1997,15 @@ function bindMatchPage() {
       if (row) openMatchDetails(row.dataset.matchId);
     });
   }
-  syncMatchLeagueOptions();
+  syncMatchLeagueOptions(league);
   updateLeagueView();
 }
 
-function syncMatchLeagueOptions() {
+function syncMatchLeagueOptions(selected) {
   const selector = document.querySelector("#league-select");
   if (!selector) return;
-  const selected = selector.value;
   selector.innerHTML = `<option value="All leagues">All leagues</option>${leagueOptions.map((league) => `<option>${escapeHTML(league)}</option>`).join("")}`;
-  selector.value = leagueOptions.includes(selected) || selected === "All leagues" ? selected : "All leagues";
+  selector.value = selected ?? "All leagues";
   syncResultLeagueOptions();
 }
 
@@ -2301,10 +2302,10 @@ function toDateInputValue(value) {
 function syncEntryLeagueOptions() {
   const selector = document.querySelector("#entry-league");
   if (!selector) return;
-  const currentLeague = selector.value;
+  const currentLeague = document.querySelector("#league-select")?.value;
   selector.innerHTML = `<option value="">Select a league</option>${leagueOptions.map((league) => `<option>${escapeHTML(league)}</option>`).join("")}`;
   if (leagueOptions.includes(currentLeague)) selector.value = currentLeague;
-  else selector.value = leagueOptions[0] || "";
+  else selector.value = getHighlightedLeague() || leagueOptions[0] || "";
   syncEntryPhaseOptions(selector.value);
   syncEntryTeamOptions();
 }
