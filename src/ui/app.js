@@ -19,6 +19,11 @@ const pageLabels = {
 const pageContent = document.querySelector("#page-content");
 const startingContent = pageContent.innerHTML;
 const navItems = [...document.querySelectorAll(".nav-item")];
+const mobilePage = document.querySelector("#mobile-page");
+mobilePage.addEventListener("change", () => {
+  setPage(mobilePage.value);
+  window.scrollTo(0, 0);
+});
 const modal = document.querySelector("#match-modal");
 const adminAccessModal = document.querySelector("#admin-access-modal");
 const detailModal = document.querySelector("#detail-modal");
@@ -440,6 +445,8 @@ async function refreshProductionData(background = false) {
       ? document.querySelector("#league-select")?.value
       : document.querySelector("[data-module-league]")?.value;
     const snapshot = applyDatabaseRows(rows);
+    const scrollers = ".module-table-wrap, .bracket-scroll";
+    const offsets = background ? [...pageContent.querySelectorAll(scrollers)].map(el => el.scrollLeft) : [];
     matchDetails = snapshot.matches;
     teamRosters.clear();
     snapshot.rosters.forEach((members, key) => teamRosters.set(key, members));
@@ -468,6 +475,9 @@ async function refreshProductionData(background = false) {
     } else if (selectedLeague && activePage !== "tournaments" && activePage !== "encyclopedia" && (selectedLeague === "all" || leagueOptions.includes(selectedLeague))) {
       renderModulePage(activePage, selectedLeague);
     }
+    if (offsets.length) pageContent.querySelectorAll(scrollers).forEach((el, i) => {
+      el.scrollLeft = offsets[i] || 0;
+    });
   } finally {
     if (request === activeRefresh) activeRefresh = 0;
   }
@@ -490,6 +500,7 @@ function canRefreshRealtimeData() {
   return productionDatabaseAdapter
     && !addingParticipant
     && !editingTournament()
+    && !document.activeElement?.matches("input, textarea")
     && !appShell.hidden
     && document.visibilityState === "visible"
     && modal.hidden
@@ -513,6 +524,12 @@ function updateAdminControls() {
   const canEdit = !!productionDatabaseAdapter?.canWrite;
   const tournamentTab = document.querySelector('.nav-item[data-page="tournaments"]');
   if (tournamentTab) tournamentTab.hidden = !canEdit;
+  if (!mobilePage.options.length || mobilePage.dataset.admin !== String(canEdit)) {
+    mobilePage.replaceChildren(...navItems.filter(item => !item.hidden)
+      .map(item => new Option(item.textContent.trim(), item.dataset.page)));
+    mobilePage.dataset.admin = String(canEdit);
+    mobilePage.value = activePage;
+  }
   const addMatchButton = document.querySelector("#add-match-button");
   if (addMatchButton) addMatchButton.hidden = !canEdit;
   const adminButton = document.querySelector("#admin-toggle-button");
@@ -614,6 +631,7 @@ function setPage(page) {
   if (!label) return;
   if (page === "tournaments" && !productionDatabaseAdapter?.canWrite) return;
   activePage = page;
+  mobilePage.value = page;
   if (page !== "compare") refreshComparison = null;
   navItems.forEach((item) => {
     const active = item.dataset.page === page;
@@ -686,6 +704,10 @@ function renderModuleHeading(page) {
   </section>`;
 }
 
+function statsPlayerKey(player, match, team, allTime) {
+  return allTime ? normalizedEntryName(player.player) : player.playerId || `${match.league}|${team}|${player.player}`;
+}
+
 function collectPlayerStats(league, matches = getCompletedMatches(league), allTime = false) {
   const players = new Map();
   matches.forEach((match) => match.games.forEach((game) => {
@@ -693,7 +715,7 @@ function collectPlayerStats(league, matches = getCompletedMatches(league), allTi
       const team = side === "A" ? match.teamA : match.teamB;
       const teamKills = entries.reduce((sum, teammate) => sum + (teammate.kills || 0), 0);
       entries.forEach((player) => {
-        const key = allTime ? normalizedEntryName(player.player) : player.playerId || `${match.league}|${team}|${player.player}`;
+        const key = statsPlayerKey(player, match, team, allTime);
         const entry = players.get(key) || {
           name: player.player, team, tournament: match.league, lane: player.lane, games: 0, wins: 0,
           kills: 0, deaths: 0, assists: 0, gold: 0, damage: 0, damageTaken: 0,
@@ -1243,10 +1265,25 @@ function renderComparedMatches(matches) {
 
 let milestoneFilter = "all";
 let milestonePage = 1;
+let achievementPlayer = "";
 
-function renderAchievements(league) {
-  const matches = getRecordedMatches(league);
-  const players = collectPlayerStats(league, matches, league === "all");
+function personalAwards(matches) {
+  const games = matches.flatMap(match => match.games.flatMap(game =>
+    ["A", "B"].flatMap(side => game["players" + side].map(player => ({
+      player, match, game, opponent: side === "A" ? match.teamB : match.teamA,
+      kda: player.deaths ? (player.kills + player.assists) / player.deaths : Infinity,
+    })))));
+  return [["★", "Most kills", "kills"], ["✦", "Most assists", "assists"], ["◎", "Best KDA", "kda"], ["◆", "Most gold", "gold"]].map(([icon, title, stat]) => {
+    const score = entry => stat === "kda" ? entry.kda : entry.player[stat];
+    const best = games.reduce((a, b) => score(b) > score(a) || (score(b) === score(a) &&
+      b.player.kills + b.player.assists > a.player.kills + a.player.assists) ? b : a);
+    const value = stat === "kda" ? (best.kda === Infinity ? "Perfect" : best.kda.toFixed(2)) : score(best).toLocaleString("en-US");
+    return [icon, title, best.player.hero, value,
+      `vs ${best.opponent} · Game ${best.game.gameNumber} · ${getMatchLocalDate(best.match) || "Date TBD"}`, best.match.id];
+  });
+}
+
+function leagueAwards(league, players) {
   const records = new Map();
   for (const match of getCompletedMatches(league)) {
     if (match.scoreA === match.scoreB) continue;
@@ -1263,19 +1300,42 @@ function renderAchievements(league) {
     const leader = players.filter(p => p[key]).sort((a,b) => b[key] - a[key] || a.games - b.games)[0];
     return [icon, title, leader?.name, leader?.[key], leader && `${leader.team} · ${leader.games} games`];
   }
-  const awards = [
+  return [
     playerAward("★", "MVP leader", "mvp"),
     ["♛", "Series leader", series?.team, series && `${series.wins}–${series.losses}`, series && `${(100 * series.wins / (series.wins + series.losses)).toFixed(1)}% series win rate`],
     ["◎", "Top KDA", top?.name, top?.deaths ? top.kda : "Perfect", top && `${top.team} · ${top.kills} / ${top.deaths} / ${top.assists}`],
     playerAward("⚑", "First blood", "firstBlood"),
   ];
-  const events = collectMilestones(matches, league === "all").filter(e => milestoneFilter === "all" || e.stat === milestoneFilter);
+}
+
+function renderAchievements(league) {
+  const allTime = league === "all";
+  const matches = getRecordedMatches(league);
+  const players = collectPlayerStats(league, matches, allTime).filter(p => p.name && p.name !== "Unknown player");
+  const selected = players.find(p => p.id === achievementPlayer);
+  if (!selected) achievementPlayer = "";
+  const scoped = !selected ? matches : matches.map(match => ({
+    ...match, games: match.games.map(game => ({
+      ...game,
+      playersA: game.playersA.filter(p => statsPlayerKey(p, match, match.teamA, allTime) === selected.id),
+      playersB: game.playersB.filter(p => statsPlayerKey(p, match, match.teamB, allTime) === selected.id),
+    })),
+  }));
+  const awards = selected ? personalAwards(scoped) : leagueAwards(league, players);
+  const events = collectMilestones(scoped, allTime).filter(e => milestoneFilter === "all" || e.stat === milestoneFilter);
   const size = 10;
   const pages = Math.ceil(events.length / size);
   milestonePage = Math.min(milestonePage, pages || 1);
   const rows = events.slice((milestonePage - 1) * size, milestonePage * size);
-  return `<section class="achievement-grid">${awards.map(([icon, title, name, value, detail], index) =>
-    `<article class="achievement-card"><span aria-hidden="true" class="achievement-icon achievement-icon-${index}">${icon}</span>
+  return `<div class="achievement-controls">
+    <label class="select-wrap"><select data-achievement-player aria-label="Filter achievements by player">
+      <option value="">All players</option>
+      ${players.sort((a,b) => a.name.localeCompare(b.name)).map(p => `<option value="${escapeHTML(p.id)}" ${p === selected ? "selected" : ""}>${escapeHTML(p.name)}</option>`).join("")}
+    </select><span class="select-chevron">⌄</span></label>
+    ${selected ? `<strong>Personal bests · ${selected.games} games · ${selected.wins} wins · ${selected.mvp} MVP · ${selected.firstBlood} first bloods</strong>` : ""}
+    </div>
+    <section class="achievement-grid">${awards.map(([icon, title, name, value, detail, matchId], index) =>
+    `<article class="achievement-card">${matchId ? `<button class="personal-match" data-open-match="${escapeHTML(matchId)}" aria-label="Open ${title} match"></button>` : ""}<span aria-hidden="true" class="achievement-icon achievement-icon-${index}">${icon}</span>
       <small>${title}</small><b>${name ? value : "—"}</b>
       <strong>${escapeHTML(name || "No record yet")}</strong><p>${escapeHTML(detail || "")}</p></article>`).join("")}</section>
     <section class="content-card module-card">
@@ -1314,6 +1374,11 @@ function renderModulePage(page, league = leagueOptions[0]) {
   if (page === "players") bindPlayerStatsControls(league);
   if (page === "heroes") bindHeroStatsControls(league);
   if (page === "awards") {
+    pageContent.querySelector("[data-achievement-player]").addEventListener("change", event => {
+      achievementPlayer = event.target.value;
+      milestonePage = 1;
+      renderModulePage(page, league);
+    });
     pageContent.querySelector("#module-content").addEventListener("click", event => {
       const button = event.target.closest("button");
       if (!button) return;
