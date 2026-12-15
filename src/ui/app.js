@@ -476,10 +476,11 @@ async function refreshProductionData(background = false) {
   }
 }
 
-function editingTournament() {
-  if (activePage !== "tournaments") return false;
-  if (pageContent.querySelector("form:focus-within, .tournament-heading:focus-within, [data-participant-edit-row]:not([hidden])")) return true;
-  return [...pageContent.querySelectorAll("form input, form select")].some(field => {
+function editingManagementForm() {
+  if (activePage !== "tournaments" && activePage !== "roster") return false;
+  if (pageContent.querySelector("form:focus-within, .tournament-heading:focus-within, [data-participant-edit-row]:not([hidden]), .roster-edit-form:not([hidden])")) return true;
+  const forms = activePage === "roster" ? ".roster-add-form" : "form";
+  return [...pageContent.querySelectorAll(`${forms} :is(input, select)`)].some(field => {
     if (field.type === "checkbox") return field.checked !== field.defaultChecked;
     if (field.tagName === "SELECT") {
       const initial = [...field.options].findIndex(option => option.defaultSelected);
@@ -492,7 +493,8 @@ function editingTournament() {
 function canRefreshRealtimeData() {
   return productionDatabaseAdapter
     && !addingParticipant
-    && !editingTournament()
+    && !editingManagementForm()
+    && !pageContent.querySelector(".encyclopedia-dialog[open]")
     && !document.activeElement?.matches("input, textarea")
     && !appShell.hidden
     && document.visibilityState === "visible"
