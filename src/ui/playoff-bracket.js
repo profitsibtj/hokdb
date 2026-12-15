@@ -18,7 +18,7 @@ function describeStage(stage) {
   const playIn = key.match(/^play ?ins?\b\s*(.*)$/);
   const group = playIn ? "play-in"
     : /^(?:lower|lb|losers?)$/i.test(side) ? "lower"
-      : /^(?:grand finals?\b|bracket reset\b)/.test(key) ? "finals" : "upper";
+      : /^(?:grand finals?\b|bracket reset\b|(?:3rd|third) place\b)/.test(key) ? "finals" : "upper";
   const roundLabel = (leadingSide?.[2] ?? trailingSide?.[1] ?? "").trim();
   const name = (playIn?.[1] ?? (roundLabel || key)).toLowerCase().replace(/[-_]+/g, " ").replace(/^playoffs? /, "");
   const round = name.match(/^round\s*(\d+)$/);
@@ -29,7 +29,7 @@ function describeStage(stage) {
           : round ? `Round ${Number(round[1])}` : "";
   const title = playIn && (!name || name === "stage") ? "Play-In Stage"
     : canonical || roundLabel || (playIn ? label.replace(/^play[\s-]?ins?[\s:–—-]+/i, "") : label);
-  const order = round ? Number(round[1])
+  const order = /^(?:3rd|third) place\b/.test(key) ? 500 : round ? Number(round[1])
     : { Quarterfinals: 100, Semifinals: 200, Final: 300, "Grand Final": 400 }[canonical];
   return { group, title, order, explicitSide: Boolean(side), hasRound: !side || Boolean(roundLabel) };
 }

@@ -23,8 +23,9 @@ export function collectHeroStats(matches) {
       if (game.winner !== match.teamA && game.winner !== match.teamB) continue;
       games += 1;
       const picked = new Map();
-      const sides = [[match.teamA, game.playersA], [match.teamB, game.playersB]];
-      for (const [team, players] of sides) {
+      const sides = [[match.teamA, game.playersA, game.clubA], [match.teamB, game.playersB, game.clubB]];
+      for (const [side, players, club] of sides) {
+        const team = club || side;
         const teamKills = players.reduce((sum, player) => sum + (player.kills || 0), 0);
         const picks = new Set();
         for (const player of players) {
@@ -32,7 +33,7 @@ export function collectHeroStats(matches) {
           if (!hero || picks.has(hero)) continue;
           picks.add(hero);
           hero.picks += 1;
-          const win = Number(game.winner === team);
+          const win = Number(game.winner === side);
           // A mirror pick has no single outcome for this hero.
           picked.set(hero, picked.has(hero) ? 0 : win ? 1 : -1);
           hero.wins += win;

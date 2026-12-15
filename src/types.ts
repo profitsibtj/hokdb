@@ -26,6 +26,8 @@ export type ObjectiveType = "tyrant" | "shadowTyrant" | "tempest" | "overlord" |
 export type GameObjectives = Record<ObjectiveType, number>;
 
 export interface Game {
+  clubA?: string;
+  clubB?: string;
   gameNumber: number;
   winner: Side | null;
   bansA: string[];
@@ -93,6 +95,10 @@ export interface LeaguePreset {
   teamAbbreviations?: Record<string, string>;
   teamQualifications?: Record<string, string>;
   teamGroups?: Record<string, string>;
+  teamEntryPhases?: Record<string, string>;
+  phaseGroups?: Record<string, Record<string, string>>;
+  teamRegions?: Record<string, string>;
+  phases?: Array<{ name: string; format: string; size?: number; thirdPlace?: boolean; combined?: boolean }>;
   playoffsEnabled?: boolean;
   bracketFormat?: "single-elimination" | "double-elimination";
   playInEnabled?: boolean;

@@ -1,5 +1,6 @@
 import uiDocument from "./ui/index.html?raw";
 import "./ui/styles.css";
+import { storedStage } from "./ui/tournament-phases.js";
 import { accessApi, restoreAccessSession, signInWithPassword, signOut } from "./accessClient";
 import { clientDb } from "./dataClient";
 import type { Game, GameObjectives, LanePosition, LeaguePreset, Match, MatchFormat, RosterPlayer, ScheduleEntry } from "./types";
@@ -40,6 +41,8 @@ type PreviewPlayer = {
 };
 
 type PreviewGame = {
+  clubA?: string;
+  clubB?: string;
   gameNumber: number;
   winner: string;
   duration: string;
@@ -61,6 +64,7 @@ type PreviewMatch = {
   format: string;
   stage: string;
   phase: string;
+  knockout: boolean;
   dateISO: string;
   time: string;
   streamUrl: string;
@@ -156,6 +160,8 @@ function toGame(match: PreviewMatch, game: PreviewGame): Game {
   }));
   return {
     gameNumber: game.gameNumber,
+    clubA: game.clubA,
+    clubB: game.clubB,
     winner: game.winner === match.teamA ? "A" : game.winner === match.teamB ? "B" : null,
     duration: game.duration,
     blueSide: game.blueSide,
@@ -174,7 +180,7 @@ function toMatch(match: PreviewMatch): Match {
   const scheduledAt = gmt7ToIso(match.dateISO, match.time || "00:00");
   return {
     league: match.league,
-    stage: match.stage,
+    stage: storedStage(match),
     format: formatMap[match.format] || "Bo1",
     teamA: match.teamA,
     teamB: match.teamB,
@@ -183,7 +189,7 @@ function toMatch(match: PreviewMatch): Match {
     scheduledAt,
     liveLink: match.streamUrl,
     matchNotes: match.matchNotes,
-    isPlayoff: match.phase === "Playoffs",
+    isPlayoff: match.knockout,
     games: match.games.map((game) => toGame(match, game)),
   };
 }
@@ -191,14 +197,14 @@ function toMatch(match: PreviewMatch): Match {
 function toSchedule(match: PreviewMatch): ScheduleEntry {
   return {
     league: match.league,
-    matchCode: match.stage || `${match.teamA} vs ${match.teamB}`,
+    matchCode: storedStage(match),
     teamA: match.teamA,
     teamB: match.teamB,
     format: formatMap[match.format] || "Bo1",
     scheduledAt: gmt7ToIso(match.dateISO, match.time || "00:00"),
     liveLink: match.streamUrl,
     matchNotes: match.matchNotes,
-    isPlayoff: match.phase === "Playoffs",
+    isPlayoff: match.knockout,
     isFinished: match.finished,
   };
 }
@@ -220,6 +226,7 @@ async function saveSchedule(match: PreviewMatch, scheduleId?: string): Promise<v
       || (entry.teamA === match.teamB && entry.teamB === match.teamA);
     return entry.league === match.league
       && sameTeams
+      && entry.matchCode === storedStage(match)
       && isoToGmt7Parts(entry.scheduledAt)?.date === matchDate;
   });
   const entry = {
@@ -253,7 +260,7 @@ const productionAdapter = {
         || (match.teamA === previewMatch.teamB && match.teamB === previewMatch.teamA);
       return match.league === previewMatch.league
         && sameTeams
-        && match.stage === previewMatch.stage
+        && match.stage === storedStage(previewMatch)
         && isoToGmt7Parts(match.scheduledAt || "")?.date === previewMatch.dateISO;
     });
     if (matchIdFromKey && !existing) throw new Error("The match being edited no longer exists in Supabase.");
