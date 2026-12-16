@@ -110,10 +110,12 @@
           </section>
 
           <section class="content-card schedule-section" id="schedule-section">
-            <div class="section-heading">
+            <div class="section-heading upcoming-heading">
               <div><h2>Upcoming matches</h2><p>Scheduled fixtures for the selected league.</p></div>
             </div>
             <div class="schedule-list" id="schedule-list"></div>
+            <div class="table-footer"><span><strong id="upcoming-count">0 matches</strong></span></div>
+            <nav class="result-pagination" id="upcoming-pagination" aria-label="Upcoming matches pages" hidden></nav>
           </section>
 
           <section class="content-card results-section">
@@ -144,6 +146,7 @@
               <label class="field-label">Tournament<select id="entry-league" required><option value="">Select a tournament</option></select></label>
               <label class="field-label">Phase<select id="entry-phase" required></select></label>
               <label class="field-label">Stage<select id="entry-stage"></select><input id="entry-custom-stage" type="text" maxlength="80" placeholder="Enter custom stage" hidden /></label>
+              <label class="field-label" hidden>Bracket Order<input id="entry-bracket-order" type="number" inputmode="numeric" min="1" step="1" max="9007199254740991" placeholder="Auto" disabled /></label>
             </div>
             <div class="field-row"><label class="field-label">Team A<select id="entry-team-a" required><option value="">Select a team</option></select></label><label class="field-label">Team B<select id="entry-team-b" required><option value="">Select a team</option></select></label></div>
             <div class="field-row entry-info-row">

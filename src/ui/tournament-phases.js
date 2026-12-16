@@ -53,16 +53,27 @@ export function stageOptions(phase, playIn) {
   return rounds;
 }
 
-// Both tables already store a stage label. Keep the original two phases unchanged.
+// Order is presentation metadata, never part of the schedule/match identity.
+const orderPrefix = /^\[order:([1-9]\d*)\] /;
+export function stageKey(label) {
+  return label.replace(orderPrefix, "");
+}
+
 export function storedStage(match) {
-  if ((match.phase === "Group Stage" && !match.knockout) || (match.phase === "Playoffs" && match.knockout)) return match.stage;
-  return `[phase:${match.phase}] ${match.stage}`;
+  const standard = match.phase === (match.knockout ? "Playoffs" : "Group Stage");
+  const label = standard ? match.stage : `[phase:${match.phase}] ${match.stage}`;
+  return match.knockout && match.bracketOrder ? `[order:${match.bracketOrder}] ${label}` : label;
 }
 
 export function readStage(label, playoff) {
-  const parts = label.match(/^\[phase:([^\]]+)\] (.+)$/);
-  return parts ? { phase: parts[1], stage: parts[2] }
-    : { phase: playoff ? "Playoffs" : "Group Stage", stage: label };
+  const order = label.match(orderPrefix);
+  const name = stageKey(label);
+  const parts = name.match(/^\[phase:([^\]]+)\] (.+)$/);
+  return {
+    phase: parts?.[1] ?? (playoff || order ? "Playoffs" : "Group Stage"),
+    stage: parts?.[2] ?? name,
+    ...(order && { bracketOrder: Number(order[1]) }),
+  };
 }
 
 export function phaseError(phases, config, matches) {

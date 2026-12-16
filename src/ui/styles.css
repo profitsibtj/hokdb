@@ -151,7 +151,7 @@ body.dark-mode .lane-label .lane-icon-fill { color: #f5f1e6; background-image: n
 .table-sub .lane-icon { width: 15px; height: 12px; }
 .table-footer { display: flex; align-items: center; justify-content: space-between; padding: 11px 19px; border-top: 1px solid #eff1ed; color: #8a948c; font-size: 9px; }
 .table-footer strong { color: #59645c; font-weight: 600; }
-.results-heading { scroll-margin-top: 100px; }
+.upcoming-heading, .results-heading { scroll-margin-top: 100px; }
 .result-pagination { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 5px; padding: 0 19px 12px; }
 .result-page-button { min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid #e2e8e1; border-radius: 5px; background: #fff; color: #53665a; font-size: 11px; font-weight: 700; }
 .result-page-button:hover, .result-page-button[aria-current="page"] { border-color: var(--green); color: var(--green-dark); background: var(--soft-green); }
@@ -568,6 +568,9 @@ body.dark-mode .upcoming-label { color: var(--dark-muted); background: var(--dar
 .entry-modal .field-label input, .entry-modal .field-label select { height: 34px; border-radius: 5px; }
 .entry-modal .field-row { gap: 9px; }
 .entry-modal .entry-info-row { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+@media (min-width: 561px) {
+  .entry-modal .entry-info-row:has(#entry-bracket-order:enabled) { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(95px, .5fr); }
+}
 .entry-info-row > .field-label, .entry-info-row input, .entry-info-row select { min-width: 0; }
 .entry-modal #entry-match-notes { width: 100%; padding: 7px 10px; resize: vertical; border: 1px solid #e2e7e1; border-radius: 5px; font: inherit; color: #455148; background: #fff; }
 body.dark-mode .entry-modal #entry-match-notes { border-color: var(--dark-border-strong); color: var(--dark-text); background: var(--dark-surface); }
@@ -1252,7 +1255,7 @@ body.dark-mode .game-result-loss { color: #f2bdb6; background: #472c2a; }
   .sign-out-button { min-height: 38px; font-size: 11px; padding: 6px 8px; }
   .page-content { padding: 16px 12px max(12px, env(safe-area-inset-bottom)); }
   .page-heading { gap: 10px; margin-bottom: 15px; }
-  .results-heading, .tournament-heading { scroll-margin-top: 110px; }
+  .upcoming-heading, .results-heading, .tournament-heading { scroll-margin-top: 110px; }
   .module-content, .game-list, .game-card, .entry-objectives { grid-template-columns: minmax(0, 1fr); }
   .module-content > *, .section-heading > *, .field-label, .field-label > *, .heading-actions, .stat-meta,
   .game-details, .draft-side, .team-copy, .ban-side, .objective-team, .select-wrap, .filter-select { min-width: 0; }

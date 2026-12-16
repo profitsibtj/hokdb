@@ -1,6 +1,6 @@
 import uiDocument from "./ui/index.html?raw";
 import "./ui/styles.css";
-import { storedStage } from "./ui/tournament-phases.js";
+import { stageKey, storedStage } from "./ui/tournament-phases.js";
 import { accessApi, restoreAccessSession, signInWithPassword, signOut } from "./accessClient";
 import { clientDb } from "./dataClient";
 import type { Game, GameObjectives, LanePosition, LeaguePreset, Match, MatchFormat, RosterPlayer, ScheduleEntry } from "./types";
@@ -65,6 +65,7 @@ type PreviewMatch = {
   stage: string;
   phase: string;
   knockout: boolean;
+  bracketOrder?: number;
   dateISO: string;
   time: string;
   streamUrl: string;
@@ -226,7 +227,7 @@ async function saveSchedule(match: PreviewMatch, scheduleId?: string): Promise<v
       || (entry.teamA === match.teamB && entry.teamB === match.teamA);
     return entry.league === match.league
       && sameTeams
-      && entry.matchCode === storedStage(match)
+      && stageKey(entry.matchCode) === stageKey(storedStage(match))
       && isoToGmt7Parts(entry.scheduledAt)?.date === matchDate;
   });
   const entry = {
@@ -260,7 +261,7 @@ const productionAdapter = {
         || (match.teamA === previewMatch.teamB && match.teamB === previewMatch.teamA);
       return match.league === previewMatch.league
         && sameTeams
-        && match.stage === storedStage(previewMatch)
+        && stageKey(match.stage) === stageKey(storedStage(previewMatch))
         && isoToGmt7Parts(match.scheduledAt || "")?.date === previewMatch.dateISO;
     });
     if (matchIdFromKey && !existing) throw new Error("The match being edited no longer exists in Supabase.");
@@ -277,7 +278,7 @@ const productionAdapter = {
           || (schedule.teamA === existing.teamB && schedule.teamB === existing.teamA);
         return schedule.league === existing.league
           && sameTeams
-          && schedule.matchCode === existing.stage
+          && stageKey(schedule.matchCode) === stageKey(existing.stage)
           && isoToGmt7Parts(schedule.scheduledAt)?.date === isoToGmt7Parts(existing.scheduledAt || "")?.date;
       });
     if (oldSchedule?.id) await saveSchedule(previewMatch, oldSchedule.id);
@@ -298,7 +299,7 @@ const productionAdapter = {
         || (schedule.teamA === match.teamB && schedule.teamB === match.teamA);
       return schedule.league === match.league
         && sameTeams
-        && schedule.matchCode === match.stage
+        && stageKey(schedule.matchCode) === stageKey(match.stage)
         && isoToGmt7Parts(schedule.scheduledAt)?.date === isoToGmt7Parts(match.scheduledAt || "")?.date;
     });
     await clientDb.deleteMatch(matchId);

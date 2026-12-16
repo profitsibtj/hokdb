@@ -2,7 +2,7 @@ import { formats, phasesFor, stageOptions, entryFor, eligibleTeams, isTable, isK
 import { phaseEditor, bindPhaseEditor, readPhaseEditor, participantFields, syncParticipantGroups } from "./phase-editor.js";
 import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
-import { buildPlayoffBracket, formatPlayoffStage } from "./playoff-bracket.js";
+import { buildPlayoffBracket, formatPlayoffStage, hasBracketSide } from "./playoff-bracket.js";
 import { collectHeroStats } from "./hero-stats.js";
 import { collectMilestones, milestones } from "./milestones.js";
 
@@ -120,8 +120,8 @@ function calculatePlayerKp(players, player) {
 let matchDetails = {};
 let leagueOptions = [];
 let activePage = "matches";
-const matchResultsPageSize = 10;
-let matchResultsPage = 1;
+const matchesPerPage = 10;
+const matchPages = { upcoming: 1, result: 1 };
 let matchResultsQuery = "";
 let comparisonMode = "teams";
 let comparisonLeague = "";
@@ -422,6 +422,11 @@ function applyDatabaseRows({ matchRows, scheduleRows, rosterRows, tournamentRows
     const config = nextSettings[match.league];
     if (!phasesFor(config).some(p => p.name === match.phase)) {
       config.phases = [...phasesFor(config), { name: match.phase, format: "custom" }];
+    }
+    // Older tournaments can be marked single elimination despite having LB matches.
+    if (hasBracketSide(match.stage)) {
+      config.splitBrackets ??= new Set();
+      config.splitBrackets.add(match.phase);
     }
     const participants = config.participants;
     if (isRelay(phasesFor(config).find(p => p.name === match.phase))) return;
@@ -787,6 +792,12 @@ function renderLeagueCard(tournament, summary, content) {
   </section>`;
 }
 
+function displayPhase(config, name) {
+  const phase = phasesFor(config).find(p => p.name === name);
+  if (!phase || !config?.splitBrackets?.has(name) || !isKnockout(phase)) return phase;
+  return { ...phase, format: isRelay(phase) ? "relay-double" : "double-elimination" };
+}
+
 function renderStandings(league) {
   const leagues = league === "all" ? leagueOptions : [league];
   const choices = new Map();
@@ -803,7 +814,7 @@ function renderStandings(league) {
     `<option value="${escapeHTML(key)}" ${key === standingsStage ? "selected" : ""}>${escapeHTML(choice.title)}</option>`).join("")}</select><span class="select-chevron">⌄</span></label>`;
   const cards = leagues.map(tournament => {
     const config = tournamentSettings[tournament];
-    const phase = phasesFor(config).find(p => p.name === selected.name);
+    const phase = displayPhase(config, selected.name);
     if (!phase || (selected.regional && !phase.combined)) return "";
     const matches = Object.entries(matchDetails)
       .filter(([, match]) => match.league === tournament && match.phase === phase.name)
@@ -891,7 +902,7 @@ function renderPlayoffBracket(tournament, phase, matches) {
     return Date.parse(`${date}T23:59:59.999+07:00`);
   });
   function renderBracketSection({ id, title, rounds }) {
-    const hideTitle = id === "finals" || (id === "upper" && !isDouble(phase) && !rounds.some(r => r.explicitSide));
+    const hideTitle = id === "finals" || (id === "upper" && !isDouble(phase));
     return `<section class="bracket-section bracket-section-${id}">
     ${hideTitle ? "" : `<h4>${title}</h4>`}<div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches }) => `<section class="bracket-round">
     <header><span>${escapeHTML(stage)}</span><small>${stageMatches.length} ${stageMatches.length === 1 ? "match" : "matches"}</small></header>
@@ -2056,27 +2067,28 @@ function bindMatchPage(league) {
   search.value = matchResultsQuery;
   search.addEventListener("input", () => {
     matchResultsQuery = search.value;
-    matchResultsPage = 1;
+    matchPages.result = 1;
     updateResults();
   });
-  document.querySelector("#result-pagination").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-result-page]");
-    if (!button || Number(button.dataset.resultPage) === matchResultsPage) return;
-    matchResultsPage = Number(button.dataset.resultPage);
-    updateResults();
-    document.querySelector(`[data-result-page="${matchResultsPage}"]`)?.focus({ preventScroll: true });
-    document.querySelector(".results-heading").scrollIntoView({ block: "start" });
-  });
-  document.querySelector("#result-filter").addEventListener("change", (event) => {
-    matchResultsPage = 1;
-    document.querySelector("#league-select").value = event.target.value;
-    updateLeagueView();
-  });
-  document.querySelector("#league-select").addEventListener("change", () => {
-    matchResultsPage = 1;
-    syncResultLeagueOptions();
-    updateLeagueView();
-  });
+  for (const list of ["upcoming", "result"]) {
+    const pagination = document.querySelector(`#${list}-pagination`);
+    pagination.addEventListener("click", (event) => {
+      const page = Number(event.target.closest("[data-result-page]")?.dataset.resultPage);
+      if (!page || page === matchPages[list]) return;
+      matchPages[list] = page;
+      if (list === "upcoming") renderUpcoming(getFilteredSchedules());
+      else updateResults();
+      pagination.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+      pagination.closest("section").querySelector(".section-heading").scrollIntoView({ block: "start" });
+    });
+  }
+  for (const selector of ["#result-filter", "#league-select"]) {
+    document.querySelector(selector).addEventListener("change", (event) => {
+      matchPages.upcoming = matchPages.result = 1;
+      document.querySelector("#league-select").value = event.target.value;
+      updateLeagueView();
+    });
+  }
   for (const selector of ["#schedule-list", "#results-body"]) {
     document.querySelector(selector).addEventListener("click", (event) => {
       if (event.target.closest(".row-video-link")) return;
@@ -2115,15 +2127,24 @@ function getResultPageButtons(totalPages, currentPage) {
   return sorted.flatMap((page, index) => index > 0 && page - sorted[index - 1] > 1 ? [null, page] : [page]);
 }
 
-function renderResultPagination(totalPages) {
-  const pagination = document.querySelector("#result-pagination");
+function paginateMatches(list, matches) {
+  const totalPages = Math.ceil(matches.length / matchesPerPage);
+  const currentPage = Math.max(1, Math.min(matchPages[list], totalPages));
+  matchPages[list] = currentPage;
+  document.querySelector(`#${list}-count`).textContent = `${matches.length} ${matches.length === 1 ? "match" : "matches"}`;
+  renderMatchPagination(document.querySelector(`#${list}-pagination`), totalPages, currentPage);
+  const start = (currentPage - 1) * matchesPerPage;
+  return matches.slice(start, start + matchesPerPage);
+}
+
+function renderMatchPagination(pagination, totalPages, currentPage) {
   pagination.hidden = totalPages < 2;
-  const pageKey = `${totalPages}/${matchResultsPage}`;
+  const pageKey = `${totalPages}/${currentPage}`;
   if (pagination.dataset.pages === pageKey) return;
   pagination.dataset.pages = pageKey;
-  pagination.innerHTML = totalPages < 2 ? "" : getResultPageButtons(totalPages, matchResultsPage).map((page) =>
+  pagination.innerHTML = totalPages < 2 ? "" : getResultPageButtons(totalPages, currentPage).map((page) =>
     page === null ? '<span class="result-page-gap" aria-hidden="true">…</span>'
-      : `<button type="button" class="result-page-button" data-result-page="${page}" aria-label="Page ${page}" ${page === matchResultsPage ? 'aria-current="page"' : ""}>${page}</button>`
+      : `<button type="button" class="result-page-button" data-result-page="${page}" aria-label="Page ${page}" ${page === currentPage ? 'aria-current="page"' : ""}>${page}</button>`
   ).join("");
 }
 
@@ -2135,14 +2156,9 @@ function updateResults() {
   const rows = [...document.querySelectorAll("#results-body .result-row")];
   const matches = rows.filter((row) => row.dataset.teams.includes(query)
     && (selectedLeague === "all" || row.dataset.league === selectedLeague));
-  const totalPages = Math.ceil(matches.length / matchResultsPageSize);
-  matchResultsPage = Math.max(1, Math.min(matchResultsPage, totalPages));
-  const start = (matchResultsPage - 1) * matchResultsPageSize;
-  const visibleRows = new Set(matches.slice(start, start + matchResultsPageSize));
+  const visibleRows = new Set(paginateMatches("result", matches));
   rows.forEach((row) => { row.hidden = !visibleRows.has(row); });
-  document.querySelector("#result-count").textContent = `${matches.length} ${matches.length === 1 ? "match" : "matches"}`;
   document.querySelector("#no-results").hidden = matches.length > 0;
-  renderResultPagination(totalPages);
 }
 
 function getSelectedLeague() {
@@ -2185,11 +2201,12 @@ function getThisWeekRange() {
 function updateLeagueView() {
   const league = getSelectedLeague();
   syncResultLeagueOptions();
-  renderLiveMatchRows(league);
+  renderCompleted(league);
   const finishedMatches = Object.values(matchDetails).filter((match) =>
     match.finished && (league === "all" || match.league === league)
   );
-  const scheduledMatches = getFilteredSchedules();
+  const scheduledMatches = getFilteredSchedules(league);
+  renderUpcoming(scheduledMatches);
   const participatingTeams = new Set();
   [...finishedMatches, ...scheduledMatches].forEach((match) => {
     participatingTeams.add(match.teamA);
@@ -2210,9 +2227,6 @@ function updateLeagueView() {
   const selectedLeagueCount = league === "all" ? leagueOptions.length : 1;
   document.querySelector('[data-stat="leagues"]').textContent = `${selectedLeagueCount} ${selectedLeagueCount === 1 ? "league" : "leagues"} selected`;
 
-  document.querySelectorAll("#schedule-list .schedule-row").forEach((row) => {
-    row.hidden = league !== "all" && row.dataset.league !== league;
-  });
   updateResults();
   updateFeaturedMatch(scheduledMatches.find(isFixtureInProgress) || scheduledMatches[0]);
 }
@@ -2227,21 +2241,12 @@ function renderMatchRowActions(match) {
 }
 
 function matchStageLabel(match) {
-  const phase = phasesFor(tournamentSettings[match.league]).find(p => p.name === match.phase);
-  return isDouble(phase) ? formatPlayoffStage(match.stage) : match.stage;
+  const phase = displayPhase(tournamentSettings[match.league], match.phase);
+  return isKnockout(phase) ? formatPlayoffStage(match.stage, isDouble(phase)) : match.stage;
 }
 
-function renderLiveMatchRows(league) {
-  const allMatches = Object.entries(matchDetails).map(([id, match]) => ({ id, ...match }));
-  const scheduled = getFilteredSchedules(league);
-  const completed = allMatches.filter((match) => match.finished
-    && (league === "all" || match.league === league))
-    .sort((a, b) => {
-      const timeA = getMatchInstant(a)?.getTime() || 0;
-      const timeB = getMatchInstant(b)?.getTime() || 0;
-      return timeB - timeA;
-    });
-  document.querySelector("#schedule-list").innerHTML = scheduled.map((match) => {
+function renderUpcoming(scheduled) {
+  document.querySelector("#schedule-list").innerHTML = paginateMatches("upcoming", scheduled).map((match) => {
     const { year, month, day } = getMatchLocalDateParts(match) || {};
     const monthName = day && month ? new Intl.DateTimeFormat("en-US", { month: "short" }).format(new Date(year, month - 1, day)).toUpperCase() : "TBD";
     return `<article class="schedule-row" data-match-id="${escapeHTML(match.id)}" data-league="${escapeHTML(match.league)}">
@@ -2253,6 +2258,17 @@ function renderLiveMatchRows(league) {
       ${renderMatchRowActions(match)}
     </article>`;
   }).join("");
+}
+
+function renderCompleted(league) {
+  const allMatches = Object.entries(matchDetails).map(([id, match]) => ({ id, ...match }));
+  const completed = allMatches.filter((match) => match.finished
+    && (league === "all" || match.league === league))
+    .sort((a, b) => {
+      const timeA = getMatchInstant(a)?.getTime() || 0;
+      const timeB = getMatchInstant(b)?.getTime() || 0;
+      return timeB - timeA;
+    });
   document.querySelector("#results-body").innerHTML = completed.map((match) => {
     const teamAWon = match.scoreA > match.scoreB;
     const { year, month, day } = getMatchLocalDateParts(match) || {};
@@ -2320,6 +2336,7 @@ function openModal(matchId = "") {
     document.querySelector("#entry-team-a").value = match.teamA;
     document.querySelector("#entry-team-b").value = match.teamB;
     if (match.stage) setEntryStageValue(match.stage);
+    document.querySelector("#entry-bracket-order").value = match.bracketOrder ?? "";
     document.querySelector("#entry-format").value = match.format;
     document.querySelector("#entry-date").value = match.dateISO || toDateInputValue(match.date);
     document.querySelector("#entry-time").value = match.entryTime || toTimeInputValue(match.time || match.date);
@@ -2406,7 +2423,11 @@ function syncEntryPhaseOptions(tournament, selected) {
 
 function syncEntryStageOptions(tournament) {
   const config = tournamentSettings[tournament];
-  const phase = phasesFor(config).find(p => p.name === document.querySelector("#entry-phase").value);
+  const phase = displayPhase(config, document.querySelector("#entry-phase").value);
+  const order = document.querySelector("#entry-bracket-order");
+  order.disabled = !isKnockout(phase);
+  order.closest("label").hidden = order.disabled;
+  order.value = "";
   if (!phase) return;
   const stages = stageOptions(phase, phase.name === "Playoffs" && config?.playInEnabled);
   document.querySelector("#entry-stage").replaceChildren(...stages.map(s => new Option(s, s)), new Option("Custom stage…", "__custom__"));
@@ -2743,6 +2764,7 @@ function buildEntryPreviewMatch() {
     format: document.querySelector("#entry-format").value,
     phase,
     knockout: isKnockout(phasesFor(config).find(p => p.name === phase)),
+    bracketOrder: document.querySelector("#entry-bracket-order:enabled")?.valueAsNumber || undefined,
     stage,
     time: document.querySelector("#entry-time").value,
     streamUrl: document.querySelector("#entry-stream").value.trim(),

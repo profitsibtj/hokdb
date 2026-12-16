@@ -34,12 +34,35 @@ function describeStage(stage) {
   return { group, title, order, explicitSide: Boolean(side), hasRound: !side || Boolean(roundLabel) };
 }
 
-export function formatPlayoffStage(stage) {
+export function hasBracketSide(stage) {
+  return describeStage(stage).explicitSide;
+}
+
+export function formatPlayoffStage(stage, doubleElimination = true) {
   const { group, title, hasRound } = describeStage(stage);
   if (group === "play-in") return title === "Play-In Stage" ? "Play-In" : `Play-In ${title}`;
   if (group === "finals") return title;
+  if (!doubleElimination) return stage;
   const bracket = group === "lower" ? "LB" : "UB";
   return hasRound ? `${bracket} ${title}` : bracket;
+}
+
+function orderRound(matches, starts) {
+  const byTime = [...matches].sort((a, b) => starts.get(a) - starts.get(b));
+  const slots = new Map();
+  const automatic = [];
+  for (const match of byTime) {
+    const slot = match.bracketOrder;
+    if (slot && !slots.has(slot)) slots.set(slot, match);
+    else automatic.push(match);
+  }
+  // Fill unused positions by start time, even when the round is incomplete.
+  let next = 1;
+  for (const match of automatic) {
+    while (slots.has(next)) next++;
+    slots.set(next++, match);
+  }
+  return [...slots].sort(([a], [b]) => a - b).map(([, match]) => match);
 }
 
 export function buildPlayoffBracket(matches, getMatchStart) {
@@ -53,7 +76,6 @@ export function buildPlayoffBracket(matches, getMatchStart) {
     matchStarts.set(match, start);
     if (!rounds.has(key)) rounds.set(key, { ...stage, start, matches: [] });
     const entry = rounds.get(key);
-    entry.explicitSide ||= stage.explicitSide;
     entry.start = Math.min(entry.start, start);
     entry.matches.push(match);
   }
@@ -64,7 +86,7 @@ export function buildPlayoffBracket(matches, getMatchStart) {
     groupRounds.sort((a, b) => (useRoundOrder ? a.order - b.order : 0)
       || a.start - b.start || stageNames.compare(a.title, b.title));
     for (const round of groupRounds) {
-      round.matches.sort((a, b) => matchStarts.get(a) - matchStarts.get(b));
+      round.matches = orderRound(round.matches, matchStarts);
     }
     return { id, title, rounds: groupRounds };
   }).filter((section) => section.rounds.length);
