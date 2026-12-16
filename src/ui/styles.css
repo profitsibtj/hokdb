@@ -771,19 +771,29 @@ body.dark-mode .hero-run.loss { color: #ffb7af; background: #512f32; }
 .playoff-tournament-heading h3 { margin: 0; color: #344239; font: 800 13px "Manrope", sans-serif; }
 .playoff-tournament-heading span { color: #7d8980; font-size: 10px; font-weight: 700; }
 .bracket-scroll { overflow-x: auto; padding: 16px; }
-.bracket-layout { display: flex; align-items: center; gap: 22px; width: max-content; }
-.bracket-section-play-in { align-self: flex-start; }
+.bracket-layout { position: relative; display: flex; gap: 24px; width: max-content; }
+.bracket-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: #91aa99; stroke-width: 1.3; }
+body.dark-mode .bracket-lines { stroke: var(--dark-border-strong); }
 .bracket-main { display: grid; gap: 16px; }
-.bracket-main > .bracket-section + .bracket-section { padding-top: 14px; border-top: 1px solid #e8ede7; }
+.bracket-track { display: flex; gap: 24px; justify-content: flex-end; }
+.bracket-track > .bracket-section { display: flex; flex-direction: column; }
+.bracket-track .playoff-bracket { flex: 1; }
+.bracket-main > .bracket-track + .bracket-section { padding-top: 14px; border-top: 1px solid #e8ede7; }
 .bracket-section > h4 { margin: 0 0 10px; color: #344239; font-size: 12px; font-weight: 800; line-height: 18px; }
-.playoff-bracket { display: flex; gap: 14px; }
+.playoff-bracket { display: flex; gap: 24px; }
 .bracket-main .playoff-bracket { justify-content: flex-end; }
-.playoff-bracket > .bracket-round { width: clamp(150px, 15vw, 220px); }
+.bracket-layout { --round-width: clamp(150px, 15vw, 220px); }
+.playoff-bracket > .bracket-round { width: var(--round-width); }
 .bracket-round { min-width: 0; display: flex; flex-direction: column; }
 .bracket-round > header { display: flex; align-items: baseline; gap: 8px; min-height: 23px; padding: 0 3px 7px; border-bottom: 2px solid #dbe8de; line-height: 14px; }
 .bracket-round > header span { color: #344239; font-size: 10px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; overflow-wrap: anywhere; }
 .bracket-round > header small { margin-inline-start: auto; color: #8a958d; font-size: 9px; white-space: nowrap; }
 .bracket-round-matches { display: grid; gap: 9px; padding-top: 9px; }
+.bracket-main .bracket-round-matches {
+  flex: 1 0 auto;
+  grid-auto-rows: 1fr;
+  align-items: center;
+}
 .bracket-match { overflow: hidden; border: 1px solid #dfe7df; border-radius: 8px; background: #fff; box-shadow: 0 4px 14px #273c2d0a; cursor: pointer; }
 .bracket-match:hover { border-color: #9fc5aa; box-shadow: 0 7px 20px #273c2d14; }
 .bracket-match:focus-visible { outline: 2px solid #55a876; outline-offset: 2px; }
@@ -906,7 +916,7 @@ body.dark-mode .player-column-filter { border-color: var(--dark-border); color: 
 body.dark-mode .playoff-tournament-heading { border-color: var(--dark-border); }
 body.dark-mode .playoff-tournament-heading { background: var(--dark-surface); }
 body.dark-mode .playoff-tournament-heading h3, body.dark-mode .bracket-section > h4, body.dark-mode .bracket-round > header span { color: var(--dark-text); }
-body.dark-mode .bracket-main > .bracket-section + .bracket-section { border-color: var(--dark-border); }
+body.dark-mode .bracket-main > .bracket-track + .bracket-section { border-color: var(--dark-border); }
 body.dark-mode .playoff-tournament-heading span, body.dark-mode .bracket-round > header small { color: var(--dark-muted); }
 body.dark-mode .bracket-round > header { border-color: var(--dark-border-strong); }
 body.dark-mode .bracket-match { border-color: var(--dark-border); background: var(--dark-surface-raised); box-shadow: none; }
@@ -1322,7 +1332,7 @@ body.dark-mode .game-result-loss { color: #f2bdb6; background: #472c2a; }
   .standings-group .module-table :is(td, th):nth-child(2) { text-align: left; width: 35%; overflow-wrap: anywhere; }
   .standings-group .module-team-name { font-size: 12px; }
   .bracket-scroll { padding: 12px; }
-  .playoff-bracket > .bracket-round { width: 190px; }
+  .bracket-layout { --round-width: 190px; }
   .bracket-team { min-height: 42px; }
   .roster-team-grid { grid-template-columns: minmax(0, 1fr); padding: 8px; }
   .roster-player-list > div { font-size: 13px; padding: 10px 8px; }
@@ -1410,6 +1420,7 @@ body.dark-mode .game-result-loss { color: #f2bdb6; background: #472c2a; }
 .phase-matches { padding: 8px 16px; }
 .phase-matches button { width: 100%; background: transparent; color: inherit; text-align: left; margin: 0; }
 .bracket-section-finals .playoff-bracket { flex-direction: column; gap: 22px; }
+.bracket-section-finals { align-self: flex-start; transform: translateY(var(--final-offset, 0px)); }
 .playoff-tournament-heading { flex-wrap: wrap; overflow-wrap: anywhere; }
 .standings-heading .select-wrap { max-width: 100%; min-width: 0; }
 .standings-heading select { max-width: 100%; }

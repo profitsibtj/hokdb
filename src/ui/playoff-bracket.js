@@ -22,6 +22,7 @@ function describeStage(stage) {
   const roundLabel = (leadingSide?.[2] ?? trailingSide?.[1] ?? "").trim();
   const name = (playIn?.[1] ?? (roundLabel || key)).toLowerCase().replace(/[-_]+/g, " ").replace(/^playoffs? /, "");
   const round = name.match(/^round\s*(\d+)$/);
+  const fieldSize = name.match(/^round of (\d+)$/);
   const canonical = /^quarter\s?finals?$/.test(name) ? "Quarterfinals"
     : /^semi\s?finals?$/.test(name) ? "Semifinals"
       : /^finals?$/.test(name) ? "Final"
@@ -29,9 +30,12 @@ function describeStage(stage) {
           : round ? `Round ${Number(round[1])}` : "";
   const title = playIn && (!name || name === "stage") ? "Play-In Stage"
     : canonical || roundLabel || (playIn ? label.replace(/^play[\s-]?ins?[\s:–—-]+/i, "") : label);
-  const order = /^(?:3rd|third) place\b/.test(key) ? 500 : round ? Number(round[1])
+  const thirdPlace = /^(?:3rd|third) place\b/.test(key);
+  const order = thirdPlace ? 500 : /^bracket reset\b/.test(key) ? 450
+    : fieldSize ? 100 - Math.log2(Number(fieldSize[1]) || 2)
+    : round ? Number(round[1])
     : { Quarterfinals: 100, Semifinals: 200, Final: 300, "Grand Final": 400 }[canonical];
-  return { group, title, order, explicitSide: Boolean(side), hasRound: !side || Boolean(roundLabel) };
+  return { group, title, order, thirdPlace, explicitSide: Boolean(side), hasRound: !side || Boolean(roundLabel) };
 }
 
 export function hasBracketSide(stage) {
@@ -90,4 +94,59 @@ export function buildPlayoffBracket(matches, getMatchStart) {
     }
     return { id, title, rounds: groupRounds };
   }).filter((section) => section.rounds.length);
+}
+
+// Only link adjacent rounds when the advancing team can be identified uniquely.
+function connectRounds(from, to, paths) {
+  if (!from || !to) return;
+  for (const source of from) {
+    const targets = to.filter(target => source.teams.some(team => target.teams.includes(team)));
+    if (targets.length !== 1) continue;
+    const target = targets[0];
+    const x = source.right;
+    if (target.left <= x) continue;
+    paths.push(`M${x} ${source.y} H${(x + target.left) / 2} V${target.y} H${target.left}`);
+  }
+}
+
+export function drawBracket(layout) {
+  const bounds = layout.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const svg = layout.querySelector(".bracket-lines");
+  const paths = [];
+  function cards(round) {
+    return [...round.querySelectorAll(".bracket-match")].map(card => {
+      const rect = card.getBoundingClientRect();
+      const winner = card.querySelector(".bracket-winner span");
+      const teams = [...card.querySelectorAll(".bracket-team span")]
+        .map(span => span.textContent.trim()).filter(name => name && !/^(TBD|TBA|Winner of .*|Loser of .*)$/i.test(name));
+      return { left: rect.left - bounds.left, right: rect.right - bounds.left,
+        y: rect.top - bounds.top + rect.height / 2, teams, winner: winner?.textContent.trim() };
+    });
+  }
+  const tracks = [".bracket-track", ".bracket-section-lower"].map(selector =>
+    [...layout.querySelectorAll(selector + " .bracket-round")].map(cards)
+  ).filter(track => track.length);
+  const finals = layout.querySelector(".bracket-section-finals");
+  let finalCards;
+  if (finals && tracks.length) {
+    const first = finals.querySelector(".bracket-round");
+    const scale = bounds.height / layout.offsetHeight;
+    const ends = tracks.flatMap(track => track.at(-1).map(card => card.y));
+    const center = (Math.min(...ends) + Math.max(...ends)) / 2;
+    const finalBounds = finals.getBoundingClientRect();
+    const positions = cards(first).map(card => card.y);
+    const offset = center - (positions[0] + positions.at(-1)) / 2 + finalBounds.top - bounds.top;
+    const top = Math.max(0, Math.min(offset, bounds.height - finalBounds.height));
+    finals.style.setProperty("--final-offset", `${top / scale}px`);
+    if (!first.classList.contains("bracket-third")) finalCards = cards(first);
+  }
+  for (const track of tracks) {
+    track.forEach((round, index) => {
+      const sources = round.map(card => card.winner ? { ...card, teams: [card.winner] } : card);
+      connectRounds(sources, track[index + 1] || finalCards, paths);
+    });
+  }
+  svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+  svg.innerHTML = paths.length ? `<path d="${paths.join(" ")}"/>` : "";
 }

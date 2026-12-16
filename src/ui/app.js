@@ -2,7 +2,7 @@ import { formats, phasesFor, stageOptions, entryFor, eligibleTeams, isTable, isK
 import { phaseEditor, bindPhaseEditor, readPhaseEditor, participantFields, syncParticipantGroups } from "./phase-editor.js";
 import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
-import { buildPlayoffBracket, formatPlayoffStage, hasBracketSide } from "./playoff-bracket.js";
+import { drawBracket, buildPlayoffBracket, formatPlayoffStage, hasBracketSide } from "./playoff-bracket.js";
 import { collectHeroStats } from "./hero-stats.js";
 import { collectMilestones, milestones } from "./milestones.js";
 
@@ -19,6 +19,7 @@ const pageLabels = {
 };
 
 const pageContent = document.querySelector("#page-content");
+const bracketObserver = new ResizeObserver(entries => entries.forEach(({ target }) => drawBracket(target)));
 const startingContent = pageContent.innerHTML;
 const navItems = [...document.querySelectorAll(".nav-item")];
 const mobilePage = document.querySelector("#mobile-page");
@@ -646,6 +647,7 @@ function setPage(page, league) {
   const label = pageLabels[page];
   if (!label) return;
   if (page === "tournaments" && !productionDatabaseAdapter?.canWrite) return;
+  bracketObserver.disconnect();
   activePage = page;
   mobilePage.value = page;
   if (page !== "compare") refreshComparison = null;
@@ -901,10 +903,15 @@ function renderPlayoffBracket(tournament, phase, matches) {
     const date = match.dateISO || toDateInputValue(match.date);
     return Date.parse(`${date}T23:59:59.999+07:00`);
   });
+  const playIn = sections.find(({ id }) => id === "play-in");
+  const upper = sections.find(section => section.id === "upper");
+  const lower = sections.find(section => section.id === "lower");
+  const finals = sections.find(section => section.id === "finals");
   function renderBracketSection({ id, title, rounds }) {
-    const hideTitle = id === "finals" || (id === "upper" && !isDouble(phase));
+    const heading = id === "upper" && !isDouble(phase) && !lower ? (playIn ? "Main Bracket" : "") : title;
+    const hideTitle = id === "finals" || !heading;
     return `<section class="bracket-section bracket-section-${id}">
-    ${hideTitle ? "" : `<h4>${title}</h4>`}<div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches }) => `<section class="bracket-round">
+    ${hideTitle ? "" : `<h4>${heading}</h4>`}<div class="playoff-bracket">${rounds.map(({ title: stage, matches: stageMatches, thirdPlace }) => `<section class="bracket-round${thirdPlace ? " bracket-third" : ""}">
     <header><span>${escapeHTML(stage)}</span><small>${stageMatches.length} ${stageMatches.length === 1 ? "match" : "matches"}</small></header>
     <div class="bracket-round-matches">${stageMatches.map((match) => {
       const completed = match.finished && Number.isInteger(match.scoreA) && Number.isInteger(match.scoreB);
@@ -917,13 +924,13 @@ function renderPlayoffBracket(tournament, phase, matches) {
     }).join("")}</div>
   </section>`).join("")}</div></section>`;
   }
-  const playIn = sections.find(({ id }) => id === "play-in");
-  const mainRounds = sections.filter(({ id }) => id !== "play-in" && id !== "finals");
-  const finals = sections.find(({ id }) => id === "finals");
   return sections.length ? `<div class="bracket-scroll" tabindex="0" role="region" aria-label="${escapeHTML(tournament)} playoff bracket">
     <div class="bracket-layout">
-      ${playIn ? renderBracketSection(playIn) : ""}
-      ${mainRounds.length ? `<div class="bracket-main">${mainRounds.map(renderBracketSection).join("")}</div>` : ""}
+      <svg class="bracket-lines" aria-hidden="true"></svg>
+      ${playIn || upper || lower ? `<div class="bracket-main">
+        ${playIn || upper ? `<div class="bracket-track">${playIn ? renderBracketSection(playIn) : ""}${upper ? renderBracketSection(upper) : ""}</div>` : ""}
+        ${lower ? renderBracketSection(lower) : ""}
+      </div>` : ""}
       ${finals ? renderBracketSection(finals) : ""}
     </div>
   </div>` : '<p class="bracket-empty">No playoff matches have been scheduled yet.</p>';
@@ -1120,6 +1127,17 @@ function collectRoster(league) {
   );
 }
 
+function rosterDisplayGroup(player) {
+  if (!playerRoles.includes(player.lane)) return 2;
+  return player.isSubstitute ? 1 : 0;
+}
+
+function compareRosterMembers(a, b) {
+  return rosterDisplayGroup(a) - rosterDisplayGroup(b)
+    || rosterRoles.indexOf(a.lane) - rosterRoles.indexOf(b.lane)
+    || a.name.localeCompare(b.name, "en", { numeric: true });
+}
+
 function renderRoster(league) {
   const roster = collectRoster(league);
   const tournaments = league === "all" ? leagueOptions : [league];
@@ -1128,7 +1146,8 @@ function renderRoster(league) {
   return `<section class="roster-summary-grid"><article class="roster-summary"><span>TEAMS</span><strong>${teams.length}</strong><small>In selected league</small></article><article class="roster-summary"><span>REGISTERED PLAYERS</span><strong>${roster.length}</strong><small>Players</small></article></section>
     <section class="content-card module-card"><div class="section-heading"><div><h2>Team rosters</h2><p>Roster grouped by tournament and team.</p></div></div>
       <div class="roster-team-grid">${teams.map(({ team, tournament }) => {
-        const members = roster.filter((player) => player.team === team && player.tournament === tournament);
+        const members = roster.filter((player) => player.team === team && player.tournament === tournament)
+          .sort(compareRosterMembers);
         const qualificationRoute = tournamentSettings[tournament]?.participants
           .find((participant) => participant.team === team)?.route || "Route not set";
         const memberRows = members.map((player) => {
@@ -1453,6 +1472,8 @@ function renderModulePage(page, league = leagueOptions[0]) {
     });
   }
   if (page === "standings") {
+    bracketObserver.disconnect();
+    pageContent.querySelectorAll(".bracket-layout").forEach(layout => bracketObserver.observe(layout));
     pageContent.querySelectorAll("[data-open-match]").forEach((card) => {
       const open = () => openMatchDetails(card.dataset.openMatch);
       card.addEventListener("click", open);
