@@ -1,4 +1,4 @@
-export function collectHeroStats(matches) {
+export function collectHeroStats(matches, findHistory) {
   const heroes = new Map();
   let games = 0;
 
@@ -26,6 +26,8 @@ export function collectHeroStats(matches) {
       const sides = [[match.teamA, game.playersA, game.clubA], [match.teamB, game.playersB, game.clubB]];
       for (const [side, players, club] of sides) {
         const team = club || side;
+        const group = findHistory?.(match.league, team);
+        const teamId = group?.id ?? team;
         const teamKills = players.reduce((sum, player) => sum + (player.kills || 0), 0);
         const picks = new Set();
         for (const player of players) {
@@ -37,10 +39,12 @@ export function collectHeroStats(matches) {
           // A mirror pick has no single outcome for this hero.
           picked.set(hero, picked.has(hero) ? 0 : win ? 1 : -1);
           hero.wins += win;
-          const record = hero.teams.get(team) || { team, league: match.league, wins: 0, games: 0 };
+          const record = hero.teams.get(teamId) || {
+            team: group?.primary.team ?? team, league: group?.primary.league ?? match.league, wins: 0, games: 0,
+          };
           record.games++;
           record.wins += win;
-          hero.teams.set(team, record);
+          hero.teams.set(teamId, record);
           const name = player.player?.trim();
           if (name && name !== "Unknown player") {
             hero.players.set(player.playerId || team + "|" + name.toLowerCase(), name);

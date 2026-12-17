@@ -1413,6 +1413,16 @@ body.dark-mode .game-result-loss { color: #f2bdb6; background: #472c2a; }
 .phase-editor small, .participant-groups { font-size: 11px; opacity: .85; }
 .phase-editor small { margin-inline-start: 8px; }
 .participant-groups { display: block; margin-top: 3px; }
+.participant-add-form .linked-team-field, .participant-edit-form .linked-team-field {
+  flex-basis: 220px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.linked-team-field select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.compare-score-card [id^="compare-aliases-"] { overflow-wrap: anywhere; line-height: 1.5; }
+@media (max-width: 950px) {
+  .participant-add-form .linked-team-field, .participant-edit-form .linked-team-field { flex-basis: auto; }
+}
 .phase-actions { display: flex; gap: 5px; }
 .phase-actions button { font-size: 17px; width: 36px; height: 36px; background: transparent; color: inherit; border-radius: 6px; border: 1px solid var(--line); }
 .phase-actions button:hover { background: #85978b26; }
