@@ -439,34 +439,6 @@
     "alias": "Sparkmace"
   },
   {
-    "id": "butterfly",
-    "name": "Butterfly",
-    "skills": [
-      {
-        "name": "Assassination",
-        "type": "Passive",
-        "description": "Three marks from takedowns or farming let her cast a skill without starting its cooldown."
-      },
-      {
-        "name": "Whirlwind",
-        "type": "Skill 1",
-        "description": "Spins through nearby foes, shielding herself and gaining speed."
-      },
-      {
-        "name": "Sword Propel",
-        "type": "Skill 2",
-        "description": "Sends a slowing sword strike forward."
-      },
-      {
-        "name": "Death Dealer",
-        "type": "Ultimate",
-        "description": "Jumps onto an enemy and can jump again if they die soon after."
-      }
-    ],
-    "imagePath": "",
-    "alias": "Death's Whisper"
-  },
-  {
     "id": "cai-yan",
     "name": "Cai Yan",
     "skills": [
@@ -3428,5 +3400,33 @@
       }
     ],
     "imagePath": "encyclopedia/images/augran.webp"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "alias": "Death's Whisper",
+    "skills": [
+      {
+        "type": "Passive",
+        "name": "Assassination",
+        "description": "Gains 2 Mark from defeating heroes and 1 mark from assisting or killing monsters/minions. When she accumulates 3 marks, the next skill used will not enter cooldown."
+      },
+      {
+        "type": "Skill 1",
+        "name": "Whirlwind",
+        "description": "Deals damage to enemies around her and gains a shield. Movement Speed increases during this time."
+      },
+      {
+        "type": "Skill 2",
+        "name": "Sword Propel",
+        "description": "Deals damage in the target direction and inflicts slowed."
+      },
+      {
+        "type": "Ultimate",
+        "name": "Death Dealer",
+        "description": "Jumps to the target, dealing damage. If the target is defeated within a certain time, the skill's cooldown will be reset."
+      }
+    ],
+    "imagePath": ""
   }
 ]
