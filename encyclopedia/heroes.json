@@ -445,25 +445,25 @@
       {
         "name": "Can't Touch This",
         "type": "Passive",
-        "description": "Taking a hit periodically triggers healing and a burst of speed."
+        "description": "Periodic Passive Effect: Recovers Health and gains Movement Speed when taking damage."
       },
       {
         "name": "Healing Hymn",
         "type": "Skill 1",
-        "description": "Speeds up while healing nearby allies in pulses."
+        "description": "Gains Movement Speed and continuously heals teammates within a certain range."
       },
       {
         "name": "Earworm",
         "type": "Skill 2",
-        "description": "Bounces a stunning note between opponents."
+        "description": "Fires a sound wave in the target direction, stunning and damaging enemies hit.\nSound waves bounce between nearby enemies."
       },
       {
         "name": "Tune of Tranquility",
         "type": "Ultimate",
-        "description": "Protects the weakest nearby ally with healing and both defenses."
+        "description": "Continuously heals the teammate with the lowest Health within range, while granting them Physical and Magical Defense."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/cai-yan.webp",
     "alias": "Healing Tone"
   },
   {
@@ -473,25 +473,25 @@
       {
         "name": "Hunting",
         "type": "Passive",
-        "description": "Brush grants a speed boost, a leap on exit and a stronger double shot."
+        "description": "Whenever he moves through brush, gains Movement Speed and enhances his next Basic Attack to a double shot that deals extra damage. Leaps when emerging from brush."
       },
       {
         "name": "Soaring Signal",
         "type": "Skill 1",
-        "description": "Vaults over terrain and fires a knockback arrow from the air."
+        "description": "Leaps into the air, gaining Movement Speed and allowing him to traverse terrain. While airborne, his Basic Attack fires a powerful arrow, dealing physical damage and knocking back enemies."
       },
       {
         "name": "Lupine Trap",
         "type": "Skill 2",
-        "description": "Places a trap that calls a wolf to attack whoever triggers it."
+        "description": "Throws a wolf spirit trap at a target location. When triggered, it deals physical damage and summons a wolf spirit to attack the enemy."
       },
       {
         "name": "Leader Stance",
         "type": "Ultimate",
-        "description": "Calls wolves and gains faster, stronger shots while moving."
+        "description": "Summons wolf spirits and gains the ability to shoot while moving. Also boosts Physical Attack, Movement Speed, and Attack Speed for 8s."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/chano.webp",
     "alias": "Packleader"
   },
   {
@@ -501,25 +501,25 @@
       {
         "name": "SPLASH GRADATION",
         "type": "Passive",
-        "description": "Landing a skill upgrades a different move and builds marks for a stronger attack."
+        "description": "After any skill hits an enemy, her next different skill used will be enhanced to a follow-up skill.\nAdditionally, she gains 1 stack of mark, for up to 5 stacks. Consuming 3 stacks will enhance her next Basic Attack."
       },
       {
         "name": "TRI-SLASH",
         "type": "Skill 1",
-        "description": "Cuts a triangle ahead and gains speed on impact."
+        "description": "Initial Skill: After a short delay, releases TRI-SLASH in the target direction, dealing damage to enemies and increasing her Movement Speed.\n\nFollow-up: The slash comes out sooner."
       },
       {
         "name": "SPLASH FOUNT",
         "type": "Skill 2",
-        "description": "Lunges with repeated thrusts that heal on contact."
+        "description": "Initial Skill: Dashes in the target direction, while striking several times. Recovers Health each time damage is dealt.\n\nFollow-up: Charlotte strikes repeatedly as she advances, healing separately for every hit."
       },
       {
         "name": "POWER GRADATION",
         "type": "Ultimate",
-        "description": "Traces a seven-point star, slowing foes while resisting control and damage."
+        "description": "Initial Skill: Carves a seven-pointed star around her, dealing damage and slowing nearby enemies. Gains crowd control immunity and damage reduction while the skill is active.\n\nFollow-up: Charlotte draws the star faster while retaining her protection. Completing it inflicts another hit and knocks enemies at the center airborne."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/charlotte.webp",
     "alias": "Rose Fencer"
   },
   {
@@ -529,25 +529,25 @@
       {
         "name": "Successor Of The Five Arms",
         "type": "Passive",
-        "description": "Attacking changes weapons and heals Chicha; hits build speed and Fighting Spirit."
+        "description": "Basic Attacks restore Health and switch her weapons and combat forms. When hitting enemies with Basic Attacks or skills, she gains Attack Speed.\n\nEach attack or skill that connects adds a Fighting Spirit stack. Stacks 1 and 2 give her Defensive Form, 3 and 4 give her Offensive Form, and 5 activates Overkill for 4 seconds. When it ends, she returns to 1 stack."
       },
       {
         "name": "Peak-Crushing Polearm",
         "type": "Skill 1",
-        "description": "Dashes and launches foes. Offensive form uses Hell-Binding Dagger-Axe; Sky-Shattering Bow kicks and shoots enemies toward walls."
+        "description": "Dashes in the target direction, dealing damage to enemies in her path and launching them.\n\nOffensive Form — Hell-Binding Dagger-Axe: She charges through her opponents, damaging them and throwing them into the air.\nOverkill — Sky-Shattering Bow: A flying kick leads into a piercing shot that pushes enemies back. Hitting terrain restricts their movement."
       },
       {
         "name": "World-Splitting Spear",
         "type": "Skill 2",
-        "description": "Pushes enemies back and heals. Realm-Sweeping Halberd sweeps instead, while Star-Felling Arrow grants protection during a volley."
+        "description": "Thrusts forward in the target direction, dealing damage, knocking enemies back, and recovering Health.\n\nOffensive Form — Realm-Sweeping Halberd: Her sweeping strike pushes enemies away, harms them and restores her Health.\nOverkill — Star-Felling Arrow: She resists crowd control and takes less damage while firing. The attack deals physical damage followed by true damage, pushes enemies away and heals her."
       },
       {
         "name": "Return of the Armsmaster",
         "type": "Ultimate",
-        "description": "Raises movement and attack speed and sustains Overkill form."
+        "description": "Enhances herself, gaining Movement Speed and Attack Speed, and breaking the Fighting Spirit stack limit. Her Basic Attacks will also deal extra damage, and she will be able to use them while moving.\n\nOnce Chicha enters Overkill, it stays active for the rest of this enhancement."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/chicha.webp",
     "alias": "Forge Maiden"
   },
   {
@@ -557,25 +557,25 @@
       {
         "name": "Through the Clouds",
         "type": "Passive",
-        "description": "Attacks grant speed. From level four, Cirrus can cross terrain freely."
+        "description": "Ignores terrain after reaching level 4 and gains Movement Speed when using Basic Attacks. Enemies hit by his Basic Attacks or skills take damage when they move."
       },
       {
         "name": "Cloud Descending",
         "type": "Skill 1",
-        "description": "Charges a stunning dash and can retreat after hitting a hero."
+        "description": "Charges up, gaining Movement Speed. Then dashes forward, damaging and stunning enemies. Can jump back if he hits a hero."
       },
       {
         "name": "Razor Wind",
         "type": "Skill 2",
-        "description": "Slowing blades strike twice and temporarily turn attacks into faster ranged shots."
+        "description": "Throws wind blades that slow and deal damage to enemies 2 times. Then gains Attack Speed and ranged Basic Attacks."
       },
       {
         "name": "Soaring Whirlwind",
         "type": "Ultimate",
-        "description": "Grabs a hero, flies up and slams them down in an area."
+        "description": "Carries an enemy hero into the air, then strikes the ground, dealing area damage and launching the enemy he carried."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/cirrus.webp",
     "alias": "Razorwing"
   },
   {
@@ -585,25 +585,25 @@
       {
         "name": "Blessing of the Dryads",
         "type": "Passive",
-        "description": "Attacks may fire a slowing pair of bolts."
+        "description": "Basic Attacks have a chance to shoot two bolts in a row and inflict slow."
       },
       {
         "name": "Oak Bolt",
         "type": "Skill 1",
-        "description": "Fires through a line of enemies after a windup that shrinks with attack speed."
+        "description": "Charges up and shoots a bolt in the target direction, dealing damage to enemies in its path.\nThe higher her Attack Speed, the shorter the charge time."
       },
       {
         "name": "Protecting Winds",
         "type": "Skill 2",
-        "description": "Blocks physical damage, grants speed and empowers the next shot."
+        "description": "Gains Movement Speed and enhances the next Basic Attack. During this effect, becomes Invulnerable to physical damage.\nUpon learning, gains a permanent Attack Speed boost and enhanced Passive effect."
       },
       {
         "name": "Vaulting Shot",
         "type": "Ultimate",
-        "description": "Vaults off a target, briefly disabling them and firing on the way back."
+        "description": "Jumps at a target, slowing and stunning them, then returns to the original location, gaining an Attack boost and shooting bolts.\nThe higher her Attack Speed, the more bolts are shot."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/consort-yu.webp",
     "alias": "Woodland Ranger"
   },
   {
@@ -613,30 +613,30 @@
       {
         "name": "Law of Infinity",
         "type": "Passive",
-        "description": "Moves faster and can reactivate tides for another hit."
+        "description": "Gains Movement Speed. Her tide can be triggered again by the skill to deal damage."
       },
       {
         "name": "Leaping Koi Tide",
         "type": "Skill 1",
-        "description": "Sends koi forward, launching foes and leaving a damaging current."
+        "description": "Launches and damages enemies in a line ahead, leaving a tide that deals continuous damage. Gains Movement Speed when using skills."
       },
       {
         "name": "Sea of Fate",
         "type": "Skill 2",
-        "description": "Opens a route for an ally to return to base and back."
+        "description": "Conjures a portal that allows a teammate to recall and come back."
       },
       {
         "name": "Severing Surge",
         "type": "Skill 3",
-        "description": "Disrupts enemies with a wave that continues to hurt them."
+        "description": "Launches and damages enemies along a line, leaving a tide that deals continuous damage."
       },
       {
         "name": "Eye of the Whirlpool",
         "type": "Ultimate",
-        "description": "Creates a damaging teleport destination for allies and gains a shield."
+        "description": "Conjures a magic circle that deals damage, lets her teammates teleport to it, and gains a shield."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/da-qiao.webp",
     "alias": "Lanternlight"
   },
   {
@@ -646,25 +646,25 @@
       {
         "name": "Captivate",
         "type": "Passive",
-        "description": "Spell hits strip magic defense up to three times."
+        "description": "Skill hits reduce the enemy's Magical Defense (up to 3 stacks)."
       },
       {
         "name": "Soul Impact",
         "type": "Skill 1",
-        "description": "Projects a damaging wave in a straight line."
+        "description": "Unleashes a shockwave in the target direction, dealing damage."
       },
       {
         "name": "Strike a Pose",
         "type": "Skill 2",
-        "description": "Charms one enemy, stunning them on impact."
+        "description": "Casts a love spell at the target, dealing damage and stunning them."
       },
       {
         "name": "Heartbreaker",
         "type": "Ultimate",
-        "description": "Fires five magical strikes at nearby targets."
+        "description": "Deals damage to random enemies within range 5 times."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/daji.webp",
     "alias": "Heartseeker"
   },
   {
@@ -674,25 +674,25 @@
       {
         "name": "Wish of the Living",
         "type": "Passive",
-        "description": "Swings faster up close and follows basic skills with a healing strike."
+        "description": "Devara's Basic Attacks grant Energy. Becomes enhanced and gains another basic skill chance upon reaching the limit.\n\nThunder Resolve reaches its limit at 6 stacks. Close-range strikes come out faster. After a basic skill, the empowered attack inflicts bonus damage and heals Devara."
       },
       {
         "name": "Thunderblaze",
         "type": "Skill 1",
-        "description": "Dashes through opponents under a shield."
+        "description": "Dashes forward, dealing damage to enemies in his path while gaining a shield."
       },
       {
         "name": "Divine Judgment",
         "type": "Skill 2",
-        "description": "Repels enemies in front, pushing closer targets farther."
+        "description": "Knocks back and damages enemies in front of him. Enemies closer to him are pushed farther."
       },
       {
         "name": "Millennium Echo",
         "type": "Ultimate",
-        "description": "Crosses terrain during transformation and strikes nearby targets with magic, favoring heroes."
+        "description": "Gains crowd control immunity and a Movement Speed boost. Upon landing, enhances Basic Attack. Basic Attacks grant Energy.\n\nThe landing also damages enemies around him. During Legacy Manifest he crosses terrain and repeatedly strikes nearby enemies with magic, prioritizing heroes. Each hit builds one Thunder Resolve. His temporary shield expires when the transformation finishes. His empowered attacks then reach farther, chain physical damage and generate two stacks per attack."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/devara.webp",
     "alias": "Thunderous Deep"
   },
   {
@@ -702,25 +702,25 @@
       {
         "name": "Heart Meridian Mantra",
         "type": "Passive",
-        "description": "Casting strengthens both defenses and adds a slow to empowered punches."
+        "description": "When using skills, he gains Physical and Magical Defense, as well as enhanced Basic Attacks that inflict extra damage and slow."
       },
       {
         "name": "Formlessness Mantra",
         "type": "Skill 1",
-        "description": "Rushes into enemies to interrupt them."
+        "description": "Dashes forward, dealing damage to enemies and crowd controlling them."
       },
       {
         "name": "Enlightenment Mantra",
         "type": "Skill 2",
-        "description": "Heals while punching foes ahead."
+        "description": "Damages enemies in front of him and recovers Health."
       },
       {
         "name": "Truth Mantra",
         "type": "Ultimate",
-        "description": "Kicks enemies away. Wall collisions stun and deal bonus damage."
+        "description": "Damages nearby enemies and knocks them back. If an enemy is knocked back into a wall, they take extra damage and are stunned."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dharma.webp",
     "alias": "Martial Monk"
   },
   {
@@ -730,25 +730,25 @@
       {
         "name": "Swift Justice",
         "type": "Passive",
-        "description": "Successive attacks build movement and attack speed up to five times."
+        "description": "Each Basic Attack stacks Swift Justice (up to 5 stacks), with each stack increasing his Attack Speed and Movement Speed."
       },
       {
         "name": "Respect the Law",
         "type": "Skill 1",
-        "description": "Throws tokens and randomly empowers every third shot."
+        "description": "Throws tokens in a cone-shaped area, dealing physical damage and magical damage.\nPassive: After every two Basic Attacks, the next Basic Attack gains a random enhanced effect."
       },
       {
         "name": "Legal Immunity",
         "type": "Skill 2",
-        "description": "Cleanses himself with a burst of tokens and briefly evades damage."
+        "description": "Throws tokens to damage nearby enemies. Removes debuffs from himself and gains brief invincibility."
       },
       {
         "name": "Imperial Order",
         "type": "Ultimate",
-        "description": "Stuns the first hero struck and lowers both defenses."
+        "description": "Throws a token in the target direction, damaging, stunning, and reducing the Physical and Magical Defense of the first enemy hero hit."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/di-renjie.webp",
     "alias": "Magistrate"
   },
   {
@@ -758,25 +758,25 @@
       {
         "name": "Mounting Rage",
         "type": "Passive",
-        "description": "Cleansing control with skills increases attack power and reach."
+        "description": "All skills can cleanse crowd controls. Each successful cleanse boosts his Physical Attack and Attack Range, for up to 6 stacks."
       },
       {
         "name": "Holding on to Sanity",
         "type": "Skill 1",
-        "description": "Accelerates and powers up the next strike."
+        "description": "Gains a Movement Speed bonus and enhances the next Basic Attack to deal extra damage."
       },
       {
         "name": "Outburst",
         "type": "Skill 2",
-        "description": "Slows surrounding targets and gains stronger lifesteal and attack speed on hit."
+        "description": "Deals damage to enemies within range and slows them. His Attack Speed and Lifesteal are enhanced when striking an enemy. If he misses, he gains only half of the Attack Speed, Lifesteal, and extra Health recovery effects."
       },
       {
         "name": "Leap of Fury",
         "type": "Ultimate",
-        "description": "Leaps onto an opponent, slowing them and boosting subsequent damage."
+        "description": "Leaps toward the target enemy, dealing damage and slowing them. Enhances himself, dealing extra damage to enemies while enhanced."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dian-wei.webp",
     "alias": "Berserker"
   },
   {
@@ -786,25 +786,25 @@
       {
         "name": "Explosion of Fragrance",
         "type": "Passive",
-        "description": "Completing a mark triggers a slowing blast and heals Diaochan."
+        "description": "Applies stacks to the opponent. At max stacks, deals area damage and slows enemies, while recovering Health."
       },
       {
         "name": "Returning Lotus",
         "type": "Skill 1",
-        "description": "Sends a lotus out and back, hitting along both paths."
+        "description": "Sends out a lotus in the target direction that returns to her when it reaches its max distance, damaging enemies in its path."
       },
       {
         "name": "Petals in the Wind",
         "type": "Skill 2",
-        "description": "Dodges during a dash and fires petals that shorten the wait for another dash."
+        "description": "Dashes in the target direction, becoming untargetable during the dash. Releases petals to attack nearby enemies, dealing damage and reducing the cooldown of Skill 2."
       },
       {
         "name": "Flowery Potential",
         "type": "Ultimate",
-        "description": "Creates a circle where her first two skills recharge faster."
+        "description": "Conjures up a magic circle around her, which lasts for a period of time. While she is within the circle, the cooldowns of Skill 1 and Skill 2 are sped up. The circle deals damage to enemies within it when it is conjured and when it expires."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/diaochan.webp",
     "alias": "Lotusdancer"
   },
   {
@@ -814,25 +814,25 @@
       {
         "name": "Mermaid's Gift",
         "type": "Passive",
-        "description": "Water grants regeneration, slow resistance and splashing attacks."
+        "description": "Transforms into a mermaid while in water, reducing slow effects, recovering Health and Mana over time, and dealing area damage with Basic Attacks. \nHer Recovery skill changes to let her form a covenant with a teammate. Her Ultimate prioritizes resetting this teammate's skill cooldowns."
       },
       {
         "name": "Ode",
         "type": "Skill 1",
-        "description": "Sings a series of slowing waves. In water the finale pushes enemies away."
+        "description": "Unleashes soundwaves that deal damage and inflict slow. When in water, the last soundwave knocks back enemies."
       },
       {
         "name": "Wavebreaker",
         "type": "Skill 2",
-        "description": "Forms a pool that restores health and mana to allies inside."
+        "description": "Creates a pool in the target direction, restoring Health and Mana to herself and teammates within. The pool disappears after she leaves it."
       },
       {
         "name": "Celestial Melody",
         "type": "Ultimate",
-        "description": "Takes over an ally's longest remaining cooldown, prioritizing her bonded partner."
+        "description": "Resets the longest current skill cooldown of a teammate within range, transferring the cooldown to herself. Prioritizes covenant teammates."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dolia.webp",
     "alias": "Seasinger"
   },
   {
@@ -842,25 +842,25 @@
       {
         "name": "Soul Sacrifice",
         "type": "Passive",
-        "description": "Orbiting spheres drain health from enemies they touch."
+        "description": "Every time a dark orb passes through an enemy, it deals damage and restores Health to him."
       },
       {
         "name": "Eclipse",
         "type": "Skill 1",
-        "description": "Creates a sphere while damaging nearby foes."
+        "description": "Deals damage to enemies within range and summons a dark orb. There can be 3 dark orbs at a time.\nHitting enemies with this skill reduces its cooldown, and with 3 dark orbs, it restores Health."
       },
       {
         "name": "Dark Impact",
         "type": "Skill 2",
-        "description": "Expends spheres to bombard an area, slowing then stunning targets."
+        "description": "Unleashes up to 3 dark orbs at the target location, increasing his Movement Speed and dealing damage to enemies in range.\nThe 1st and 2nd dark orbs slow enemies.\nThe 3rd dark orb stuns enemies."
       },
       {
         "name": "Forsaken Contract",
         "type": "Ultimate",
-        "description": "Suppresses one hero and links the damage taken by both participants."
+        "description": "Suppresses an enemy hero and summons 3 dark orbs.\nIf he or the target takes damage during suppression, the other will take the same amount of damage."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/donghuang.webp",
     "alias": "Harbinger"
   },
   {
@@ -870,25 +870,25 @@
       {
         "name": "Malicious Practice",
         "type": "Passive",
-        "description": "Stacks poison on opponents and healing marks on allies."
+        "description": "Basic Attacks and skills poison enemies. Each mark deals periodic magical damage, and up to five can stack on one target. Skill 2 and his ultimate also give Dr Bian and his allies up to five healing marks each. Every stack restores Health over time."
       },
       {
         "name": "Deadly Panacea",
         "type": "Skill 1",
-        "description": "Stores up to three flasks that create slowing poison zones."
+        "description": "Dr Bian can keep three poison vials ready. Throwing one creates a toxic area at the selected location, slowing enemies inside and repeatedly dealing magical damage."
       },
       {
         "name": "Fatal Diagnosis",
         "type": "Skill 2",
-        "description": "Throws medicine through units, healing allies and poisoning foes."
+        "description": "Dr Bian sends a mixture forward. Enemies along its route take magical damage and receive poison marks. It restores Health to Dr Bian and allies along the way, adding healing marks to them."
       },
       {
         "name": "Master of Life",
         "type": "Ultimate",
-        "description": "Consumes marks to amplify nearby healing and damage."
+        "description": "Dr Bian triggers the marks in his vicinity, damaging enemies and restoring Health to allies. Each additional mark increases the effect on its target. Dr Bian also receives extra healing."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dr-bian.webp",
     "alias": "Curious Mixture"
   },
   {
@@ -898,25 +898,25 @@
       {
         "name": "Unyeilding Might",
         "type": "Passive",
-        "description": "When wounded, Dun can trigger a period of healing on hit."
+        "description": "Periodic Passive effect: When Health drops beyond a certain threshold, taking damage will enhance him. While enhanced, he recovers Health when hitting enemies with skills and Basic Attacks."
       },
       {
         "name": "Wind Slash",
         "type": "Skill 1",
-        "description": "Slows with a slash and unlocks a follow-up on contact."
+        "description": "Slashes in the target direction, dealing damage to enemies within range and slowing them.\nIf the skill lands a hit, it can be used again before going into cooldown, dealing damage to enemies in range and launching them."
       },
       {
         "name": "Gale's Benediction",
         "type": "Skill 2",
-        "description": "Shields Dun and adds true damage to three attacks."
+        "description": "Deals damage to enemies in range and grants a shield.\nEnhances the next 3 Basic Attacks to deal extra true damage.\nEvery enhanced Basic Attack hit reduces his Ultimate's cooldown."
       },
       {
         "name": "Unruly Blade",
         "type": "Ultimate",
-        "description": "Hooks a location or enemy with his chain blade and pulls himself forward."
+        "description": "Throws his chain blade to the target location, stunning and dealing damage to enemies hit.\nWhen max range is reached or an enemy is hit, the chain blade will pull him to its location, dealing damage to nearby enemies."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dun.webp",
     "alias": "Belligerence"
   },
   {
@@ -926,25 +926,25 @@
       {
         "name": "Moving Mountain",
         "type": "Passive",
-        "description": "Gains bonus attack damage and can fire slowing shots while guarding."
+        "description": "Basic Attacks deal extra damage.\nWhile protecting a teammate and when in turret mode, Basic Attacks deal ranged damage and inflict slow.\n\nHe can charge the ranged attack while sheltering an ally or operating as a turret. He can aim the shot manually."
       },
       {
         "name": "Bastion",
         "type": "Skill 1",
-        "description": "Attaches to shield an ally or helps restore a tower."
+        "description": "Select a teammate: Dashes to the target, then shelters them, granting both himself and the teammate a shield. The teammate controls both heroes' movement during this time.\nSelect an allied tower or any tower ruins: Merges with the tower, becoming a turret and gaining a shield. Becomes untargetable and recovers Health every second. Restores the same amount of Health to the tower and grants it a shield of equal strength. The hero with less Health receives more shielding. The pair travels at 105% of their average Movement Speed."
       },
       {
         "name": "Collision Course",
         "type": "Skill 2",
-        "description": "Charges into a hero and throws them behind him, stunning nearby enemies."
+        "description": "Charges forward, dealing damage and tossing back the first enemy hero hit and nearby targets. Thrown targets damage and stun nearby enemies upon landing."
       },
       {
         "name": "Allshield",
         "type": "Ultimate",
-        "description": "Slams a shield down to repel foes, then advances it to launch them."
+        "description": "Deploys a giant shield, knocking back, damaging, and slowing enemies. The shield then travels forward, launching and damaging enemies it touches while knocking down projectiles."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dunshan.webp",
     "alias": "Shield Eternal"
   },
   {
@@ -954,25 +954,25 @@
       {
         "name": "Melodic Swing",
         "type": "Passive",
-        "description": "Periodically swings toward a foe with a disruptive attack."
+        "description": "Enhances her next Basic Attack periodically to swing toward the enemy, dealing damage and knocking them back, then jumping back.\nWhen any hero receives Blessing of Fate or Bitter Reconciliation, she earns Gold and reduces the preparation time of her enhanced Basic Attack."
       },
       {
         "name": "Heartlink",
         "type": "Skill 1",
-        "description": "Links allies with blessings that heal when they meet."
+        "description": "Blesses a teammate and restores Health. When two blessed teammates come close, they recover Health and gain Movement Speed.\nIf she blesses an already blessed teammate, she will dash to them, and both recover Health and gain Movement Speed.\nCan use this skill again within 5s."
       },
       {
         "name": "Bitter Farewell",
         "type": "Skill 2",
-        "description": "Reveals and hurts cursed enemies, punishing them for gathering."
+        "description": "Marks an enemy, exposes them and deals continuous damage. When two marked enemies come close, they stop taking damage.\nIf she uses the skill on a marked enemy, she will dash to them, immobilizing them and dealing continuous damage.\nCan use this skill again within 5s."
       },
       {
         "name": "Destined Encounter",
         "type": "Ultimate",
-        "description": "Sends wisps through the fight to bless allies and curse opponents."
+        "description": "Commands a swarm of wisps to fly forward, blessing and granting Health recovery to teammates, while marking and damaging enemies."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/dyadia.webp",
     "alias": "Bondweaver"
   },
   {
@@ -982,25 +982,25 @@
       {
         "name": "Elf Dance",
         "type": "Passive",
-        "description": "Full energy grants speed, a Laurel and an empowered shot."
+        "description": "Her Basic Attack grants Energy. At max Energy, she gains a Movement Speed boost and a stack of Laurel, then enhances her next Basic Attack.\nThe Movement Speed boost scales with her Magical Attack.\nHer Pierce and Lifesteal stats are linked, using whichever is higher."
       },
       {
         "name": "Dance - Leaf Greeting",
         "type": "Skill 1",
-        "description": "Fires a leaf that creates a slowing ring and builds marks."
+        "description": "Shoots a leaf to deal damage and gain marks. The leaf then forms a circle, damaging and slowing enemies.\nMagical Attack reduces the skill's cooldown."
       },
       {
         "name": "Twirl - Forest Whisper",
         "type": "Skill 2",
-        "description": "Refills energy, resists slows and speeds up attacks."
+        "description": "Recovers full Energy and gains marks, immunity to slow, and increased Attack Speed."
       },
       {
         "name": "Waltz - Laurel Bloom",
         "type": "Ultimate",
-        "description": "Spends accumulated Laurels to fire while moving faster."
+        "description": "Unlocks when she gains enough Laurels. She consumes Laurels to deal damage and gain Movement Speed, while reducing the cooldown of Skill 2."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/erin.webp",
     "alias": "Laurel Princess"
   },
   {
@@ -1010,25 +1010,25 @@
       {
         "name": "Going Undercover",
         "type": "Passive",
-        "description": "Detects nearby heroes at intervals and hits monsters and minions harder."
+        "description": "Periodically reveals enemy heroes within range. Deals extra physical damage against monsters and minions."
       },
       {
         "name": "Target Sighted",
         "type": "Skill 1",
-        "description": "Extends attack range and speed to stack hits on a marked target."
+        "description": "Marks the target enemy while increasing his own Attack Speed and Attack Range.\nAttacking the marked target adds stacks, increasing the marks' damage.\nUpon reaching max stacks or when the marks expire, the marks explode, dealing area damage."
       },
       {
         "name": "Wheel Away",
         "type": "Skill 2",
-        "description": "Dashes out of reach, leaving a slowing trail."
+        "description": "Dashes in the target direction, slowing and dealing damage to enemies in his path. He is untargetable while dashing.\nScorches the ground in his path, slowing and dealing damage to enemies within range."
       },
       {
         "name": "Bladestorm",
         "type": "Ultimate",
-        "description": "Spins a blade in place to slow and repeatedly hit foes."
+        "description": "Throws his blade to the target location, dealing damage over time and slowing enemies within range."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/fang.webp",
     "alias": "Private Ear"
   },
   {
@@ -1038,25 +1038,25 @@
       {
         "name": "Only the Strong",
         "type": "Passive",
-        "description": "Skills prime a sword wave for his following attack."
+        "description": "Whenever he uses a skill, gains an enhanced Basic Attack that unleashes sword energy. Enhanced Basic Attacks have higher Attack Speed and restore Health.\nWhile using Sacred Tree Blessing, enhanced Basic Attacks unleash 1 additional blast of sword energy."
       },
       {
         "name": "The King's Blade",
         "type": "Skill 1",
-        "description": "Dashes through enemies and launches them on the third use."
+        "description": "Dashes forward to deal damage. The 3rd skill use also launches the enemy."
       },
       {
         "name": "The King's Return",
         "type": "Skill 2",
-        "description": "Projects a slowing sword wave and restores health."
+        "description": "Unleashes sword energy, dealing damage to enemies and slowing them. Recovers Health if he hits a hero.\nWhile using Sacred Tree Blessing, he unleashes 1 additional blast of sword energy."
       },
       {
         "name": "Sacred Tree Blessing",
         "type": "Ultimate",
-        "description": "Breaks control and damages surrounding foes."
+        "description": "Cleanses himself of all crowd control effects, deals physical damage to nearby enemies, and gains max Health.\nWhile this skill is active, Skill 2 and enhanced Basic Attacks unleash sword energy. He also continuously gains enhanced Basic Attacks.\nTap again to end the skill."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/fatih.webp",
     "alias": "Mighty Conqueror"
   },
   {
@@ -1066,32 +1066,54 @@
       {
         "name": "Jade Carriage - View from Above",
         "type": "Passive",
-        "description": "Wall travel improves vision and helps recharge movement."
+        "description": "Can jump onto and walk on natural walls. Basic Attack becomes ranged while on a wall. On walls his vision expands, Stepping on Jade charges drain faster and control effects last longer."
       },
       {
         "name": "Jade Chase - Returning Strike",
         "type": "Skill 1",
-        "description": "Launches foes during a dash and enhances three hits to heal on land or bounce from walls."
+        "description": "Dashes, dealing damage to enemies in his path and launching them. Enhances his next 3 Basic Attacks. Enhanced Basic Attacks deal extra damage and restore Health. On a wall, the empowered shots instead ricochet to another nearby unit and inflict bonus damage."
       },
       {
         "name": "Stepping on Jade",
         "type": "Skill 2",
-        "description": "Leaps onto a wall or crosses between walls."
+        "description": "Jumps onto the target wall. From a wall he can leap directly to another wall."
       },
       {
         "name": "Hardened Jade Seal",
         "type": "Ultimate",
-        "description": "Marks nearby targets before a second cast delivers four strikes."
+        "description": "Damages and marks nearby enemies. Using the skill again unleashes 4 strikes of damage. The last strike will defeat marked enemies with low health. Can use to jump down from walls."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/feyd.webp",
     "alias": "Featherfoot"
   },
   {
     "id": "florentino",
     "name": "Florentino",
-    "skills": [],
-    "imagePath": ""
+    "skills": [
+      {
+        "name": "Shuffle",
+        "type": "Passive",
+        "description": "After leaving combat or touching a bouquet, enhances the next Basic Attack to include a dash and deal extra damage. If the attack hits a hero, recovers Health. He can dash again after the initial dash."
+      },
+      {
+        "name": "Blossom",
+        "type": "Skill 1",
+        "description": "Tosses a bouquet, damaging and stunning the first enemy hit, then scatters more bouquets. Touching a bouquet enhances his Basic Attack and refreshes the cooldown of Triple Threat.\n\nThree flowers appear around the impact point. Each pickup lets him use Shuffle and Triple Threat again."
+      },
+      {
+        "name": "Triple Threat",
+        "type": "Skill 2",
+        "description": "Attacks the target 3 times, dealing damage. Each hit deals extra true damage and reduces the cooldown of Blossom. He can dash after each hit.\n\nThe opening strike slows the target. Each stage lets him trigger Shuffle again."
+      },
+      {
+        "name": "Gentlemen's Duel",
+        "type": "Ultimate",
+        "description": "Dashes forward and marks the first target, increasing their damage taken, then scatters bouquets. While the skill is active, recovers twice as much Health and gains crowd control immunity. He can dash again after the initial dash.\n\nThree flowers appear around the marked enemy. Florentino can trigger Shuffle during the dash."
+      }
+    ],
+    "imagePath": "encyclopedia/images/florentino.webp",
+    "alias": "Gentle Blade"
   },
   {
     "id": "flowborn-assassin",
@@ -1100,25 +1122,25 @@
       {
         "name": "Flow of the World",
         "type": "Passive",
-        "description": "Adjusts stats at base and spends Flow on stronger strikes."
+        "description": "Can use Flow at the Base to enhance stats.\nSpends Flow to perform an enhanced Basic Attack that deals damage."
       },
       {
         "name": "Convergence",
         "type": "Skill 1",
-        "description": "Repels foes, restores health and replenishes Flow while accelerating skill recovery."
+        "description": "Channels the Flow, dealing damage to nearby enemies and knocking them back. Also recovers Health, gains 5 stacks of Flow, and reduces the cooldown of other skills.\nNearby teammates and minions provide extra recovery and Flow."
       },
       {
         "name": "Claw Flurry",
         "type": "Skill 2",
-        "description": "Passes through enemies repeatedly to heal and hurt them. Four Flow allow another cast."
+        "description": "Dashes in the target direction to deal damage, then repeatedly phases through enemies\nto deal damage and recover Health.\nCan spend 4 stacks of Flow to use an extra Claw Flurry."
       },
       {
         "name": "Mortal Talons",
         "type": "Ultimate",
-        "description": "Dashes through control effects and knocks enemies away on arrival. Five Flow allow a repeat."
+        "description": "Dashes to the target location and gains crowd control immunity, dealing damage to enemies in their path. At the destination, deals extra damage and knocks back enemies.\nCan spend 5 stacks of Flow to use an extra Mortal Talons."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/flowborn-assassin.webp",
     "alias": "Jixia Academy Student"
   },
   {
@@ -1128,25 +1150,25 @@
       {
         "name": "Flow of the World",
         "type": "Passive",
-        "description": "Spends Flow to make attacks hit an area."
+        "description": "At base, choose a Flow state. All four increase Magical Attack. Vitality adds maximum Health, Piercing Heart grants Magical Pierce, Haste improves Movement Speed and Focus gives Cooldown Reduction. Spending one Flow stack turns a Basic Attack into an area attack."
       },
       {
         "name": "Convergence",
         "type": "Skill 1",
-        "description": "Channels to build Flow and halve remaining skill cooldowns."
+        "description": "Convergence damages enemies around Flowborn and pushes them away without triggering crowd control.\n\nChanneling halves the remaining cooldowns of the other skills. Nearby heroes and minions determine how many Flow stacks are gained, from 5 to 9, and how much Health is restored."
       },
       {
         "name": "Flow Formation",
         "type": "Skill 2",
-        "description": "Creates a slowing damage zone that can be cast repeatedly."
+        "description": "The circle slows enemies and deals damage on impact and over time. Rapid casts strengthen the attack and can launch or stun enemies. Overlapping a new circle with the first increases its damage and renews its duration. Spend four Flow stacks to skip the cooldown on this cast."
       },
       {
         "name": "Arcane Arts",
         "type": "Ultimate",
-        "description": "Channels a beam that releases explosive pulses while connected to a hero."
+        "description": "Flowborn sustains a beam that repeatedly damages its target. While connected to a hero, it also fires Energy Bombs that explode for area damage. Spend five Flow stacks to keep the skill available immediately after this cast."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/flowborn-mage.webp",
     "alias": "Arcane Heart"
   },
   {
@@ -1156,25 +1178,25 @@
       {
         "name": "Flow of the World",
         "type": "Passive",
-        "description": "Chooses an attribute bonus at base and gains attack speed through Flow."
+        "description": "Channels the Flow into the body to gain Attack Speed and enhance one of four stats: Health/Attack/Movement Speed/Cooldown.\nCan spend Flow to perform an enhanced Basic Attack that deals piercing physical damage. Vitality boosts Health, Piercing Heart raises Physical Attack, Haste improves Movement Speed and Focus reduces cooldowns."
       },
       {
         "name": "Convergence",
         "type": "Skill 1",
-        "description": "Builds Flow and accelerates recovery of other skills."
+        "description": "Deals physical damage to nearby enemies and knocks them back. Gains Health recovery, 5 stacks of Flow, and reduces the cooldown of Arrow of No Retreat and Arrowstorm.\n\nChanneling halves the remaining cooldowns of the other skills. Nearby heroes and minions determine how many Flow stacks are gained, from 5 to 9, and how much Health is restored."
       },
       {
         "name": "Arrow of No Retreat",
         "type": "Skill 2",
-        "description": "Launches a massive shot that pushes lesser units aside."
+        "description": "Shoots an enormous projectile at the target, dealing physical damage and knocking back non-hero units. Can dash a short distance after use."
       },
       {
         "name": "Arrowstorm",
         "type": "Ultimate",
-        "description": "Gains mobility while raining light projectiles over an area."
+        "description": "Shoots multiple light projectiles at the target area, dealing physical damage and gaining Movement Speed."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/flowborn-marksman.webp",
     "alias": "Steady Will"
   },
   {
@@ -1184,25 +1206,25 @@
       {
         "name": "Flow of the World",
         "type": "Passive",
-        "description": "Flow empowers attacks to bounce between targets for damage or healing."
+        "description": "Can use Flow at the Base to enhance stats.\nSpends Flow to perform an enhanced Basic Attack that deals damage, then ricochets to deal damage or restore Health."
       },
       {
         "name": "Convergence",
         "type": "Skill 1",
-        "description": "Pushes foes back and restores health and Flow, with bonuses near allies."
+        "description": "Channels the Flow, dealing damage to nearby enemies and knocking them back. Also recovers Health, gains 5 stacks of Flow, and reduces the cooldown of other skills.\nNearby teammates and minions increase Health recovery and Flow stacks."
       },
       {
         "name": "Protection Melody",
         "type": "Skill 2",
-        "description": "Raises a platform that shares a shield and extends allied vision and range."
+        "description": "Raises a platform, knocking back nearby enemies. Teammates on the platform gain increased vision, attack, and skill range and a shared shield.\nUsing the skill again while on the platform refreshes its duration and expands it, while further boosting the attack and skill range and shield effects. Dashes when leaving the platform.\nCan spend 4 stacks of Flow to gain an extra Protection Melody use as well as increased attack and skill range while on the platform."
       },
       {
         "name": "Lingering Melody",
         "type": "Ultimate",
-        "description": "Speeds up and sends sound bouncing off walls to heal friends and hurt foes."
+        "description": "Gains Movement Speed and unleashes sound waves in the target direction that restore their Health when they hit. Hitting an enemy deals damage, hitting an ally restores Health, and hitting a wall causes the attack to ricochet and create a new sound wave.\nCan spend 5 stacks of Flow to use this skill again."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/flowborn-roamer.webp",
     "alias": "Jixia Academy Student"
   },
   {
@@ -1212,25 +1234,25 @@
       {
         "name": "Flow of the World",
         "type": "Passive",
-        "description": "Expends Flow to heal through empowered strikes."
+        "description": "Can change Flow states at the Base to enhance stats.\nVitality: Increases max Health and Physical and Magical Defense.\nPiercing Heart: Increases max Health and Physical Attack.\nHaste: Increases max Health and Movement Speed.\nFocus: Increases max Health and Cooldown Reduction.\nSpend 1 stack of Flow to perform an enhanced Basic Attack and deal damage and gain recovery."
       },
       {
         "name": "Convergence",
         "type": "Skill 1",
-        "description": "Builds Flow and speeds up the return of other abilities."
+        "description": "Channels the Flow, reducing the cooldown of other skills by 50%. Also gains 5–9 stacks of Flow based on the number of nearby heroes and minions and recovers Health based on Flow stacks.\nDamages and knocks back nearby enemies (without applying crowd control)."
       },
       {
         "name": "Power From Within",
         "type": "Skill 2",
-        "description": "Dashes into a rising slash and gains a shield."
+        "description": "Charges at the target and slashes, dealing damage, launching enemies, and gaining a shield.\nUsing the skill continuously over a short time converts it to Clearing Slash and Rifting Slash.\nIf the skill is not on cooldown, spend 4 stacks of Flow to stop it from entering cooldown after use."
       },
       {
         "name": "All In",
         "type": "Ultimate",
-        "description": "Leaps into an area and knocks enemies airborne."
+        "description": "Leaps to the target location and attacks, dealing damage and launching enemies.\nIf the skill is not on cooldown, spend 5 stacks of Flow to stop it from entering cooldown after this use."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/flowborn-tank.webp",
     "alias": "Jixia Academy Student"
   },
   {
@@ -1240,25 +1262,25 @@
       {
         "name": "Ancient Wisdom",
         "type": "Passive",
-        "description": "Five hits trigger a burst of movement and attack speed."
+        "description": "After landing 5 Basic Attacks, he becomes enhanced.\nWhile enhanced, he gains Attack Speed and Movement Speed. Each Basic Attack deals extra true damage and reduces the cooldown of Skills 1 and 2."
       },
       {
         "name": "Corporal Punishment",
         "type": "Skill 1",
-        "description": "Hooks foes with his staff and pulls them closer."
+        "description": "Swings his ferule in the target direction, pulling enemies in its path to his location while dealing damage and slowing them."
       },
       {
         "name": "Intuition",
         "type": "Skill 2",
-        "description": "Reflects the first attack from each enemy hero and slows them."
+        "description": "Enhances himself. While enhanced, he reflects every enemy hero's 1st Basic Attack and slows them.\nPassive: Basic Attacks have a chance of turning into 2 consecutive Basic Attacks."
       },
       {
         "name": "Sage's Might",
         "type": "Ultimate",
-        "description": "Rushes forward and tethers the first hero struck to a small area."
+        "description": "Charges in the target direction, dealing damage to the 1st enemy hero hit and restricting their movement to a fixed area for a while.\nRestricted targets deal less damage."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/fuzi.webp",
     "alias": "Wise Sage"
   },
   {
@@ -1268,30 +1290,30 @@
       {
         "name": "Forever Entwined",
         "type": "Passive",
-        "description": "Sword hits leave energy that increases later blade damage."
+        "description": "Basic Attacks deal extra damage. Flying sword skills have a shared usage cap.\nWhen flying swords hit, place Sword Energy on targets, and flying swords deal extra damage to targets marked with Sword Energy."
       },
       {
         "name": "Guard Her Grave",
         "type": "Skill 1",
-        "description": "Recoils while repelling opponents with a sword strike."
+        "description": "Unleashes Splitting Sword and moves backwards, knocking back enemies and dealing damage while reducing their Magical Defense."
       },
       {
         "name": "Coupled Blades - Short",
         "type": "Skill 2",
-        "description": "Sends converging swords through nearby targets."
+        "description": "Throws flying swords that deal damage to enemies in their path."
       },
       {
         "name": "Coupled Blades - Long",
         "type": "Skill 3",
-        "description": "Launches paired swords that intersect farther away."
+        "description": "Throws flying swords that deal damage to enemies in their path."
       },
       {
         "name": "Freshly Forged",
         "type": "Ultimate",
-        "description": "Extends vision and grants extra use of the paired blades."
+        "description": "Immediately gains 2 uses of flying sword skill and summons more swords to enhance the next flying sword skill.\nPassive: Increases field of vision and grants one additional use of Coupled Blades. Each time a flying sword hits an enemy, the cooldown of Freshly Forged is reduced."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/gan-mo.webp",
     "alias": "Smith and Blade"
   },
   {
@@ -1301,25 +1323,25 @@
       {
         "name": "Guitar Solo",
         "type": "Passive",
-        "description": "Each third attack or cast powers up a basic hit."
+        "description": "For every 3 Basic Attacks or skills Gao uses, his Basic Attack is enhanced, dealing damage on hit."
       },
       {
         "name": "Wild Chord",
         "type": "Skill 1",
-        "description": "Sends a note ricocheting through opponents."
+        "description": "Launches musical notes that bounce between enemies, dealing damage."
       },
       {
         "name": "String Bender",
         "type": "Skill 2",
-        "description": "Slows nearby enemies and heals on hero hits while reducing damage taken."
+        "description": "Damages and slows enemies within range. Hits on heroes recover Health, and he gains damage reduction during the dash."
       },
       {
         "name": "Rock Out!",
         "type": "Ultimate",
-        "description": "Moves faster and withstands attacks while pulsing damage around himself."
+        "description": "Gains Movement Speed and damage reduction while dealing continuous damage to enemies within range."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/gao.webp",
     "alias": "Fatal Lyrist"
   },
   {
@@ -1329,30 +1351,30 @@
       {
         "name": "Secret Skill - Rush",
         "type": "Passive",
-        "description": "Accelerates when pursuing nearby enemies."
+        "description": "When an enemy is within a certain range, moving toward them will grant him increased Movement Speed."
       },
       {
         "name": "Secret Skill - Split",
         "type": "Skill 1",
-        "description": "Slashes nearby targets and strikes one of them again."
+        "description": "Deals damage to enemies within a certain range, and deals a second strike of damage to a random enemy in range."
       },
       {
         "name": "Secret Skill - Sling",
         "type": "Skill 2",
-        "description": "Marks and slows the first foe struck by a thrown dagger."
+        "description": "Throws a dagger that damages, slows, and marks the first enemy in its path. When attacking marked targets, he stuns them and recovers Health. Marks deal grievous damage when disappearing."
       },
       {
         "name": "Secret Skill - Strike",
         "type": "Skill 3",
-        "description": "Breaks stealth with a damaging dash."
+        "description": "Exits stealth mode and dashes in the target direction, dealing damage to enemies in his path."
       },
       {
         "name": "Secret Skill - Shadow",
         "type": "Ultimate",
-        "description": "Fades into stealth, moving faster and gaining attack speed on exit."
+        "description": "Enters stealth after a short delay, increasing Movement Speed. Leaving stealth increases Attack Speed. Stealth ends if near an enemy hero for too long."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/gao-changgong.webp",
     "alias": "Shadowblade"
   },
   {
@@ -1362,25 +1384,25 @@
       {
         "name": "Piercing Arrow",
         "type": "Passive",
-        "description": "Deals bonus damage against shields."
+        "description": "Basic Attacks and skills deal 50% extra damage to shields."
       },
       {
         "name": "Enchanted Arrows",
         "type": "Skill 1",
-        "description": "Trades mana and firing speed for longer shots that burn enemies."
+        "description": "Enhanced: Attack Range and Basic Attack interval increase. Basic Attacks cost Mana and deal damage over time.\nUnenhanced: Gains Movement Speed and restores Attack Range and Basic Attack interval to initial values. Basic Attack hits restore Mana."
       },
       {
         "name": "Silent Arrow",
         "type": "Skill 2",
-        "description": "Silences and slows enemies along the arrow's path."
+        "description": "Fires an arrow in the target direction, dealing damage to enemies hit while silencing and slowing them. After a brief delay, deals another strike of damage to enemies within range of the same location."
       },
       {
         "name": "Sphere of Purity",
         "type": "Ultimate",
-        "description": "Places a damaging field that boosts critical chance and mobility."
+        "description": "Creates a magic circle, dealing damage and increasing her Movement Speed and Critical Rate.\nWhen the circle is destroyed, it deals damage and increases her Critical Rate and Movement Speed."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/garo.webp",
     "alias": "Piercing Arrow"
   },
   {
@@ -1390,25 +1412,25 @@
       {
         "name": "Keen Feathers",
         "type": "Passive",
-        "description": "Shots pierce opponents in a line."
+        "description": "Basic Attacks can pierce and deal damage to enemies in their path."
       },
       {
         "name": "Arrows of Gold",
         "type": "Skill 1",
-        "description": "Creates a slowing formation of arrows that hits repeatedly."
+        "description": "Conjures an arrow formation that deals continuous damage to targets within range while slowing them."
       },
       {
         "name": "Golden Winged Blessing",
         "type": "Skill 2",
-        "description": "Shields and accelerates Garuda while striking nearby enemies."
+        "description": "Gains Movement Speed and a shield while dealing damage to nearby enemies."
       },
       {
         "name": "Wings of Judgement",
         "type": "Ultimate",
-        "description": "Launches a stream of arrows and can discharge the remainder at once."
+        "description": "Sends arrows surging forward, dealing damage. Using the skill again shoots all remaining arrows, damaging nearby enemies, inflicting them with Dread, and removing all Physical Attack bonuses granted by their equipment."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/garuda.webp",
     "alias": "Majestic Guardian"
   },
   {
@@ -1418,25 +1440,25 @@
       {
         "name": "Rider of Triumph",
         "type": "Passive",
-        "description": "Riding builds a charge that strengthens the next attack or skill."
+        "description": "Normal Stance: Moving constantly accumulates a Movement Speed bonus, and reaching a certain distance activates the Charge Stance.\nCharge Stance: Enhances the next skill and Basic Attack."
       },
       {
         "name": "Heroic Charge",
         "type": "Skill 1",
-        "description": "Sweeps with his blade or tramples foes while charging."
+        "description": "Normal Stance: Deals damage to enemies within range.\nCharge Stance: Charges forward, knocking back enemies in his path while dealing damage."
       },
       {
         "name": "Soaring Green Dragon",
         "type": "Skill 2",
-        "description": "Cleanses control and can leap into a knockback while charged."
+        "description": "Normal Stance: Removes crowd control effects and gains Movement Speed.\nCharge Stance: Removes crowd control effects and leaps forward, knocking back enemies within the landing area and dealing damage."
       },
       {
         "name": "Razor Cavalry",
         "type": "Ultimate",
-        "description": "Calls cavalry to push opponents back in charge stance."
+        "description": "Normal Stance: Enhances himself, reducing the movement distance required to enter Charge stance.\nCharge Stance: Summons heavy cavalry that dash forward, dealing damage and knocking back enemies in their path."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/guan-yu.webp",
     "alias": "War Saint"
   },
   {
@@ -1446,25 +1468,25 @@
       {
         "name": "The Laws of Nature",
         "type": "Passive",
-        "description": "Leaving sight empowers his next hit with damage and a slow."
+        "description": "After leaving the enemy's vision, the next Basic Attack deals extra damage and slows the enemy."
       },
       {
         "name": "Prophecy - Hidden Hand",
         "type": "Skill 1",
-        "description": "Camouflages and runs through enemies to weaken their defenses."
+        "description": "Gains a Movement Speed boost and camouflages himself, reducing the Physical and Magical Defense of enemies touched while dealing damage to them."
       },
       {
         "name": "The Animist",
         "type": "Skill 2",
-        "description": "Draws enemies inward after a delay and stuns them."
+        "description": "Summons spriteflies, and after a brief delay, pulls in nearby enemies, dealing damage and stunning them. If he hits an enemy hero, he and nearby teammates gain a shield."
       },
       {
         "name": "Prophecy - Out of Sight",
         "type": "Ultimate",
-        "description": "Conceals nearby allies until they take offensive action."
+        "description": "After 1s, camouflages and grants Movement Speed to himself and nearby teammates.\nGains vision of the nearest enemy hero.\nThe disguise breaks upon using Basic Attacks, skills, or actions that affect enemies."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/guiguzi.webp",
     "alias": "Animist"
   },
   {
@@ -1474,25 +1496,25 @@
       {
         "name": "Killing Spear",
         "type": "Passive",
-        "description": "Every fourth hit launches enemies. Skill hits accelerate attacks."
+        "description": "Every 4th Basic Attack launches the target. Hits from skills and enhanced Basic Attacks grant increased Attack Speed."
       },
       {
         "name": "Ruthless Assault",
         "type": "Skill 1",
-        "description": "Jumps twice, knocking enemies up on the first landing."
+        "description": "Leaps to the target location to deal damage and launch the enemy. The second charge will not launch the enemy."
       },
       {
         "name": "Fight or Die!",
         "type": "Skill 2",
-        "description": "Hops backward to prepare a sweeping strike."
+        "description": "Dashes backward and enhances the next Basic Attack to deal extra damage.\nIf the Fight or Die! sweep is his 4th Basic Attack, it will include the 4th Basic Attack's extra effects."
       },
       {
         "name": "The Unrivaled Spear",
         "type": "Ultimate",
-        "description": "Strikes four times with control immunity and reduced incoming damage."
+        "description": "Swings spear 4 times, gaining damage reduction and crowd control immunity. Deals damage each time and launches enemies the 4th time."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/han-xin.webp",
     "alias": "Windspear"
   },
   {
@@ -1502,25 +1524,25 @@
       {
         "name": "Moon's Farewell",
         "type": "Passive",
-        "description": "Uses moon crystals to fuel spells and alternate casts."
+        "description": "Spends moon crystals to use skills. When all moon crystals have been spent, her Skill 1 and Skill 2 will enter their cooldowns, and her next Basic Attack is enhanced, dealing extra damage. Skill 1 and Skill 2 apply a Mark on hit. Hitting marked targets again triggers additional effects."
       },
       {
         "name": "Crescent Wave",
         "type": "Skill 1",
-        "description": "Fires a beam that detonates marks for bonus damage."
+        "description": "Unleashes a beam of moonlight, dealing damage and inflicting slow. Deals extra damage if a mark is triggered."
       },
       {
         "name": "Wayward Rays",
         "type": "Skill 2",
-        "description": "Summons attacking orbs while gaining speed and a shield."
+        "description": "Releases orbs to deal damage while gaining a shield and increased Movement Speed. If marks are triggered, damages and stuns targets."
       },
       {
         "name": "Moonscape Mirage",
         "type": "Ultimate",
-        "description": "Isolates a hero in a mirage and can reposition away from them."
+        "description": "Links to a hero, gaining a shield. After a short delay, enters a mirage with the target, where her cooldowns are shorter.\n\nThe link reduces damage taken. Casting again inside the mirage moves Haya 700 units away from her opponent."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/haya.webp",
     "alias": "Evernight Aspiration"
   },
   {
@@ -1530,25 +1552,25 @@
       {
         "name": "Fate's Guidance",
         "type": "Passive",
-        "description": "Switches attack patterns with range and marks foes through skills."
+        "description": "Basic Attack damage differs depending on whether he is in melee or ranged mode. Skills and melee Basic Attacks place marks on enemies."
       },
       {
         "name": "Scepter of Fate",
         "type": "Skill 1",
-        "description": "Throws a ranged spear or slows nearby enemies and heals from marks."
+        "description": "Attacks in the target direction. If the target has a mark, skill cooldown is reduced.\nRanged: Deals damage and an extra attack to marked targets.\nMelee: Deals damage and inflicts slow. Recovers Health upon hitting marked targets."
       },
       {
         "name": "Leap of Fate",
         "type": "Skill 2",
-        "description": "Leaps and changes stance based on enemy proximity."
+        "description": "Dashes forward and switches attack mode.\nEnters melee mode if enemy heroes are nearby, increasing Physical and Magical Defense and restoring Health; otherwise, enters ranged mode, leaving a memory and gaining Movement Speed."
       },
       {
         "name": "Fate Rewind",
         "type": "Ultimate",
-        "description": "Rewinds his state and can restore a nearby allied tower to its earlier condition."
+        "description": "Gains damage reduction and crowd control immunity, recovers Health based on his current Health, and cannot move. Deals magical damage and travels back to where he was.\nIf there is an allied tower within range, it returns to its state from 1.5s ago."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/heino.webp",
     "alias": "Fateturner"
   },
   {
@@ -1558,25 +1580,25 @@
       {
         "name": "Chastising Shot",
         "type": "Passive",
-        "description": "Repeated shots build attack speed and unlock multi-shot attacks."
+        "description": "Each Basic Attack hit increases Attack Speed. When the effect is fully stacked, he shoots several shots with each Basic Attack."
       },
       {
         "name": "Arrow Volley",
         "type": "Skill 1",
-        "description": "Fires stronger arrows at several targets."
+        "description": "Increases Basic Attack damage and shoots extra arrows to hit multiple enemies."
       },
       {
         "name": "Afterglow",
         "type": "Skill 2",
-        "description": "Calls down a slowing blast."
+        "description": "Inflicts area damage and slow."
       },
       {
         "name": "Burning Sun Arrow",
         "type": "Ultimate",
-        "description": "Fires a distant stun shot that explodes on impact."
+        "description": "Shoots a long-range explosive arrow that stuns the target on hit, dealing area damage and inflicting slow."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/hou-yi.webp",
     "alias": "Solarus"
   },
   {
@@ -1586,25 +1608,25 @@
       {
         "name": "Gunner's Spirit",
         "type": "Passive",
-        "description": "Repeated hits boost attack power and speed."
+        "description": "Basic Attacks increase Physical Attack and Critical Rate."
       },
       {
         "name": "Unleash Your Potential",
         "type": "Skill 1",
-        "description": "Sprints out of turret mode and permanently gains attack power when learned."
+        "description": "Gains a Movement Speed boost. Exits Turret Mode if it is active. Permanently gains Physical Attack upon learning."
       },
       {
         "name": "Lay the Mines",
         "type": "Skill 2",
-        "description": "Sets a mine to reveal and hinder approaching enemies."
+        "description": "Places a trap in the target area. The trap grants vision of enemies that trigger it, while also inflicting damage, slow, and sunder on them and granting Huang Zhong a shield."
       },
       {
         "name": "Bring out the Artillery",
         "type": "Ultimate",
-        "description": "Repositions and plants a stationary cannon with extended reach."
+        "description": "Dashes and deploys a turret while refreshing his Skill 1.\nHe becomes immobile, gains Attack Range, and increases his Physical and Magical Defense. Basic Attacks deal area damage.\nThe turret will be deactivated after a certain number of Basic Attacks."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/huang-zhong.webp",
     "alias": "Artillerist"
   },
   {
@@ -1614,30 +1636,30 @@
       {
         "name": "Lethal Reflections",
         "type": "Passive",
-        "description": "Jing and her reflection leave separate marks that combine on the same target."
+        "description": "Jing and her image apply 2 different types of marks on enemies when they deal damage. If an enemy has both types of mark at the same time, they take damage and the cooldowns of Skill 1 and Skill 2 are reset."
       },
       {
         "name": "Reflective Assault",
         "type": "Skill 1",
-        "description": "Dashes through enemies, slowing them and creating a reflection if needed."
+        "description": "Dashes forward, damaging enemies in her path and slowing them while enhancing her next Basic Attack.\nIf no mirror image is present on the battlefield, one will be created to fight alongside her."
       },
       {
         "name": "Shattered Illusions",
         "type": "Skill 2",
-        "description": "Strikes around herself to heal and accelerate, summoning a missing reflection."
+        "description": "Deals damage to nearby enemies while recovering Health and gaining increased Movement Speed.\nIf no mirror image is present on the battlefield, then one will be created to fight alongside her."
       },
       {
         "name": "Dimensional Shift",
         "type": "Skill 3",
-        "description": "Trades places with her reflection using one of four charges."
+        "description": "Switch locations with her mirror image. Stocks up to 4 charges."
       },
       {
         "name": "Mirror Domain",
         "type": "Ultimate",
-        "description": "Dashes into a mirror field that gathers and immobilizes enemies at its center."
+        "description": "Dashes forward, pulling enemies to the center of her magic circle and immobilizing them there. She gains damage reduction while inside the circle, and recovers Health when she swaps locations."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/jing.webp",
     "alias": "Broken Mirage"
   },
   {
@@ -1647,25 +1669,25 @@
       {
         "name": "Demon Soul",
         "type": "Passive",
-        "description": "Single opponents take extra damage from attacks and Blade Tempest."
+        "description": "Basic Attacks and Skill 2 deal extra damage to single targets."
       },
       {
         "name": "Vortex Brand",
         "type": "Skill 1",
-        "description": "Throws a bouncing blade that slows targets before returning."
+        "description": "Throws a ricocheting blade in the target direction, damaging and slowing enemies hit.\nThe blade returns on hit, recovering Health and granting Movement Speed and Attack Speed."
       },
       {
         "name": "Blade Tempest",
         "type": "Skill 2",
-        "description": "Slashes twice, launching on the second swing and powering up a follow-up hit."
+        "description": "Slashes twice, dealing damage. The second slash launches enemies and increases the damage of the next Basic Attack.\nGains increased Health and Mana recovery, and Movement Speed when out of combat."
       },
       {
         "name": "Invisible Warrior",
         "type": "Ultimate",
-        "description": "Transforms to block damage and gain health, attack power and speed."
+        "description": "Becomes enhanced, gaining max Health, Physical Attack, and Movement Speed, while blocking incoming damage and dealing damage over time to nearby enemies."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/kaizer.webp",
     "alias": "Demonplate"
   },
   {
@@ -1675,25 +1697,25 @@
       {
         "name": "Time for Tactics",
         "type": "Passive",
-        "description": "Five spell hits summon prisms that hunt nearby foes."
+        "description": "Active skill hits on enemies grant 1 stack. At the max of 5 stacks, he summons prisms to attack nearby enemies."
       },
       {
         "name": "Arcane Assault",
         "type": "Skill 1",
-        "description": "Fans three prisms forward."
+        "description": "Fires 3 prisms in a cone-shaped area, dealing damage to enemies hit."
       },
       {
         "name": "Time Shift",
         "type": "Skill 2",
-        "description": "Blinks and strikes at both ends of the teleport."
+        "description": "Teleports in the target direction, dealing damage to enemies near the start and end points."
       },
       {
         "name": "Winning Strategy",
         "type": "Ultimate",
-        "description": "Charges a homing bomb to finish off a weakened target."
+        "description": "Channels briefly and unleashes a Spirit Bomb at the target enemy, dealing grievous damage.\nIf the bomb defeats an enemy hero, the skill's cooldown is reduced by 80%."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/kongming.webp",
     "alias": "Mastermind"
   },
   {
@@ -1703,25 +1725,25 @@
       {
         "name": "Ethereal Outburst",
         "type": "Passive",
-        "description": "Heavy hits and death trigger damaging explosions."
+        "description": "Deals area damage upon taking heavy damage in a single hit or after dying."
       },
       {
         "name": "Mortals!",
         "type": "Skill 1",
-        "description": "Slams the ground, slowing enemies and marking those closest."
+        "description": "Damages and slows nearby enemies. Marks enemies in the inner circle while dealing extra damage and slowing enemies."
       },
       {
         "name": "Join Me",
         "type": "Skill 2",
-        "description": "Hooks a target into reach. Takedowns permanently increase health."
+        "description": "Throws a chain hook in the target direction that pulls the target back, dealing damage and marking them.\nPassive: Defeats and assists permanently boost Health."
       },
       {
         "name": "Into the Void",
         "type": "Ultimate",
-        "description": "Repeatedly strikes and slows nearby enemies, with stronger control against marked heroes."
+        "description": "Deals damage multiple times and slows enemies within range. Against marked heroes, the slow effect is upgraded to a stun."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/kui.webp",
     "alias": "Voidcaller"
   },
   {
@@ -1731,25 +1753,25 @@
       {
         "name": "Energy Burst",
         "type": "Passive",
-        "description": "Each attack shortens the wait for another roll."
+        "description": "Basic Attacks reduce the cooldown of Skill 1."
       },
       {
         "name": "Rolling Raid",
         "type": "Skill 1",
-        "description": "Rolls to prepare a longer shot that pierces targets."
+        "description": "Rolls in the target direction, gaining an enhanced Basic Attack that has extra range and pierces through enemies.\nGains Movement Speed if there are enemy heroes nearby after rolling. The empowered shot pierces enemies."
       },
       {
         "name": "Frag Grenade",
         "type": "Skill 2",
-        "description": "Grenade blasts mark enemies and lower their armor."
+        "description": "Throws a grenade at the target location, damaging and marking enemies hit, reducing their Physical Defense by 10%. Her Basic Attack deals extra damage to marked targets."
       },
       {
         "name": "Ultimate Shell",
         "type": "Ultimate",
-        "description": "Launches a shell that bursts on contact or at maximum distance."
+        "description": "Fires a shot in the target direction, dealing area damage when enemies are hit or when exploding at max range. Splash damage is lower than the damage of a direct hit."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/lady-sun.webp",
     "alias": "Cannon Belle"
   },
   {
@@ -1759,25 +1781,25 @@
       {
         "name": "Frozen Touch",
         "type": "Passive",
-        "description": "Three quick spell hits freeze the target and inflict bonus damage."
+        "description": "Dealing damage to an enemy with skills 3 times within a short period of time will deal extra damage and freeze them."
       },
       {
         "name": "Ocean of Tears",
         "type": "Skill 1",
-        "description": "Raises ice to block passage and throw opponents airborne."
+        "description": "Conjures icicles that block heroes, damaging and launching enemies within range. If Lady Zhen is near the icicles when conjured, she becomes frozen and invincible. The icicles shatter when the skill ends or is canceled, dealing damage (damage is doubled at the center)."
       },
       {
         "name": "Flowing Sigh",
         "type": "Skill 2",
-        "description": "Sends a water orb bouncing among enemies."
+        "description": "Unleashes a water orb that deals damage. The orb can bounce between enemies."
       },
       {
         "name": "Destructive Deluge",
         "type": "Ultimate",
-        "description": "Creates a pool that slows and repeatedly damages enemies standing inside."
+        "description": "Unleashes a water spirit that forms a pool. The pool deals damage to enemies within range and slows them."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/lady-zhen.webp",
     "alias": "Cascada"
   },
   {
@@ -1787,25 +1809,25 @@
       {
         "name": "Hunter",
         "type": "Passive",
-        "description": "Wounded opponents take additional true damage."
+        "description": "Basic Attacks and skills deal extra true damage to targets with low Health."
       },
       {
         "name": "Wavebreaker",
         "type": "Skill 1",
-        "description": "Dives to move faster and resurfaces with a dash. River travel extends the dive."
+        "description": "Becomes submerged and gains Movement Speed. Use this skill again to dash and deal damage.\nCan remain submerged indefinitely in the river. Gains extra Movement Speed when an enemy hero with low Health is nearby."
       },
       {
         "name": "Space Split",
         "type": "Skill 2",
-        "description": "Slashes surrounding targets to heal and build marks, adding a dash underwater."
+        "description": "Damages nearby enemies while gaining marks and recovering Health.\nBasic Attacks consume marks to gain a dash and Health recovery effect.\nSubmerged: Skill 2 has an extra dash effect."
       },
       {
         "name": "Death From Below",
         "type": "Ultimate",
-        "description": "Throws a dagger and rushes after it, skipping the delay when submerged."
+        "description": "Throws a dagger in the target direction, then dashes to the dagger after a short delay, dragging enemies in his path to the dagger and dealing damage to them.\nSubmerged: Cancels the cast point animation and skill delay."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/lam.webp",
     "alias": "Stealthfin"
   },
   {
@@ -1815,25 +1837,25 @@
       {
         "name": "Sea Serpent's Favor",
         "type": "Passive",
-        "description": "Strengthens both defenses for himself and the weakest nearby ally."
+        "description": "Increases the Physical and Magical Defense of himself and the teammate with the lowest Health nearby."
       },
       {
         "name": "Torrential Blade",
         "type": "Skill 1",
-        "description": "Sweeps an area to slow enemies."
+        "description": "Damages and slows enemies within range."
       },
       {
         "name": "Island Blessing",
         "type": "Skill 2",
-        "description": "Dashes through opponents and tosses them airborne."
+        "description": "Dashes in the target direction, dealing damage to enemies in his path and launching them."
       },
       {
         "name": "Raging Sea",
         "type": "Ultimate",
-        "description": "Fractures the ground, launching foes and leaving a damaging fissure."
+        "description": "Splits the earth, damaging enemies within range and launching them. The fractured earth damages and slows enemies."
       }
     ],
-    "imagePath": "",
+    "imagePath": "encyclopedia/images/lapulapu.webp",
     "alias": "Reefheart Datu"
   },
   {
@@ -1844,25 +1866,25 @@
       {
         "name": "Way of the Sword",
         "type": "Passive",
-        "description": "Four attack hits increase his power and unlock his finishing move."
+        "description": "Basic Attack hits grant stacks. At 4 stacks, increases Physical Attack and unlocks the Ultimate."
       },
       {
         "name": "Stupor Slash",
         "type": "Skill 1",
-        "description": "Dashes through targets to stun them and leaves a return point."
+        "description": "Dashes and leaves an afterimage at the start point while stunning and damaging enemies in his path.\nCan dash again before cooldown starts, and a third time to return to the afterimage."
       },
       {
         "name": "Stroke of Genius",
         "type": "Skill 2",
-        "description": "Cleanses himself and avoids targeting as he cuts a circle around him."
+        "description": "Removes all debuffs from self and becomes untargetable.\nDamages enemies in range, leaving behind a sword formation.\nEnemies that touch the edge of the formation are damaged, slowed, and sundered."
       },
       {
         "name": "Flickering Flurry",
         "type": "Ultimate",
-        "description": "Becomes untargetable while a phantom delivers repeated slashes."
+        "description": "Transforms into a phantom, continuously slashing at the specified area.\nRemoves all debuffs and becomes untargetable while the skill is active.\nDeals area damage, but damage is diminished upon hitting multiple enemy heroes."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/li-bai.webp"
   },
   {
     "id": "li-xin",
@@ -1872,30 +1894,30 @@
       {
         "name": "Ashen Razor",
         "type": "Passive",
-        "description": "Hero hits with attacks or Chaos Wave earn experience. Void Slice doubles strikes in Revenge, while Scorched Strikes empowers attacks after casts in Domination."
+        "description": "Gains EXP when hitting enemy heroes with Basic Attacks and Chaos Wave.\n\nEach qualifying hit grants 10 EXP.\nRevenge — Void Slice: Each Basic Attack automatically strikes again.\nDomination — Scorched Strikes: Casting a skill empowers his next attack with piercing damage and extra reach. Hits with empowered attacks or active skills subtract 1 second from his skill cooldowns."
       },
       {
         "name": "Lightning Dash",
         "type": "Skill 1",
-        "description": "Dashes forward. Revenge uses Righteous Fervor to charge through control, while Domination uses Righteous Charge to strike along the route."
+        "description": "Dashes forward.\n\nRevenge — Righteous Fervor: Charging restores Health and grants extra speed and crowd control immunity. After more than 1 second of charging, he receives an Attack Speed bonus that fades over 3 seconds.\nDomination — Righteous Charge: Charging increases the distance and damage of his dash. He ignores crowd control during the charge and dash, damaging enemies he passes through."
       },
       {
         "name": "Chaos Wave",
         "type": "Skill 2",
-        "description": "Projects sword energy. Revenge uses Brutal Gouge to slow enemies, while Domination uses Blade Flurry for successive waves."
+        "description": "Unleashes sword energy, damaging and slowing the target.\n\nRevenge — Brutal Gouge: A sword wave wounds and slows enemies. Basic Attacks against wounded targets heal him.\nDomination — Blade Flurry: He sends sword energy forward, damaging and slowing enemies along its route."
       },
       {
         "name": "Light Awakening",
         "type": "Skill 3",
-        "description": "Unlocks Domination. Searing Edge fires three waves in Domination, while Shadow Seal launches nearby targets in Revenge."
+        "description": "Transforms into Domination Form and gains new skills.\n\nThe first awakening permanently replaces Normal Form for this match.\nRevenge — Shadow Seal: After a delay, the circle beneath Li Xin erupts, damaging enemies and throwing them upward.\nDomination — Searing Edge: He fires three waves of sword energy. Charging increases their damage and protects him from crowd control while reducing incoming damage."
       },
       {
         "name": "Dark Awakening",
         "type": "Ultimate",
-        "description": "Unlocks Revenge. Force Mastery switches to Domination and Force Break returns to Revenge after a delay."
+        "description": "Transforms into Revenge form. This process cannot be interrupted and is faster at higher skill levels.\n\nAwakening permanently replaces Normal Form for this match. Force Mastery changes Revenge into Domination after a delay. Force Break reverses that change."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/li-xin.webp"
   },
   {
     "id": "lian-po",
@@ -1905,25 +1927,25 @@
       {
         "name": "Warrior's Soul",
         "type": "Passive",
-        "description": "Fighting builds Battle Spirit to reduce incoming damage."
+        "description": "Gains crowd control immunity when using skills.\nDuring combat, generates Battle Spirit, which increases damage reduction and Attack Speed. When out of combat, Battle Spirit is consumed to recover health."
       },
       {
         "name": "Burst Ram",
         "type": "Skill 1",
-        "description": "Rams forward and launches targets."
+        "description": "Dashes in the target direction, dealing damage and launching enemies in his path. When upgraded, gains a passive effect that enhances every 3rd Basic Attack."
       },
       {
         "name": "Magma Slam",
         "type": "Skill 2",
-        "description": "Shields himself while preparing a blast that slows nearby enemies."
+        "description": "Charges up at the original location, gaining a shield and slowing nearby enemies while pulling non-hero enemy units toward the center. After a brief delay, deals area damage. If there are enemy units within range, Skill 1's cooldown is reset."
       },
       {
         "name": "Tremor Smash",
         "type": "Ultimate",
-        "description": "Leaps in and strikes the ground three times, ending with a knockup."
+        "description": "Leaps to the target location and hammers the ground 3 times. The first 2 strikes deal damage and slow enemies, while the 3rd strike deals damage and launches them."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/lian-po.webp"
   },
   {
     "id": "liang",
@@ -1933,25 +1955,25 @@
       {
         "name": "Power Word - Trance",
         "type": "Passive",
-        "description": "Rapid consecutive hits on one target trigger extra true damage."
+        "description": "Every second hit on the same target within a short time will deal an extra strike of damage."
       },
       {
         "name": "Power Word - Barrier",
         "type": "Skill 1",
-        "description": "Creates four breakable barriers that stun and slow enemies crossing them."
+        "description": "Summons 4 barriers that shatter when touched by an enemy, inflicting damage, stun, and slow.\nDamage and slowing effects are reduced for enemies that touch multiple barriers."
       },
       {
         "name": "Power Word - Fate",
         "type": "Skill 2",
-        "description": "Reveals an area with a damaging circle that boosts Liang's speed inside."
+        "description": "Conjures a magic circle that deals damage to enemies within range while granting vision of the area.\nLiang gains Movement Speed while inside his magic circle."
       },
       {
         "name": "Power Word - Control",
         "type": "Ultimate",
-        "description": "Channels to suppress a single hero and deal sustained damage."
+        "description": "Suppresses an enemy hero, dealing damage over time. When the suppression is complete, deals damage and stuns enemies in range."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/liang.webp"
   },
   {
     "id": "liu-bang",
@@ -1961,25 +1983,25 @@
       {
         "name": "Royal Ambition",
         "type": "Passive",
-        "description": "Accumulates marks to add magic damage, gaining a ranged strike at full marks."
+        "description": "Gains 1 mark every second, for up to 4 marks. Basic Attacks expend all marks, dealing additional magical damage per mark. At maximum marks, the next Basic Attack is enhanced into a ranged attack."
       },
       {
         "name": "Dominator's Shield",
         "type": "Skill 1",
-        "description": "Forms a shield that can explode to damage nearby foes."
+        "description": "Grants himself a shield. If the shield is still not depleted when it expires, it will deal damage to nearby enemies."
       },
       {
         "name": "Staggering Charge",
         "type": "Skill 2",
-        "description": "Charges up a dash that stuns opponents along its path."
+        "description": "Charges up and dashes forward, damaging and stunning enemies in his path."
       },
       {
         "name": "Battlefield Command",
         "type": "Ultimate",
-        "description": "Teleports to an ally to shield and reinforce them."
+        "description": "Provides a shield to a teammate. After a short delay, teleports to the teammate and gains Movement Speed."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/liu-bang.webp"
   },
   {
     "id": "liu-bei",
@@ -1989,25 +2011,25 @@
       {
         "name": "Reinforced Shells",
         "type": "Passive",
-        "description": "Hits against heroes build armor penetration."
+        "description": "When Basic Attacks hit a hero, it increases his Physical Pierce."
       },
       {
         "name": "Dual Shot",
         "type": "Skill 1",
-        "description": "Accelerates and fires twice on the next attack."
+        "description": "Increases Movement Speed and enhances the next Basic Attack to damage twice."
       },
       {
         "name": "Leading the Charge",
         "type": "Skill 2",
-        "description": "Rushes forward and pushes enemies away."
+        "description": "Dashes forward, damaging and knocking back enemies in the way."
       },
       {
         "name": "Hearts and Minds",
         "type": "Ultimate",
-        "description": "Breaks control, gains a shield and raises attack power while resisting further control."
+        "description": "Removes crowd control, increases Physical Attack, and gains crowd control immunity and a shield."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/liu-bei.webp"
   },
   {
     "id": "liu-shan",
@@ -2017,25 +2039,25 @@
       {
         "name": "Magnetic Barrier",
         "type": "Passive",
-        "description": "Skills disable and damage structures while repairing his own health."
+        "description": "Skills deal equal damage to structures and disrupt them, while also recovering Health."
       },
       {
         "name": "Overcharge!",
         "type": "Skill 1",
-        "description": "Speeds up behind a shield and primes a launching strike."
+        "description": "Gains a shield and increased Movement Speed while enhancing the next Basic Attack to damage and launch enemies."
       },
       {
         "name": "Robo Smash",
         "type": "Skill 2",
-        "description": "Claps his mechanical arms together to stun targets."
+        "description": "Inflicts damage and stun on enemies in the target area."
       },
       {
         "name": "Take It for a Spin",
         "type": "Ultimate",
-        "description": "Spins through nearby enemies for repeated damage."
+        "description": "Unleashes a spinning attack that continuously deals damage to nearby enemies. While spinning, Basic Attacks slow and deal damage to targets."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/liu-shan.webp"
   },
   {
     "id": "lu-bu",
@@ -2045,25 +2067,25 @@
       {
         "name": "Bloodthirsty Ancestry",
         "type": "Passive",
-        "description": "Hitting heroes with a sweep or landing enchants his weapon for healing and true damage."
+        "description": "Enchants his weapon when it hits an enemy during Skill 1 or Ultimate. While enchanted, Basic Attacks and Skills deal additional true damage and recover his Health."
       },
       {
         "name": "Impaling Thrust",
         "type": "Skill 1",
-        "description": "Sweeps his halberd and heals for each hero struck."
+        "description": "Performs a sweep attack on the target area. Restores a certain amount of Health with each enemy hero hit. Failing to hit a hero will cause his enhancement to disappear."
       },
       {
         "name": "Souleater",
         "type": "Skill 2",
-        "description": "Slows foes and builds a shield from up to three targets that converts into health."
+        "description": "Slows and damages enemies in the target area and gains a shield for each enemy hit (up to 3 stacks). The shield value is converted to Health over time."
       },
       {
         "name": "Tremble. Mortals",
         "type": "Ultimate",
-        "description": "Leaps into battle and launches enemies inside a newly formed arena."
+        "description": "Leaps to the target location, launching and damaging enemies within range upon landing, then forming a ring of slaughter.\nWhile inside the ring, he gains increased Physical and Magical Defense, while enemies suffer damage and slow."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/lu-bu.webp"
   },
   {
     "id": "luara",
@@ -2073,25 +2095,25 @@
       {
         "name": "Serpent's Envoy",
         "type": "Passive",
-        "description": "Serpent blade hits help recharge Deadly Fang."
+        "description": "Luara's Basic Attacks unleash the serpent blade at the enemy and deal damage. Each skill use increases her Attack Speed.\n\nSkill 1 and the ultimate allow up to two blades to be active. Every third blade strike counts as a Basic Attack and reveals its target. Secondary targets take half damage."
       },
       {
         "name": "Deadly Fang",
         "type": "Skill 1",
-        "description": "Activates a blade, accelerates and climbs walls."
+        "description": "Activates a serpent blade and gains Movement Speed. She can quickly scale walls should she run into them during this period."
       },
       {
         "name": "Furtive Attack",
         "type": "Skill 2",
-        "description": "Calls a serpent that returns toward her, slowing foes along its route."
+        "description": "Summons the Fire Serpent at the target location, which then moves toward her, damaging, slowing, and slightly pulling back enemies in its path.\nIf serpent blades are active, it deals extra damage to enemies. If not, this skill's cooldown is returned."
       },
       {
         "name": "Blazing Glare",
         "type": "Ultimate",
-        "description": "Sends a blinding serpent through the enemy line."
+        "description": "Releases the Fire Serpent in the target direction, dealing damage and blinding enemies in its path, and gains a serpent blade while enhancing herself.\nWhile enhanced, damaging enemies will accumulate Energy. At full Energy, deals area damage and launches enemies."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/luara.webp"
   },
   {
     "id": "luban-no-7",
@@ -2101,25 +2123,25 @@
       {
         "name": "Suppressive Fire",
         "type": "Passive",
-        "description": "Every fourth shot or skill prepares a sustained spread attack."
+        "description": "After using 4 Basic Attacks or a skill, the next Basic Attack becomes a scattershot, dealing continuous piercing damage."
       },
       {
         "name": "Blowfish Grenade",
         "type": "Skill 1",
-        "description": "Throws an explosive that slows foes caught in its blast."
+        "description": "Throws a bomb at the target location, dealing area damage and slowing enemies."
       },
       {
         "name": "Shark Cannon",
         "type": "Skill 2",
-        "description": "Repels close targets with a long-range rocket."
+        "description": "Launches a rocket in the target direction, knocking back enemies directly in front of him and dealing area damage."
       },
       {
         "name": "Air Support",
         "type": "Ultimate",
-        "description": "Calls an airship to bombard and slow enemies below."
+        "description": "Summons a blowfish airship to bombard the target location, dealing area damage and slowing enemies while gaining vision of the area."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/luban-no-7.webp"
   },
   {
     "id": "luna",
@@ -2129,25 +2151,25 @@
       {
         "name": "Moonlight Dance",
         "type": "Passive",
-        "description": "Switches between ranged and melee attacks, opening melee combat with a lunge."
+        "description": "Basic Attacks have two forms, melee and ranged. First Basic Attack in melee form will charge toward the target, and third Basic Attack deals extra damage. Enhanced Basic Attacks and skill damage mark enemies. Magical Attack boost will enhance her Attack Speed."
       },
       {
         "name": "Crescent Slice",
         "type": "Skill 1",
-        "description": "Fires a crescent wave that marks everyone hit."
+        "description": "Unleashes a shockwave in the target direction, dealing damage and marking enemies hit."
       },
       {
         "name": "Searing Stab",
         "type": "Skill 2",
-        "description": "Shields herself and pulls enemies inward, marking and disabling them."
+        "description": "Gains a shield and pulls nearby enemies, dealing damage while stunning, slowing, and marking them."
       },
       {
         "name": "New Moon",
         "type": "Ultimate",
-        "description": "Cuts through targets and refreshes the dash when it consumes a mark."
+        "description": "Dashes to the target location, dealing damage to enemies in her path.\nIf she hits a marked enemy, this skill's cooldown is reset."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/luna.webp"
   },
   {
     "id": "mai-shiranui",
@@ -2157,25 +2179,25 @@
       {
         "name": "HISSATSU SHINOBI-BACHI",
         "type": "Passive",
-        "description": "Periodically primes a lunge that knocks enemies backward."
+        "description": "Periodically gains an enhanced Basic Attack that lets her dash while dealing damage and knocking back enemies in her path.\nAfter using an enhanced Basic Attack or any skill, she can roll and gain Movement Speed."
       },
       {
         "name": "HISHOU RYUUENJIN",
         "type": "Skill 1",
-        "description": "Rushes into a rising strike and restores energy on hit."
+        "description": "Dashes forward to deal damage and launch enemies in the target area. Recovers Energy upon hit."
       },
       {
         "name": "KACHOUSEN",
         "type": "Skill 2",
-        "description": "Throws a fan to slow a foe, lower magic defense and restore energy."
+        "description": "Throws her fan to damage and slow a target enemy while reducing their Magical Defense. Hits recover Energy. After it hits, the fan also deals magical damage to the closest unit behind the target."
       },
       {
         "name": "CHOU HISSATSU SHINOBI-BACHI",
         "type": "Ultimate",
-        "description": "Pushes through enemies and weakens their physical attacks."
+        "description": "Dashes forward to deal damage and knock back enemies while reducing their Physical Attack. Recovers Energy upon hitting a target."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/mai-shiranui.webp"
   },
   {
     "id": "marco-polo",
@@ -2185,25 +2207,25 @@
       {
         "name": "Chain Reaction",
         "type": "Passive",
-        "description": "Repeated hits on a target unlock bonus true damage."
+        "description": "Basic Attack and skill hits place stacks on the opponent, dealing extra true damage at max stacks. The number of bullets fired by Skill 1 and Ultimate increases with Attack Speed."
       },
       {
         "name": "Resplendent Revolver",
         "type": "Skill 1",
-        "description": "Runs faster while firing a stream of bullets."
+        "description": "Fires in the target direction for a period of time and gains Movement Speed while firing."
       },
       {
         "name": "Roaming Gun",
         "type": "Skill 2",
-        "description": "Blinks a short distance and gains speed and damage near opposing heroes."
+        "description": "Blinks in the target direction.\nPassive: When enemy heroes are within a certain range, he deals more damage and gains Movement Speed."
       },
       {
         "name": "Fevered Barrage",
         "type": "Ultimate",
-        "description": "Blinks into position and fires continuously in all directions."
+        "description": "Blinks in the target direction and deals damage over time to enemies within a certain range around him."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/marco-polo.webp"
   },
   {
     "id": "mayene",
@@ -2213,25 +2235,25 @@
       {
         "name": "Slack Off a Lil Bit",
         "type": "Passive",
-        "description": "Chains punch and kick techniques to unlock different follow-ups."
+        "description": "Using skills consumes Strength, which is recovered over time. When not moving, Strength and Health recover faster. Rest replaces Recovery. Moving, attacking a hero or taking damage interrupts it. She cannot rest while Get Serious is active."
       },
       {
         "name": "Whatever (I)",
         "type": "Skill 1",
-        "description": "Rushes in and pulls enemies together. Follow with a slam or a punch combination."
+        "description": "Runs in the target direction and pulls enemies in front, dealing area damage and slowing them.\n1-1 Combo: Deals area damage and launches enemies.\n1-2 Combo: Deals damage and heals on a finishing blow. The opening move spends one of two Punch Strength bars. The 1-1 leap reduces incoming damage while airborne. The 1-2 finisher heals on a kill, with double healing for defeating a hero."
       },
       {
         "name": "Whatever (II)",
         "type": "Skill 2",
-        "description": "Flips forward to evade damage and heal, enabling a counterattack or retreat."
+        "description": "Skill 2: Flips forward, gains immunity and damage reduction, and recovers Health.\n2-1 Combo: Blinks behind the enemy, knocking them back and damaging them.\n2-2 Combo: Deals damage before leaping back, gaining immunity and damage reduction, and recovering Health. This move spends one of two Kick Strength bars."
       },
       {
         "name": "Get Serious",
         "type": "Ultimate",
-        "description": "Hits nearby enemies and refills both strength pools while temporarily raising their limits."
+        "description": "Damages nearby enemies and recovers Punch Strength and Kick Strength. For 10s, increases max Strength and gains Movement Speed. Both strength pools can store three bars during the effect."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/mayene.webp"
   },
   {
     "id": "meng-ya",
@@ -2241,25 +2263,25 @@
       {
         "name": "Fiery Temper",
         "type": "Passive",
-        "description": "Attack speed shortens cooldowns, and hits build Anger."
+        "description": "Cooldown is reduced when Attack Speed is increased.\nGains Anger when Basic Attack and Skill 1 hit targets. At max Anger, becomes Excited, enhancing all skills. While Excited, surplus Anger restores Health."
       },
       {
         "name": "Awesome Barrage",
         "type": "Skill 1",
-        "description": "Sweeps the area with gunfire that pierces when excited."
+        "description": "Uses the Apocalyptor to strafe continuously and deal damage.\nExcited: Bullets have a piercing effect, dealing half damage to subsequent enemies."
       },
       {
         "name": "Heavy Shot",
         "type": "Skill 2",
-        "description": "Fires a slowing shell that breaks apart on impact."
+        "description": "Shoots a heavy round in the target direction, inflicting damage and slow. Upon hitting an obstacle or reaching its max range, it will split into splinters that deal damage.\nExcited: Increases the number of splinters."
       },
       {
         "name": "Missile Mayhem",
         "type": "Ultimate",
-        "description": "Scans for enemies allies are attacking and provides missile support."
+        "description": "Scans the vicinity and fires missiles at enemies within range who are attacked by teammates, dealing damage.\nExcited: Reduces interval between missiles."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/meng-ya.webp"
   },
   {
     "id": "menki",
@@ -2269,25 +2291,25 @@
       {
         "name": "Dream-eating",
         "type": "Passive",
-        "description": "Casting builds Mass to increase attack power and both defenses."
+        "description": "Gains Mass when using skills. Mass increases his Physical Attack, Physical Defense, and Magical Defense."
       },
       {
         "name": "Lingering Dream",
         "type": "Skill 1",
-        "description": "Generates Mass and a shield as he hits enemies. Attacks recharge this skill."
+        "description": "Gains Mass and a shield while damaging enemies within range.\nBasic Attack hits reduce this skill's cooldown."
       },
       {
         "name": "Dream Bubble",
         "type": "Skill 2",
-        "description": "Throws and retrieves a bubble twice before launching it as a bomb."
+        "description": "Throws a bubble in the target direction, then pulls it back. He does this twice.\nThe bubble damages and slows enemies hit.\nThe bubble can be thrown again as a bomb in the target direction, damaging enemies."
       },
       {
         "name": "Dream Roam",
         "type": "Ultimate",
-        "description": "Circles through opponents, dealing magic damage and accumulating Mass."
+        "description": "Flies in a circle, dealing magical damage to enemies in his path while gaining Mass. When he stops flying, he launches and damages nearby enemies."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/menki.webp"
   },
   {
     "id": "mi-yue",
@@ -2297,25 +2319,25 @@
       {
         "name": "Eternal Youth",
         "type": "Passive",
-        "description": "Spells summon servants that drain enemy health for Mi Yue."
+        "description": "Summons a shadow servant when she uses skills. Shadow servants automatically attack nearby enemies, dealing damage and restoring her Health. Shadow Power increases her Movement Speed and strengthens her healing."
       },
       {
         "name": "Dark Transfer",
         "type": "Skill 1",
-        "description": "Sends a damaging shadow forward and can teleport to it."
+        "description": "Deals damage to enemies in the shadow energy's path.\nUse the skill again to teleport to the location of the shadow energy, dealing damage to nearby enemies. Hitting an enemy on either cast summons a servant."
       },
       {
         "name": "Ravenous Tether",
         "type": "Skill 2",
-        "description": "Tethers a target to slow them, siphon attack power and heal."
+        "description": "Tethers to an enemy and chains to nearby enemies, stealing Physical and Magical Attack and recovering Health.\n\nThe tether attaches to the first enemy struck, slowing and damaging them over time."
       },
       {
         "name": "Umbral Moon",
         "type": "Ultimate",
-        "description": "Cleanses herself and speeds away while untargetable, damaging nearby foes."
+        "description": "Purifies herself, then deals damage to nearby enemies, after which she becomes untargetable and gains a Movement Speed boost. When the skill ends, deals the same amount of damage again."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/mi-yue.webp"
   },
   {
     "id": "milady",
@@ -2325,25 +2347,25 @@
       {
         "name": "Mechanical Minions",
         "type": "Passive",
-        "description": "Defeated units create mechanical helpers that fight and merge into stronger bots."
+        "description": "Summons minions upon killing a unit. Minions attack automatically, then merge into an advanced bot or explode at the end of their duration, dealing damage to nearby enemies."
       },
       {
         "name": "Air Superiority",
         "type": "Skill 1",
-        "description": "Sends out an aircraft that splits on recast to slow targets."
+        "description": "Commands her aircraft to move in the target direction, dealing damage to enemies in its path.\nUsing the skill again splits the aircraft in two, damaging and slowing enemies."
       },
       {
         "name": "Forced Invasion",
         "type": "Skill 2",
-        "description": "Drops attacking robots that damage the landing area."
+        "description": "Summons mechanical minions in the target area, dealing area damage before automatically attacking nearby enemies."
       },
       {
         "name": "Chaos Field",
         "type": "Ultimate",
-        "description": "Marks a target for an explosion based on damage suffered during the mark."
+        "description": "Marks a target enemy or structure, damaging them over time. Non-structures are also stunned and slowed. Nearby mechanical minions are enhanced while the mark is active.\nThe mark explodes upon expiry, dealing damage proportional to the damage taken while marked."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/milady.webp"
   },
   {
     "id": "ming",
@@ -2353,25 +2375,25 @@
       {
         "name": "Good Omens",
         "type": "Passive",
-        "description": "Periodic attacks deal magic damage and restore health to Ming and his linked ally."
+        "description": "Every 5s, Ming's next Basic Attack deals magical damage and heals himself and the linked teammate. The healing is reduced if the enemy is not a hero."
       },
       {
         "name": "Time - Carefree",
         "type": "Skill 1",
-        "description": "Connects to an ally to bolster their offensive power."
+        "description": "Throws his instrument and links it to a teammate, increasing their main attack stat and Attack Speed.\nEnemies who touch the link take damage over time.\nPassive: Increases Ming's Physical Attack, Magical Attack, and Movement Speed."
       },
       {
         "name": "Mastery - Glide",
         "type": "Skill 2",
-        "description": "Establishes a hostile link that lowers enemy defenses."
+        "description": "Throws his instrument and links it to an enemy, reducing their Physical and Magical Defense.\nEnemies who touch the link take damage over time.\nPassive: Gains Physical and Magical Defense."
       },
       {
         "name": "Peace - Longevity",
         "type": "Ultimate",
-        "description": "Spends health to heal a linked friend or inflict true damage through an enemy link."
+        "description": "Ming channels for a short time before sacrificing Health to deal true damage to the linked enemy or heal the linked teammate. If linked to both, he does not lose Health."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/ming.webp"
   },
   {
     "id": "mozi",
@@ -2381,25 +2403,25 @@
       {
         "name": "Fight for Peace",
         "type": "Passive",
-        "description": "Every fourth strike repels enemies, while casts build shielding."
+        "description": "Every 4th Basic Attack deals area damage and knocks back enemies.\nGains shield stacks when using skills, for up to 3 stacks."
       },
       {
         "name": "Peacebringer",
         "type": "Skill 1",
-        "description": "Charges through targets and empowers the next hit."
+        "description": "Dashes in the target direction, dealing damage to enemies in his path.\nThe next Basic Attack is enhanced, becoming Fight for Peace."
       },
       {
         "name": "Cannon Blast",
         "type": "Skill 2",
-        "description": "Fires a stunning explosive shell that bursts on the first target."
+        "description": "Fires a shell in the target direction, stunning and dealing area damage to the 1st enemy hit. The shell leaves a crater in the ground after reaching its max range or hitting an enemy, dealing damage over time to enemies that step in it."
       },
       {
         "name": "Think Inside the Box",
         "type": "Ultimate",
-        "description": "Maintains a field that repeatedly stuns and damages enemies inside."
+        "description": "Deals damage over time to enemies within a certain range of himself, stunning enemies every time he deals damage."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/mozi.webp"
   },
   {
     "id": "mulan",
@@ -2409,25 +2431,25 @@
       {
         "name": "Great Wall Guardian",
         "type": "Passive",
-        "description": "Twin blades grant speed and stack marks. The heavy blade trades mobility for protection."
+        "description": "Gains Movement Speed when using dual swords.\nSkills and Basic Attacks apply marks to enemies. At 5 stacks, the marks detonate, dealing damage and inflicting silence and slow on the enemy."
       },
       {
         "name": "Snaking Strike",
         "type": "Skill 1",
-        "description": "Chains directional dashes or charges Sundering Slash for a stronger hit."
+        "description": "Dashes twice in the target direction, with the ability to change the direction of the 2nd dash.\nDeals damage to enemies in her path.\nIf the skill hits an enemy, it can be used again before it enters cooldown.\n\nHeavy sword — Sundering Slash: Charging increases the damage and slow. A long enough charge knocks enemies airborne. Connecting lets Mulan repeat the strike."
       },
       {
         "name": "Dagger Waltz",
         "type": "Skill 2",
-        "description": "Throws a slowing blade or uses Blade Flurry for repeated heavy swings."
+        "description": "Throws a sword in the target direction that slows and deals damage to enemies within range when it reaches its max range.\nIf Mulan touches the sword, she retrieves it, reducing the cooldown of Skill 2.\n\nHeavy sword — Blade Flurry: She advances with up to four slashes. Each hit damages, slows and pushes enemies back."
       },
       {
         "name": "Blooming Blade",
         "type": "Ultimate",
-        "description": "Switches blades with an area strike, gaining protection or attack speed depending on stance."
+        "description": "Deals damage to enemies within range, gaining damage reduction during this time.\nEnhances herself, gaining Physical Attack for a period of time.\nSwitches to heavy sword form.\n\nWhen wielding the heavy sword, she strikes nearby enemies and returns to dual swords with a temporary Attack Speed bonus."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/mulan.webp"
   },
   {
     "id": "musashi",
@@ -2437,25 +2459,25 @@
       {
         "name": "Niten Ichiryuu",
         "type": "Passive",
-        "description": "Casting builds Vigor that changes his next attack into an enhanced strike."
+        "description": "Using skills generates Vigor, which is consumed by Basic Attacks to gain enhancement effects. Hitting an enemy reduces the cooldown of Skills 1 and 2.\n1 Vigor: Enhances Basic Attack damage.\n2 Vigor: Dashes and slows enemies.\n\nWith 1 Vigor, the bonus depends on the target’s Health. The dash at 2 Vigor inflicts physical damage."
       },
       {
         "name": "Illuminating Slash",
         "type": "Skill 1",
-        "description": "Cuts forward with a wave of sword energy while resisting control."
+        "description": "Unleashes sword energy in the target direction, dealing damage to enemies in its path and knocking down projectiles.\nGains crowd control immunity when using the skill."
       },
       {
         "name": "Extreme Speed",
         "type": "Skill 2",
-        "description": "Dashes through a target to gain a shield and accelerate recovery."
+        "description": "Dashes in the target direction, dealing damage and gaining a shield upon hitting an enemy."
       },
       {
         "name": "Duel to the Death",
         "type": "Ultimate",
-        "description": "Locks onto a target and launches enemies on arrival, resisting disruption during the approach."
+        "description": "Dashes to the target, launching and damaging enemies within range. Also delays the target's recovery effects. During the approach he takes reduced damage and ignores crowd control."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/musashi.webp"
   },
   {
     "id": "nakoruru",
@@ -2465,25 +2487,25 @@
       {
         "name": "DANCING SWORD ARTS",
         "type": "Passive",
-        "description": "Connecting with a skill strengthens her next hit."
+        "description": "Enhances her next Basic Attack after landing a skill hit, dealing extra damage."
       },
       {
         "name": "AMUBE YATORO",
         "type": "Skill 1",
-        "description": "Marks a target for bonus damage on the next hit."
+        "description": "Deals damage to a selected enemy and marks them. Damaging a marked enemy triggers the mark, dealing extra damage and reducing the cooldown time of the skill."
       },
       {
         "name": "RERA MUTSUBE",
         "type": "Skill 2",
-        "description": "Dashes through enemies and heals on contact."
+        "description": "Dashes forward, dealing damage to enemies and recovering Health."
       },
       {
         "name": "KAMUI MUTSUBE",
         "type": "Ultimate",
-        "description": "Takes flight for speed and dives on recast to slow enemies."
+        "description": "Gains a Movement Speed boost. Using the skill again deals damage to enemies in the target area, slows them, and reduces their damage output."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/nakoruru.webp"
   },
   {
     "id": "nezha",
@@ -2493,30 +2515,30 @@
       {
         "name": "Scorching Ember",
         "type": "Passive",
-        "description": "Attacking heroes grants speed and a shield that absorbs true damage."
+        "description": "Gains Movement Speed and a shield that negates true damage when attacking the enemy. The shield is smaller against non-heroes and can recharge at base."
       },
       {
         "name": "Fire-tipped Spear - Sweep",
         "type": "Skill 1",
-        "description": "Sweeps nearby foes and weakens their healing."
+        "description": "Attacks nearby enemies, dealing damage. This attack also weakens the recovery capability of heroes and deals true damage over time."
       },
       {
         "name": "Red Armillary Sash - Bind",
         "type": "Skill 2",
-        "description": "Vaults behind an opponent and gains a shield."
+        "description": "Flips behind the target to deal damage.\n\nThe flip grants a shield at half strength against non-heroes. Nezha must wait 4 seconds to flip over the same target again."
       },
       {
         "name": "Universe Ring - Skyfall",
         "type": "Skill 3",
-        "description": "Flies to a selected target and drives them backward."
+        "description": "Flies to a target, dealing damage and knocking them back. When he reaches the target area, he gains damage reduction and Resistance.\n\nThe flight distance determines the cooldown. If his target becomes untargetable on arrival, Nezha waits up to half a second to apply the knockback."
       },
       {
         "name": "Universe Ring",
         "type": "Ultimate",
-        "description": "Releases a ring that strikes enemy heroes across the battlefield."
+        "description": "Unleashes the universe ring, dealing damage to enemy heroes across the entire map and gaining vision. Enhances the range of Universe Ring - Skyfall to cover the entire map for 5s."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/nezha.webp"
   },
   {
     "id": "nuwa",
@@ -2526,30 +2548,30 @@
       {
         "name": "Divine Consciousness",
         "type": "Passive",
-        "description": "Gains sight and reach as she levels up."
+        "description": "Gains enhanced vision and range when leveling up."
       },
       {
         "name": "Divine Glow - Creation",
         "type": "Skill 1",
-        "description": "Pushes opponents away with energy that creates a matrix."
+        "description": "Unleashes energy that deals damage, knocks back enemies, and creates a matrix. When the energy stops, it expands to deal extra damage."
       },
       {
         "name": "Divine Glow - Coalescence",
         "type": "Skill 2",
-        "description": "Builds obstacles that block enemy heroes and can fuse together."
+        "description": "Creates a matrix that she can jump over but blocks enemy heroes' movement. Matrices can be fused twice and set off explosions if hit by her other skills."
       },
       {
         "name": "Divine Glow - Emergence",
         "type": "Skill 3",
-        "description": "Teleports after a windup that shortens with magic power."
+        "description": "Teleports to the target area after a short delay. Generates a shield, gains Movement Speed, deals damage, and slows the enemy. Higher Magical Attack shortens the cast."
       },
       {
         "name": "Divine Glow - Annihilation",
         "type": "Ultimate",
-        "description": "Projects a beam across the entire battlefield."
+        "description": "Deals damage to targets in a straight line across the map."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/nuwa.webp"
   },
   {
     "id": "pei",
@@ -2559,25 +2581,25 @@
       {
         "name": "Blast",
         "type": "Passive",
-        "description": "Human attacks gain reach and magic damage. Tiger form boosts movement and combat stats."
+        "description": "In human form, Basic Attacks have increased range and deal extra magical damage while recovering Energy. Consecutive hits on the same target will stack damage.\n\nTiger form increases Physical Attack, both defenses and Movement Speed."
       },
       {
         "name": "Striker Stance",
         "type": "Skill 1",
-        "description": "Fires energy as a human. Roaring Tiger Stance bites and refunds energy on a kill."
+        "description": "Fires Inner Energy in the target direction, dealing damage to enemies in its path and slowing them.\nRecovers Energy upon hit.\n\nTiger — Roaring Tiger Stance: His bite restores Energy if it kills the target."
       },
       {
         "name": "Guarding Stance",
         "type": "Skill 2",
-        "description": "Raises a damaging shield as a human. Leaping Tiger Stance pounces and can rebound off terrain."
+        "description": "Gains a shield and Attack Speed.\nDeals damage to enemies within range and continues to deal damage over time.\n\nTiger — Leaping Tiger Stance: Pei can cling briefly to terrain and leap again. Striking an enemy damages them, refunds Energy and shortens the wait for his next leap."
       },
       {
         "name": "Tiger Form / Human Form",
         "type": "Ultimate",
-        "description": "Changes between tiger and human forms, briefly accelerating and enhancing subsequent strikes."
+        "description": "Switches to tiger form, gaining Movement Speed and enhancing the next 2 Basic Attacks.\nThe 1st Basic Attack lets him dash toward a locked-on target, damaging and slowing them.\nThe 2nd Basic Attack deals magical damage.\n\nReturning to human form boosts Movement Speed. His next attack hits the target and spreads through a cone behind it."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/pei.webp"
   },
   {
     "id": "sakeer",
@@ -2587,25 +2609,25 @@
       {
         "name": "Firefly Protection",
         "type": "Passive",
-        "description": "Fireflies from attacks and casts heal allies or strike opponents."
+        "description": "Basic Attacks and skills summon fireflies that deal extra damage to enemies and grant vision of them. Periodically heals teammates, or can charge up his Basic Attack to heal himself instead. Charging his own heal pauses healing for allies."
       },
       {
         "name": "Mulberry Power",
         "type": "Skill 1",
-        "description": "Launches enemies ahead and sends fireflies to nearby units. Stored charges increase reach."
+        "description": "Launches and damages enemies in front while summoning fireflies to heal teammates or damage enemies. Luminescence stacks build over time and extend the reach of this skill."
       },
       {
         "name": "Ride the Wind",
         "type": "Skill 2",
-        "description": "Flies to brush and releases healing or attacking fireflies."
+        "description": "Flies to a brush while summoning fireflies that heal teammates or damage enemies."
       },
       {
         "name": "Firefly Fields",
         "type": "Ultimate",
-        "description": "Grows brush that reveals intruders and produces fireflies. Recast to enter it."
+        "description": "Summons a brush and can fly into it by using this skill again. The brush summons fireflies over time that heal teammates or damage enemies.\n\nEnemies reveal their positions when they enter this brush."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/sakeer.webp"
   },
   {
     "id": "shangguan",
@@ -2615,25 +2637,25 @@
       {
         "name": "Piercing Brush",
         "type": "Passive",
-        "description": "Every third attack pierces. Intersecting ink strokes deal additional damage."
+        "description": "Enhances every 3rd Basic Attack, causing it to deal pierce damage. Deals damage when ink from different skills come in contact. Gains an enhanced Basic Attack and recovers Health if she is also nearby when they do."
       },
       {
         "name": "Ink Burst",
         "type": "Skill 1",
-        "description": "Flicks ink through enemies before it bursts at the end of its path."
+        "description": "Flings a powerful drop of ink, which deals damage to enemies in its path and explodes to deal extra damage at the end of its range."
       },
       {
         "name": "Seething Script",
         "type": "Skill 2",
-        "description": "Draws a slowing stroke with a summoned brush."
+        "description": "Summons a brush to write at the target location, dealing damage and slowing enemies in its path."
       },
       {
         "name": "Finishing Stroke",
         "type": "Ultimate",
-        "description": "Dashes through enemies or ink to chain further strokes."
+        "description": "Dashes wildly with her brush, dealing damage to enemies in her path. Can dash again if she passes through an enemy or ink left by another skill. After dashing 3–5 times, becomes untargetable and continuously attacks nearby enemies."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/shangguan.webp"
   },
   {
     "id": "shi",
@@ -2643,25 +2665,25 @@
       {
         "name": "Maiden's Trick",
         "type": "Passive",
-        "description": "Spells hit harder at longer distances."
+        "description": "The farther away the enemy is, the more damage skills deal."
       },
       {
         "name": "Silk Imprint",
         "type": "Skill 1",
-        "description": "Throws an artifact that pulls enemies inward and can redirect a marked foe."
+        "description": "Throws her artifact, damaging enemies and pulling them toward it. Can be used again to pull the enemy in the target direction."
       },
       {
         "name": "Silky Beauty",
         "type": "Skill 2",
-        "description": "Launches an energy orb that can track the marked target."
+        "description": "Releases an energy orb that continuously deals damage to enemies within range for a short time, and then explodes to deal additional damage. Enemies are slowed the first time the orb hits them. Repeated hits against one target lose damage. The center of the explosion deals double damage. Monsters stop the orb, and Silk Imprint can redirect it toward a marked enemy."
       },
       {
         "name": "Sole Focus",
         "type": "Ultimate",
-        "description": "Refreshes Silky Beauty and improves vision and control over marked targets."
+        "description": "Resets Skill 2's cooldown and enhances herself.\nWhile enhanced, gains Movement Speed and reduces Skill 2's cooldown by half. Skill 1 can pull the enemy twice.\n\nThe enhancement also extends her vision."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/shi.webp"
   },
   {
     "id": "shouyue",
@@ -2671,25 +2693,25 @@
       {
         "name": "Accuracy",
         "type": "Passive",
-        "description": "Builds armor penetration and stronger shots out of combat."
+        "description": "When out of combat, gains marks that increase his Physical Pierce and Basic Attack damage. Hitting enemy heroes with Basic Attacks or skills will consume marks. When his Attack Speed reaches certain thresholds, he gains marks faster."
       },
       {
         "name": "The Tranquil Eye",
         "type": "Skill 1",
-        "description": "Deploys a scouting device and gains mobility near devices or terrain."
+        "description": "Places a device that grants vision.\nPassive: When out of combat and near natural terrain or a scouting device, he disguises himself, gaining Movement Speed and Attack Speed."
       },
       {
         "name": "Wild Wind",
         "type": "Skill 2",
-        "description": "Aims a long-range shot that slows on impact."
+        "description": "Snipes in the target direction, damaging and slowing targets. This skill will be enhanced when his Attack Speed reaches certain thresholds."
       },
       {
         "name": "Getaway",
         "type": "Ultimate",
-        "description": "Fires a slowing shot while leaping backward and passively increases firing range."
+        "description": "Leaps backward and fires in the target direction, dealing damage and slowing the target hit while gaining increased Movement Speed. Bullets stocked are shared with Skill 2.\nPassive: Increases Basic Attack range."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/shouyue.webp"
   },
   {
     "id": "sima-yi",
@@ -2699,25 +2721,25 @@
       {
         "name": "Quiet Whispers",
         "type": "Passive",
-        "description": "Casting empowers his scythe and accelerates movement."
+        "description": "Gains vision of casters within range. Using this skill will enhance his Basic Attack and deal damage.\n\nThe detection radius is 2,000 units. Each cast summons his scythe, raises Movement Speed and empowers attacks with magical damage. The first one moves him behind his victim and strikes harder."
       },
       {
         "name": "Shadow Stings",
         "type": "Skill 1",
-        "description": "Sends out an untargetable spirit and brings his body to its position."
+        "description": "Summons an untargetable spirit to increase Movement Speed, gaining crowd control immunity and dealing damage after passing through an enemy. When the spirit expires, or when he attacks or casts another skill, his body moves to the spirit."
       },
       {
         "name": "Barren Lands",
         "type": "Skill 2",
-        "description": "Silences nearby enemies and restores energy if he remains in the zone."
+        "description": "Sima Yi silences nearby enemies and deals magical damage. His passive converts a portion of incoming magical damage into healing. Remaining inside the area until the delay ends restores Energy."
       },
       {
         "name": "Death Descends",
         "type": "Ultimate",
-        "description": "Flies to a distant point after a delay and strikes at the destination."
+        "description": "Releases a shockwave over the target area, dealing damage to enemies upon landing. He flies after a brief delay. Enemies along the route take less damage than those at the destination."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/sima-yi.webp"
   },
   {
     "id": "sun-bin",
@@ -2727,25 +2749,25 @@
       {
         "name": "Hourglass of Time",
         "type": "Passive",
-        "description": "Casting grants a brief burst of speed."
+        "description": "Gains a Movement Speed bonus after using skills."
       },
       {
         "name": "Time Bomb",
         "type": "Skill 1",
-        "description": "Sticks a timed explosive to the first target struck."
+        "description": "Fires a bomb in the target direction, which deals damage and attaches itself to the hit enemy. After a brief delay, inflicts area damage and slow."
       },
       {
         "name": "Time Flux",
         "type": "Skill 2",
-        "description": "Speeds up allies and later restores part of the damage they suffered."
+        "description": "Increases his and nearby teammates' Movement Speed. When the effect ends, he restores Health equal to 25% of the damage taken during the effect's duration.\nPassive: Gains Cooldown Reduction."
       },
       {
         "name": "Time Lapse",
         "type": "Ultimate",
-        "description": "Throws a bomb that silences and slows enemies in its blast."
+        "description": "Throws a bomb in the target direction, inflicting area damage, slow, and silence upon coming in contact with an enemy or reaching its max range. After a brief delay, the bomb deals area damage again."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/sun-bin.webp"
   },
   {
     "id": "sun-ce",
@@ -2755,25 +2777,25 @@
       {
         "name": "Raging Tide",
         "type": "Passive",
-        "description": "Periodically empowers a strike to heal while dealing bonus damage."
+        "description": "The next Basic Attack periodically deals extra damage and restores Health. Gains 1 stack every time a skill deals damage, or every time he takes physical or true damage, for up to 10 stacks. Each stack increases Physical Defense."
       },
       {
         "name": "Wave Render",
         "type": "Skill 1",
-        "description": "Surges forward and triggers another impact at the destination."
+        "description": "Dashes in the target direction, dealing damage to enemies in his path and at the end of his dash. After a short delay, launches enemies and deals further damage."
       },
       {
         "name": "Typhoon",
         "type": "Skill 2",
-        "description": "Advances with up to three slowing sweeps."
+        "description": "Strides forward and sweeps enemies in front, dealing damage and slowing them. Can sweep an extra 2 times before the skill goes into cooldown."
       },
       {
         "name": "Set Sail!",
         "type": "Ultimate",
-        "description": "Pilots a ship into enemies and can jump off before it collides."
+        "description": "Pilots a boat forward and becomes immune to crowd control. The boat can also carry 1 teammate.\nWhen it hits obstacles or certain enemies, it explodes and launches enemies, dealing damage.\nIf he bails out early, the boat will coast for a distance."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/sun-ce.webp"
   },
   {
     "id": "ukyo-tachibana",
@@ -2783,25 +2805,25 @@
       {
         "name": "CONCEALED SABRE HAZY BLADE",
         "type": "Passive",
-        "description": "Periodically gains a longer reaching strike with healing."
+        "description": "Every 4–5s, Ukyo Tachibana gains one enhanced Basic Attack that has increased range, restores Health, deals extra damage, and slows enemies. Dealing skill damage shortens the enhanced Basic Attack's cooldown."
       },
       {
         "name": "CONCEALED SABRE SWALLOW SWIPE",
         "type": "Skill 1",
-        "description": "Leaps backward while cutting foes inside his domain."
+        "description": "Ukyo Tachibana creates a domain around himself, then leaps backward, dealing damage to enemies in his path. This skill can be used again after 2s, or immediately if it hits a target.\nIf he returns to the starting point of phase 1 after using phase 2, phase 2 is enhanced."
       },
       {
         "name": "CONCEALED SABRE HEAVENLY HACK",
         "type": "Skill 2",
-        "description": "Slashes ahead and stuns targets at the far edge."
+        "description": "Slashes in the target direction, dealing damage to enemies within range.\nEnemies at the edge of the skill's range will be stunned."
       },
       {
         "name": "CONCEALED SABRE SNOWFALL SLASH",
         "type": "Ultimate",
-        "description": "Delivers four consecutive cuts that restore health on hit."
+        "description": "Slashes 4 times in the target direction, dealing damage to enemies within range.\nRecovers Health each time damage is dealt."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/ukyo-tachibana.webp"
   },
   {
     "id": "umbrosa",
@@ -2811,25 +2833,25 @@
       {
         "name": "Whirling Featherblades",
         "type": "Passive",
-        "description": "Ranged attacks throw a returning blade that can be struck again."
+        "description": "When attacking at a distance, Basic Attacks throw a blade that returns to her. She can hit the blade as it returns to bounce it back at the enemy, dealing increased damage with each rebound.\nWhen attacking nearby targets, she enters melee mode and attacks faster.\nBasic Attacks mark targets. Marked enemies take extra damage from Skill 2."
       },
       {
         "name": "Feverish Dance",
         "type": "Skill 1",
-        "description": "Sweeps around herself to slow enemies and enter a frenzy."
+        "description": "Fires Featherblades at nearby enemies, dealing damage and applying marks. Then enters Frenzied state, gaining a major boost to Movement Speed and Attack Speed. The initial sweep also slows nearby targets."
       },
       {
         "name": "Feathered Tempest",
         "type": "Skill 2",
-        "description": "Dashes through enemies, pushing them back before throwing healing blades."
+        "description": "Dashes forward, damaging and knocking back enemies. Also triggers Featherblade marks and spreads them to nearby enemies.\nThen, throws rebounding flying blades at enemies in front, dealing damage and recovering Health. Each hit consumes 1 mark to deal extra damage."
       },
       {
         "name": "Final Frenzy",
         "type": "Ultimate",
-        "description": "Gains speed and temporary health that sustains her Indomitable state."
+        "description": "Damages nearby enemies and gains Movement Speed. Also enters the Indomitable state for 4s, gaining temporary Health.\nIf she is defeated while this skill is not on cooldown, she resurrects after a short delay, damaging nearby enemies. The skill will then enter cooldown.\nThe Indomitable state ends immediately if she loses all of her temporary Health. Each upgrade strengthens Skill 2 and melee Basic Attacks."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/umbrosa.webp"
   },
   {
     "id": "wang-wei",
@@ -2839,25 +2861,25 @@
       {
         "name": "Shifting Mists",
         "type": "Passive",
-        "description": "Periodically stores marks and dodges damage once five accumulate."
+        "description": "Gains 1 mark every 5–4s, dodging damage after reaching 5 stacks."
       },
       {
         "name": "Misty Mountain",
         "type": "Skill 1",
-        "description": "Raises a mountain of mist that repeatedly hits nearby enemies."
+        "description": "Conjures a Misty Mountain at the target location, dealing magical damage over time and slowing enemies. The mountain detonates for reduced damage. Standing inside it speeds up mark generation."
       },
       {
         "name": "Endless River",
         "type": "Skill 2",
-        "description": "Directs a river forward to sweep foes backward."
+        "description": "Releases a river that flows in the target direction, dealing magical damage and knocking back enemies.\n\nA hit can send up to two streams after nearby enemies. These slow their targets and inflict half damage. On meeting Misty Mountain, the river circles it once and pulls enemies inward."
       },
       {
         "name": "One With All",
         "type": "Ultimate",
-        "description": "Steers a damaging hairpin through opponents and appears at its destination."
+        "description": "Unleashes a mist hairpin that deals magical damage to enemies in its path. He then moves to its location, dealing magical damage over time to a random enemy in range.\n\nWang Wei guides the hairpin for up to 9 seconds. Mist Rider replaces Skill 1 to accelerate it. Churning Mists replaces Skill 2 to slow it for tighter turns. Heroes and towers cannot target the pin, but Wang Wei remains vulnerable at his starting point. Recasting ends control early, as does his death. When he arrives, he damages nearby enemies and enters Misty Mountain until the effect ends. Repeated hits deal reduced damage."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/wang-wei.webp"
   },
   {
     "id": "wang-zhaojun",
@@ -2867,25 +2889,25 @@
       {
         "name": "Frozen Heart",
         "type": "Passive",
-        "description": "Leaving combat grants an icy shield that chills attackers."
+        "description": "Upon leaving combat, gains a shield that chills the attacker when taking damage.\nWhen the shield disappears, deals damage to nearby enemies.\nEvery third Basic Attack is enhanced, inflicting extra damage and chill effects. Chill lowers both attack and movement speeds. The penalties fade gradually."
       },
       {
         "name": "Shattered Ice",
         "type": "Skill 1",
-        "description": "Reveals an area and slows enemies with an ice burst."
+        "description": "Damages and slows enemies in the target area while gaining vision of them."
       },
       {
         "name": "Frigid Prison",
         "type": "Skill 2",
-        "description": "Freezes enemies after a delay, setting them up for extra damage."
+        "description": "After a short delay, freezes enemies in the target area and slows them. Attacking frozen targets will deal extra damage."
       },
       {
         "name": "Winter is Here",
         "type": "Ultimate",
-        "description": "Blankets an area in a sustained slowing snowstorm."
+        "description": "Summons a snowstorm in the target location, constantly dealing damage and slowing enemies."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/wang-zhaojun.webp"
   },
   {
     "id": "wukong",
@@ -2895,25 +2917,25 @@
       {
         "name": "The Great Sage",
         "type": "Passive",
-        "description": "Skills prime a lunging strike. Critical hits are more frequent but less powerful."
+        "description": "Enhances the next Basic Attack after using a skill, allowing him to chase enemies and deal damage.\nTap Recall again after using it to ride a Nimbus Cloud back to the Base. Flight can be interrupted.\nBase Critical Rate is 20% and Critical Damage is 150%."
       },
       {
         "name": "Protective Shroud",
         "type": "Skill 1",
-        "description": "Accelerates and blocks a spell, earning a shield and brief immunity on success."
+        "description": "Gains a Movement Speed boost and blocks the next skill to hit him. He gains a shield after a successful block. Blocking successfully also briefly protects him from damage and skill effects."
       },
       {
         "name": "Furious Advance",
         "type": "Skill 2",
-        "description": "Dashes and can spring off an enemy to travel farther."
+        "description": "Dashes in the target direction. If he dashes into an enemy, he'll dash again and gain Movement Speed. The dash deals damage to enemies in his path, and grievous damage to minions and monsters at low Health."
       },
       {
         "name": "Golden Cudgel",
         "type": "Ultimate",
-        "description": "Slams the staff down to launch nearby enemies and apply three marks."
+        "description": "Damages and launches nearby enemies and places marks on enemies hit. Basic Attack hits consume the marks to deal extra damage. Each enemy receives three marks. Each Basic Attack removes one."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/wukong.webp"
   },
   {
     "id": "wuyan",
@@ -2923,25 +2945,25 @@
       {
         "name": "Petrifying Strike",
         "type": "Passive",
-        "description": "Attacks and skills can turn heroes to stone. A shield refreshes periodically."
+        "description": "Skills and Basic Attacks have a chance to petrify enemy heroes.\nPassive: Periodically gains a shield."
       },
       {
         "name": "Storm and Stress",
         "type": "Skill 1",
-        "description": "Dashes into position and primes a slowing hammer strike."
+        "description": "Dashes to the target location and enhances the next Basic Attack to inflict extra damage and slow."
       },
       {
         "name": "Shock and Awe",
         "type": "Skill 2",
-        "description": "Smashes the ground to damage enemies in the impact zone."
+        "description": "Deals damage to enemies in range."
       },
       {
         "name": "Hurricane Hammer",
         "type": "Ultimate",
-        "description": "Whirls her hammer for repeated hits around herself."
+        "description": "Spins her hammer for a period of time, continuously dealing damage to nearby enemies.\nWhile the skill is active, gains a Movement Speed boost and shield."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/wuyan.webp"
   },
   {
     "id": "xiang-yu",
@@ -2951,25 +2973,25 @@
       {
         "name": "Resolute Will",
         "type": "Passive",
-        "description": "Gains protection at low health and empowered strikes after casting."
+        "description": "When his Health drops to a certain level, he gains damage reduction.\nSkill uses grant enhanced Basic Attacks."
       },
       {
         "name": "Righteous Fervor",
         "type": "Skill 1",
-        "description": "Charges through enemies and launches them at the end."
+        "description": "Dashes forward and knocks back the enemy. At the end of the dash, launches the enemy, deals damage, and gains an enhanced Basic Attack."
       },
       {
         "name": "No Retreat",
         "type": "Skill 2",
-        "description": "Weakens nearby targets by slowing them and cutting their damage output."
+        "description": "Slows nearby enemies and reduces their damage output while dealing damage. Gains an enhanced Basic Attack and increased Movement Speed."
       },
       {
         "name": "Hegemon's Slash",
         "type": "Ultimate",
-        "description": "Resists control and cannot die during a powerful directional slash."
+        "description": "Gains crowd control immunity and Undying while using. Deals damage to enemies in the target direction, and deals extra damage to and stuns nearby enemies.\nThe lower his Health, the higher the damage."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/xiang-yu.webp"
   },
   {
     "id": "xiao-qiao",
@@ -2979,25 +3001,25 @@
       {
         "name": "Encouraging Thoughts",
         "type": "Passive",
-        "description": "Spell hits increase movement speed."
+        "description": "Hitting enemies with skills enhances herself, increasing her Movement Speed."
       },
       {
         "name": "Blossoming Fan",
         "type": "Skill 1",
-        "description": "Throws a fan that can strike twice on its round trip."
+        "description": "Throws fan in the target direction, which returns to her upon reaching max range, damaging enemies in its path both ways."
       },
       {
         "name": "Honeysweet Breeze",
         "type": "Skill 2",
-        "description": "Summons a gust to toss enemies into the air."
+        "description": "Deals damage to enemies in the target area and launches them."
       },
       {
         "name": "Meteor Storm",
         "type": "Ultimate",
-        "description": "Rains meteors around Xiao Qiao, prioritizing enemy heroes."
+        "description": "Summons meteors, dealing damage to nearby enemies in range.\n\nEach enemy can be struck by up to four meteors. Repeat hits on that enemy inflict reduced damage. Meteors prefer heroes, and her passive stays active throughout the shower."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/xiao-qiao.webp"
   },
   {
     "id": "xuance",
@@ -3007,25 +3029,25 @@
       {
         "name": "Crazed Prelude",
         "type": "Passive",
-        "description": "Long-range hits slow enemies and accelerate Xuance while dealing extra damage."
+        "description": "Deals extra damage to enemies at long range and slows them, while gaining a Movement Speed boost."
       },
       {
         "name": "Flailing Sickles",
         "type": "Skill 1",
-        "description": "Dashes and pulls the hooked enemy along."
+        "description": "Dashes in the target direction, pulling enemies marked by his sickle a certain distance. Also enhances his next Basic Attack."
       },
       {
         "name": "Nightmare Hooks",
         "type": "Skill 2",
-        "description": "Winds up while moving faster and throws a sickle to immobilize a target."
+        "description": "Charges up and gains Movement Speed. After charging, he throws the sickle to immobilize enemies and deal damage, marking the first enemy hit. Using the skill again will pull back and damage the marked enemy."
       },
       {
         "name": "Crimson Blur",
         "type": "Ultimate",
-        "description": "Dashes behind the hooked foe or closes the gap from farther away."
+        "description": "Dashes behind a target marked by his sickle, dealing damage. Beyond a certain range, he moves toward the target instead.\nIf he has not marked a target, the hook latches onto one, dealing damage. Takes 50% less damage during the dash.\nPassive: Kills and assists grant Movement Speed and Attack Speed, up to 3 stacks."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/xuance.webp"
   },
   {
     "id": "yang-jian",
@@ -3035,25 +3057,25 @@
       {
         "name": "Mind Games",
         "type": "Passive",
-        "description": "Landing hits builds resistance until control immunity activates."
+        "description": "Yang Jian's Basic Attack and skills can stack Resistance. After attaining max stacks, he gains crowd control immunity. If Yang Jian enters battle with a hero, he will enter the Heaven-Earth Form."
       },
       {
         "name": "Unleash the Hound",
         "type": "Skill 1",
-        "description": "Sends a hound to mark the first opponent, enabling a pursuit."
+        "description": "Commands Heaven Hound to pounce in the target direction, marking the first enemy hit and damaging them. Upon using the skill again, he charges to the target and deals damage."
       },
       {
         "name": "Vain Disillusionment",
         "type": "Skill 2",
-        "description": "Sweeps ahead to slow or stun and empower his next strike."
+        "description": "Deals damage to enemies in front, stunning and slowing them. If he hits an enemy, he gains an enhanced Basic Attack that deals extra damage."
       },
       {
         "name": "Sight of Origin",
         "type": "Ultimate",
-        "description": "Fires successive beams that heal him as they hit."
+        "description": "Unleashes beams of light that deal damage and restore his Health."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/yang-jian.webp"
   },
   {
     "id": "yango",
@@ -3063,30 +3085,30 @@
       {
         "name": "Occult Arts - Manipulation",
         "type": "Passive",
-        "description": "Attacks may restore health and collect shards toward a disguise."
+        "description": "Gain Hero Shards and recover Health when attacking. Collect 50 Hero Shards to summon the corresponding hero.\n\nUp to 150 shards can be stored, including shards gained periodically. A transformed puppet copies the hero’s active skills. It initially inflicts half damage and takes double damage. Physical Attack and Health improve its damage and durability."
       },
       {
         "name": "Occult Arts - Umbra",
         "type": "Skill 1",
-        "description": "Throws the puppet to launch foes. Return recalls it through enemies."
+        "description": "Throws the puppet, dealing damage and launching enemies in the path, then begins controlling the puppet.\n\nPuppet — Occult Arts - Return: The puppet flies back to Yango, damaging and throwing enemies upward on the way. Retrieval can cleanse control and grant a shield and extra speed."
       },
       {
         "name": "Occult Arts - Zhi Chu Luan",
         "type": "Skill 2",
-        "description": "Fans out paper birds. Substitution exchanges positions with the puppet."
+        "description": "Tosses paper birds, which deal damage to enemies in their path.\n\nPuppet — Occult Arts - Substitution: Yango and the puppet trade places, damaging enemies between them. When movement is restricted, this draws Yango in and returns control to him."
       },
       {
         "name": "Occult Arts - Shadow Crucifixion",
         "type": "Skill 3",
-        "description": "Cuts with multiple strings. Binding slows enemies before stunning them."
+        "description": "Releases several strings, dealing damage to targets hit. Repeated hits additionally inflict slow.\n\nPuppet — Occult Arts - Binding: The initial pulse hurts and slows nearby enemies. The second stage locks the puppet in place as it repeatedly damages and stuns enemies until interrupted or finished."
       },
       {
         "name": "Occult Arts - Dispersal",
         "type": "Ultimate",
-        "description": "Vanishes to cleanse control and reposition. Breakout moves the puppet and pulls Yango along."
+        "description": "Vanishes, cleansing all crowd control effects, then reappears in the target location after a brief delay.\n\nSuppression and the stun caused by losing the puppet cannot be cleansed this way.\nPuppet — Occult Arts - Breakout: The puppet rushes forward, pulling Yango along and damaging enemies on its route. If movement is restricted, they swap places and Yango resumes control."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/yango.webp"
   },
   {
     "id": "yao",
@@ -3096,25 +3118,25 @@
       {
         "name": "Gift of the Stars",
         "type": "Passive",
-        "description": "Casting builds Star Power for an upgraded technique and a lunging attack."
+        "description": "Recovers Health when landing skill hits. Using any 3 skills enhances his next skill, and using the enhanced skill will enhance his next Basic Attack.\n\nThe empowered attack carries Yao to his target and deals physical damage."
       },
       {
         "name": "Starlight Slice",
         "type": "Skill 1",
-        "description": "Slashes nearby targets. A successful double hit boosts attack speed."
+        "description": "Deals damage to nearby enemies.\n\nBrilliance Star Power repeats the strike. Landing both increases Attack Speed."
       },
       {
         "name": "Star Rush",
         "type": "Skill 2",
-        "description": "Dashes through enemies to slow them. The enhanced repeat can launch them."
+        "description": "Moves quickly, dealing damage and slowing enemies in his path.\n\nBrilliance Star Power repeats the movement. Enemies hit twice are knocked airborne."
       },
       {
         "name": "Return to Dust",
         "type": "Ultimate",
-        "description": "Rewinds two seconds of movement, clearing delayed damage and striking along the return path."
+        "description": "Returns to his location 2s ago, removes Star Reduction, and deals damage to enemies in his path.\nPassive: Some of his damage taken is converted into Star Reduction after a short delay.\n\nBrilliance Star Power echoes his return. Enemies struck twice are slowed."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/yao.webp"
   },
   {
     "id": "yaria",
@@ -3124,25 +3146,25 @@
       {
         "name": "Deer Spirit",
         "type": "Passive",
-        "description": "Most control effects trigger a protected deer transformation."
+        "description": "When inflicted with crowd control effects (excluding suppression), gains immunity to all effects.\n\nDeer Spirit lasts 4 seconds and has its own recovery interval. Yaria refreshes her regular skills, gains deer abilities and slows enemies nearby. She cannot be targeted or use Basic Attacks during this time."
       },
       {
         "name": "Wandering Beam",
         "type": "Skill 1",
-        "description": "Tracks a foe with a spirit beam. Deer form uses this slot to transform back."
+        "description": "Releases a soul in the target direction, which tracks nearby enemies after reaching its max range.\nThe soul launches and deals damage to enemies hit.\nIn deer spirit form, using this skill will restore her to Human Form.\n\nAttachment lets the soul search farther for enemies."
       },
       {
         "name": "Accelerating Blitz",
         "type": "Skill 2",
-        "description": "Automatically strikes nearby opponents or leaps forward as a deer."
+        "description": "Deals continuous damage to nearby enemies.\nAttached: Increased range.\n\nDeer Spirit: Yaria leaps in the chosen direction."
       },
       {
         "name": "Verdant Protector",
         "type": "Ultimate",
-        "description": "Attaches to protect an ally with a shield. In deer form expands the slowing aura."
+        "description": "Attaches herself to a teammate, providing a true damage shield and enhancing her own skill effects.\nAttached: When the shield is exhausted, the attachment ends and the skill goes on cooldown. Actively detaching reduces the cooldown.\n\nDeer Spirit: This widens the area in which she slows enemies."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/yaria.webp"
   },
   {
     "id": "ying",
@@ -3152,25 +3174,25 @@
       {
         "name": "Spear Will - Sweeping Fire",
         "type": "Passive",
-        "description": "Each skill adds a spear mark. The number stored determines the empowered attack."
+        "description": "Gains an enhanced Basic Attack after using skills. Using the enhanced Basic Attack reduces the cooldowns of Skill 1 and Skill 2.\n\nShe can store up to three marks. One mark triggers Stalwart - Peacemaker, damaging nearby enemies and shielding Ying. Two trigger Zealous - Devastation, a sequence of three hits that restores Health. Three trigger Zenith - Wildfire, granting extra speed and damage reduction while she crosses terrain before striking."
       },
       {
         "name": "Moonslash",
         "type": "Skill 1",
-        "description": "Launches foes with a spear arc. One mark enables a shielded spinning strike."
+        "description": "Launches and deals damage to enemies."
       },
       {
         "name": "Cloudchaser",
         "type": "Skill 2",
-        "description": "Rushes into a sweep. Two marks enable three healing strikes."
+        "description": "Gains Movement Speed while charging, then dashes forward, dealing damage and slowing enemies."
       },
       {
         "name": "Starburn",
         "type": "Ultimate",
-        "description": "Charges out and back to launch enemies. Three marks unlock a terrain-crossing finisher."
+        "description": "Dashes in the target direction, then returns to her original location, launching and dealing damage to enemies in her path. She gains crowd control immunity and damage reduction while dashing.\nSecond Phase: Deals damage over time in the target location.\nWhile Starburn is active, the second phase of the skill sweeps her surroundings, interrupting subsequent dashes, dealing area damage, and leaving a ring of fire behind for 0.2s."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/ying.webp"
   },
   {
     "id": "yixing",
@@ -3180,25 +3202,25 @@
       {
         "name": "Maintaining Initiative",
         "type": "Passive",
-        "description": "Attacks inflict magic damage and repeated skill hits generate stones."
+        "description": "Basic Attacks deal magical damage. For every 4 skill hits on the same enemy, generates a Weiqi stone that deals magical damage and adds to the total number of Weiqi stones. Upon taking fatal damage, gains brief immunity to all damage and increased Movement Speed."
       },
       {
         "name": "Sliding Stones",
         "type": "Skill 1",
-        "description": "Places stones that strike and slow enemies as they move into a formation."
+        "description": "Places a Weiqi stone at the target location, gaining vision and damaging enemies.\nWeiqi stones will be pulled into Skill 2's Weiqi formation, damaging and slowing enemies in their path."
       },
       {
         "name": "Taking Liberties",
         "type": "Skill 2",
-        "description": "Creates a formation that draws opponents inward."
+        "description": "Deals damage to the target area and creates a Weiqi formation. The formation pulls enemies toward its center, damaging them in the process."
       },
       {
         "name": "The World is My Board",
         "type": "Ultimate",
-        "description": "Traps foes on a game board that launches, marks and reveals them."
+        "description": "Draws a Weiqi board that launches enemies and places marks on them while exposing their location. Enemies caught within the Weiqi board are bound and will be unable to leave. Gains Movement Speed while forming the board."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/yixing.webp"
   },
   {
     "id": "yuhuan",
@@ -3208,30 +3230,30 @@
       {
         "name": "Poignant Melodies",
         "type": "Passive",
-        "description": "Each cast either damages nearby enemies or heals allies depending on melody."
+        "description": "Changes the melody to produce different skill effects.\nWar: Skills deal damage to nearby enemies.\nPeace: Skills heal nearby allies."
       },
       {
         "name": "Tragic Beauty",
         "type": "Skill 1",
-        "description": "Slows nearby foes and strengthens the next shot."
+        "description": "Damages and slows nearby targets. Her next Basic Attack will deal more damage."
       },
       {
         "name": "Mournful Tempo",
         "type": "Skill 2",
-        "description": "Speeds up before stunning enemies within the designated ring."
+        "description": "Gains Movement Speed, and after a brief delay, inflicts damage and stun on enemies in the target area."
       },
       {
         "name": "Unending Sorrow",
         "type": "Skill 3",
-        "description": "Plays a powerful area performance that heals allies and hurts enemies."
+        "description": "Becomes untargetable, and after a brief delay, she heals teammates within range and deals damage to enemies.\n\nPeace provides additional healing for Yuhuan and her allies. Casting clears crowd control."
       },
       {
         "name": "Melody of Peace",
         "type": "Ultimate",
-        "description": "Switches between War for extra damage and Peace for healing."
+        "description": "Changes the melody to Peace, in which skills restore Health to nearby allies.\n\nCasting again switches back to War, causing skills to deal additional magical damage to nearby enemies."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/yuhuan.webp"
   },
   {
     "id": "zhang-fei",
@@ -3241,25 +3263,25 @@
       {
         "name": "Dark Potential",
         "type": "Passive",
-        "description": "Human attacks build Madness. Transformed skills slow nearby foes."
+        "description": "Human Form: Basic Attack and skill hits grant Madness.\nFerali Form: Using the skill reduces the Movement Speed of enemies within range."
       },
       {
         "name": "Forbidden Domain",
         "type": "Skill 1",
-        "description": "Sweeps enemies away in human form or strikes the surrounding area when transformed."
+        "description": "Deals damage to enemies within range.\nKnocks back enemy heroes.\n\nFerali Form: He hits enemies in front of him and knocks them airborne."
       },
       {
         "name": "Leaping Savior",
         "type": "Skill 2",
-        "description": "Leaps to shield allies and build Madness or launches opponents in Ferali form."
+        "description": "Leaps to the target location, granting shields to nearby teammates.\nGains Madness for each shield granted.\n\nFerali Form: The leap damages enemies around the landing point and throws them upward."
       },
       {
         "name": "Unbridled Outburst",
         "type": "Ultimate",
-        "description": "Transforms with a roar that shields him, repels and stuns enemies and creates a speed zone."
+        "description": "Roars and transforms. After a short period of invincibility and immunity to crowd control, gains a shield.\nThe roar creates a wind that damages, knocks back, and stuns enemies.\nGains Movement Speed while in the wind zone."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/zhang-fei.webp"
   },
   {
     "id": "zhou-yu",
@@ -3269,25 +3291,25 @@
       {
         "name": "Blaze",
         "type": "Passive",
-        "description": "Four marks ignite enemy units or structures."
+        "description": "Damage from Basic Attacks and skills apply marks to enemy units and structures. At 4 stacks, targets are slowed and suffer damage over time."
       },
       {
         "name": "Wildfire",
         "type": "Skill 1",
-        "description": "Pushes enemies with wind and spreads existing flames."
+        "description": "Invokes a wind domain in the target direction, slowing and knocking back enemies in range.\nNearby teammates gain Movement Speed, and his nearby fires will spread in the direction of the wind."
       },
       {
         "name": "Scorching Bolt",
         "type": "Skill 2",
-        "description": "Ignites a patch of ground to burn enemies over time."
+        "description": "Creates a fire domain at the target location that deals burning damage to enemies within it.\nUp to 6 fire domains can exist at a time.\nRecovers Health over time while in a fire domain.\nCan stock up to 3 charges of this skill."
       },
       {
         "name": "Flames of War",
         "type": "Ultimate",
-        "description": "Sends fire forward and triggers extra damage and stuns in burning zones."
+        "description": "Deals damage to enemies in range.\nIf there's a fire domain in range, any enemies within it will be stunned and take extra damage."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/zhou-yu.webp"
   },
   {
     "id": "zhuangzi",
@@ -3297,25 +3319,25 @@
       {
         "name": "Nature's Will",
         "type": "Passive",
-        "description": "Periodically shakes off control, moves faster and takes less damage."
+        "description": "Periodically removes crowd control effects and increases Movement Speed and damage reduction."
       },
       {
         "name": "Kaleidoscope",
         "type": "Skill 1",
-        "description": "Activates his passive and releases butterflies that slow enemies ahead."
+        "description": "Triggers Nature's Will, releasing dream butterflies in a cone-shaped area, inflicting damage and slowing enemies in range."
       },
       {
         "name": "Sleep Starts",
         "type": "Skill 2",
-        "description": "Pulses damage nearby and speeds up allies, gaining stacks through hits."
+        "description": "Damages enemies within range and increases teammates' Movement Speed.\nGains a stack each time damage is dealt, up to 5 stacks. Each stack increases skill damage.\nPassive: Periodically uses Sleep Starts."
       },
       {
         "name": "Butterfly Effect",
         "type": "Ultimate",
-        "description": "Frees nearby allies from control and shields them."
+        "description": "Removes crowd control effects from teammates within range and provides a shield."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/zhuangzi.webp"
   },
   {
     "id": "zilong",
@@ -3325,25 +3347,25 @@
       {
         "name": "Dragon's Roar",
         "type": "Passive",
-        "description": "Losing health strengthens basic skills and reduces incoming damage."
+        "description": "As his Health declines, he gains more damage reduction and his basic skills are enhanced."
       },
       {
         "name": "Thunderbreaker",
         "type": "Skill 1",
-        "description": "Charges forward to prepare a stronger strike."
+        "description": "Charges forward, dealing damage and enhancing his next Basic Attack. Stocks an extra use of Thunderbreaker each time there is a change in his Passive slots."
       },
       {
         "name": "Stormpiercer",
         "type": "Skill 2",
-        "description": "Thrusts repeatedly, gaining additional effects as health falls."
+        "description": "Jabs repeatedly in the target direction, dealing damage. Recovers Health on hit. Between 33% and 66% Health, every thrust also deals magical damage."
       },
       {
         "name": "Skysplitter",
         "type": "Ultimate",
-        "description": "Jumps into combat and launches enemies near the center of his landing."
+        "description": "Leaps to the target area to deal damage, launching enemies in the center.\n50% of the cooldown is returned if no heroes are hit."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/zilong.webp"
   },
   {
     "id": "ziya",
@@ -3353,25 +3375,25 @@
       {
         "name": "Sanctification",
         "type": "Passive",
-        "description": "Can bless an ally to raise their level limit and share experience benefits."
+        "description": "After hitting a target, gains EXP if it is defeated within 4s.\nUpon reaching level , gains Sanctify and increases his level cap to .\nSanctify: Increases a teammate's level cap, with a chance to earn EXP. When playing as support, grants additional Sanctification effects."
       },
       {
         "name": "Divine Seal",
         "type": "Skill 1",
-        "description": "Seals enemies to slow them and lower both defenses."
+        "description": "Seals enemies within range, dealing magical damage while reducing their Movement Speed, Physical and Magical Defense for 3.5s. If the skill hits any enemy, he gains a Movement Speed boost."
       },
       {
         "name": "Divine Punishment",
         "type": "Skill 2",
-        "description": "Creates a delayed three-hit spell circle that launches foes."
+        "description": "Conjures a magic circle that deals 3 strikes of damage to enemies in the target area. After a short delay, the magic circle explodes, dealing extra magical damage and launching enemies for 0.8s."
       },
       {
         "name": "Universal Law",
         "type": "Ultimate",
-        "description": "Charges three shockwaves. At level fifteen he can move while charging."
+        "description": "Unleashes 3 shockwaves that deal magical damage.\nAt level 15, the Ultimate's charging speed increases by 10%, and Ziya can move while charging."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/ziya.webp"
   },
   {
     "id": "augran",
@@ -3427,6 +3449,6 @@
         "description": "Jumps to the target, dealing damage. If the target is defeated within a certain time, the skill's cooldown will be reset."
       }
     ],
-    "imagePath": ""
+    "imagePath": "encyclopedia/images/butterfly.webp"
   }
 ]
