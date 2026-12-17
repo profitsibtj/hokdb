@@ -3,7 +3,7 @@ import { phaseEditor, bindPhaseEditor, readPhaseEditor, participantFields, syncP
 import { renderEncyclopedia } from "./encyclopedia.js";
 import { importGameSheet } from "./match-sheet.js";
 import { drawBracket, buildPlayoffBracket, formatPlayoffStage, hasBracketSide } from "./playoff-bracket.js";
-import { buildTeamHistory, linkParticipant } from "./team-history.js";
+import { buildTeamHistory, linkParticipant, suggestAbbreviation } from "./team-history.js";
 import { collectHeroStats } from "./hero-stats.js";
 import { collectMilestones, milestones } from "./milestones.js";
 
@@ -1552,17 +1552,21 @@ function usesParticipant(match, participant, config) {
 }
 
 function linkedTeamField(league, participant) {
+  const history = participant?.history;
   const options = [...teamHistory.groups.values()]
-    .filter(group => group.members.some(m => m.league !== league)
-      && !group.members.some(m => m.league === league && m.participant !== participant))
+    .filter(group => group.id === history?.id ? !history.separate
+      : !group.members.some(m => m.league === league))
     .sort((a, b) => a.label.localeCompare(b.label))
     .map(group => {
-      const current = group.id === participant?.history?.id;
+      const current = group.id === history?.id;
       const { team, league: season, participant: primary } = group.primary;
-      const label = primary === participant ? "Primary · " + group.aliases : `${team} (${primary.abbreviation}) · ${season}`;
+      const label = primary === participant ? "Primary · " + (group.aliases || team) : `${team} (${primary.abbreviation}) · ${season}`;
       return `<option value="${escapeHTML(group.id)}" ${current ? "selected" : ""}>${escapeHTML(label)}</option>`;
     }).join("");
-  return `<label class="linked-team-field">Linked Team<select name="linkedTeam"><option value="">None — New team</option>${options}</select></label>`;
+  return `<label class="linked-team-field">Linked Team<select name="linkedTeam">
+    <option value="">Auto — Same team name</option>
+    <option value="separate" ${history?.separate ? "selected" : ""}>Separate team</option>
+    ${options}</select></label>`;
 }
 
 function renderTournamentPage() {
@@ -1578,7 +1582,7 @@ function renderTournamentPage() {
       const group = teamHistory.find(tournament, participant.team);
       const linked = group?.members.length > 1 ? group.members.filter(m => m.participant !== participant)
         .map(m => `${m.team} (${m.league})`).join(", ") : "";
-      return `<tr><td><strong>${escapeHTML(participant.team)}</strong>${linked ? `<small class="participant-groups">Linked · ${escapeHTML(linked)}</small>` : ""}</td><td>${escapeHTML(participant.abbreviation)}</td><td>${escapeHTML(participant.route)}</td><td>${escapeHTML(entryFor(config, participant))}<small class="participant-groups">${escapeHTML([participant.region, ...Object.entries(participant.groups || {}).filter(([,g]) => g).map(([name,g]) => name + " · " + g)].filter(Boolean).join(" / "))}</small></td><td>${usedByMatch ? "Match history" : hasRoster ? "Roster registered" : "No history"}</td><td><button type="button" class="participant-edit-toggle" data-toggle-participant="${escapeHTML(participant.team)}" aria-expanded="false">Edit</button><button type="button" class="danger-button" data-remove-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}" ${cannotRemove ? `disabled title="${usedByMatch ? "This team has match history" : "Remove the team's roster first"}."` : ""}>Remove</button></td></tr><tr class="participant-edit-row" data-participant-edit-row="${escapeHTML(participant.team)}" hidden><td colspan="6"><form class="participant-edit-form" data-edit-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}"><label>Team name<input name="team" required maxlength="60" value="${escapeHTML(participant.team)}" /></label><label>ABBR<input name="abbreviation" required maxlength="10" value="${escapeHTML(participant.abbreviation)}" /></label><label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option ${participant.route === route ? "selected" : ""}>${escapeHTML(route)}</option>`).join("")}</select></label><span data-linked-team-field></span>${participantFields(config, participant, escapeHTML)}<button type="submit" class="button button-secondary">Save team</button><button type="button" class="participant-edit-cancel" data-cancel-participant="${escapeHTML(participant.team)}">Cancel</button></form></td></tr>`;
+      return `<tr><td><strong>${escapeHTML(participant.team)}</strong>${linked ? `<small class="participant-groups">Linked · ${escapeHTML(linked)}</small>` : ""}</td><td>${escapeHTML(participant.abbreviation)}</td><td>${escapeHTML(participant.route)}</td><td>${escapeHTML(entryFor(config, participant))}<small class="participant-groups">${escapeHTML([participant.region, ...Object.entries(participant.groups || {}).filter(([,g]) => g).map(([name,g]) => name + " · " + g)].filter(Boolean).join(" / "))}</small></td><td>${usedByMatch ? "Match history" : hasRoster ? "Roster registered" : "No history"}</td><td><button type="button" class="participant-edit-toggle" data-toggle-participant="${escapeHTML(participant.team)}" aria-expanded="false">Edit</button><button type="button" class="danger-button" data-remove-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}" ${cannotRemove ? `disabled title="${usedByMatch ? "This team has match history" : "Remove the team's roster first"}."` : ""}>Remove</button></td></tr><tr class="participant-edit-row" data-participant-edit-row="${escapeHTML(participant.team)}" hidden><td colspan="6"><form class="participant-edit-form" data-edit-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}"><label>Team name<input name="team" required maxlength="60" value="${escapeHTML(participant.team)}" /></label><label>ABBR<input name="abbreviation" maxlength="10" placeholder="Auto" value="${escapeHTML(participant.abbreviation)}" /></label><label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option ${participant.route === route ? "selected" : ""}>${escapeHTML(route)}</option>`).join("")}</select></label><span data-linked-team-field></span>${participantFields(config, participant, escapeHTML)}<button type="submit" class="button button-secondary">Save team</button><button type="button" class="participant-edit-cancel" data-cancel-participant="${escapeHTML(participant.team)}">Cancel</button></form></td></tr>`;
     }).join("");
     const fields = `<form class="tournament-edit-form" data-edit-tournament="${escapeHTML(tournament)}">
           <label>Tournament name<input name="name" required maxlength="80" value="${escapeHTML(tournament)}" /></label>
@@ -1589,7 +1593,7 @@ function renderTournamentPage() {
         </form>
         <form class="participant-add-form" data-add-participant="${escapeHTML(tournament)}">
           <label>Participating team<input name="team" required maxlength="60" placeholder="Team name" /></label>
-          <label>Team abbreviation<input name="abbreviation" required maxlength="10" placeholder="BTR" /></label>
+          <label>Team abbreviation<input name="abbreviation" maxlength="10" placeholder="Auto" /></label>
           <label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option>${escapeHTML(route)}</option>`).join("")}</select></label>
           ${linkedTeamField(tournament)}
           ${participantFields(config, {}, escapeHTML)}
@@ -1628,8 +1632,29 @@ function renderTournamentPage() {
   bindTournamentControls();
 }
 
+function bindTeamAbbreviation(form) {
+  const team = form.elements.namedItem("team");
+  const abbr = form.elements.namedItem("abbreviation");
+  let manual = !!abbr.defaultValue;
+  abbr.title = "Clear this field to restore the automatic abbreviation.";
+  function suggest() {
+    if (manual) return;
+    const linked = form.elements.namedItem("linkedTeam")?.value;
+    abbr.value = suggestAbbreviation(tournamentSettings, team.value, linked);
+  }
+  team.addEventListener("input", suggest);
+  form.addEventListener("change", event => {
+    if (event.target.name === "linkedTeam") suggest();
+  });
+  abbr.addEventListener("input", () => { manual = !!abbr.value.trim(); });
+  abbr.addEventListener("blur", suggest);
+  form.addEventListener("reset", () => { manual = !!abbr.defaultValue; });
+  form.addEventListener("submit", suggest);
+}
+
 function bindTournamentControls() {
   const list = pageContent.querySelector(".tournament-list");
+  list.querySelectorAll("[data-add-participant], [data-edit-participant]").forEach(bindTeamAbbreviation);
   const cards = [...list.querySelectorAll(".tournament-card")];
   function updateCards() {
     for (const card of cards) {
@@ -1798,6 +1823,10 @@ function bindTournamentControls() {
     const oldName = form.dataset.editParticipant;
     const newName = form.elements.namedItem("team").value.trim();
     const abbreviation = form.elements.namedItem("abbreviation").value.trim().toUpperCase();
+    if (!newName || !abbreviation) {
+      showToast("Enter a team name and abbreviation.");
+      return;
+    }
     const route = form.elements.namedItem("route").value;
     const config = tournamentSettings[tournament];
     const participants = config.participants;
@@ -1828,7 +1857,7 @@ function bindTournamentControls() {
       if (settings[tournament].participants.some(p => p !== current && p.team.toLowerCase() === newName.toLowerCase())) {
         throw new Error("This team already exists in the tournament.");
       }
-      linkParticipant(settings, tournament, current, selected);
+      linkParticipant(settings, tournament, current, selected, newName);
       if (newName !== oldName) await productionDatabaseAdapter.renameTeam(tournament, oldName, newName);
       Object.assign(current, placement, { team: newName, abbreviation, route });
       await persistTournamentChanges(settings);
