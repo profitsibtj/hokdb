@@ -730,6 +730,12 @@ body.dark-mode .access-lock { color: var(--dark-accent-text); background: var(--
 body.dark-mode .league-card > header { background: var(--dark-surface-active); color: var(--dark-text); box-shadow: inset 4px 0 var(--dark-accent); }
 .standings-group + .standings-group { margin-top: 12px; }
 .standings-group > h4 { margin: 0; padding: 10px 14px; color: inherit; font-size: 13px; }
+.standings-group .module-table { table-layout: fixed; min-width: 0; font-variant-numeric: tabular-nums; }
+.standings-group .module-table :is(th, td) { text-align: center; }
+.standings-group .module-table th:first-child { width: 6%; }
+.standings-group .module-table :is(th, td):nth-child(2) { text-align: left; overflow-wrap: anywhere; }
+.standings-group .module-table th:nth-child(2) { width: 34%; }
+.standings-group .module-table th:nth-last-child(-n+2) { width: 15%; }
 .player-column-filter.hero-stats-search { width: min(180px, 100%); }
 .module-table { width: 100%; min-width: 600px; border-collapse: collapse; }
 .module-table th { padding: 11px 14px; border-bottom: 1px solid #e8ede7; color: #79857c; background: #f8faf7; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-align: left; }
@@ -1030,6 +1036,20 @@ body.dark-mode .tournament-card { --event-accent: var(--dark-accent-text); --eve
 .participant-edit-form label, .roster-edit-form label { display: grid; flex: 1 1 130px; gap: 4px; color: #59665d; font-size: 10px; font-weight: 700; }
 .participant-edit-form input, .participant-edit-form select, .roster-edit-form input, .roster-edit-form select { width: 100%; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid #dfe7df; border-radius: 5px; color: #36443b; background: #fff; font-size: 11px; }
 .participant-table { min-width: 720px; }
+.participant-links { margin-top: 3px; font-size: 11px; }
+.participant-links summary { width: fit-content; cursor: pointer; font-weight: 700; }
+.participant-links summary:hover { text-decoration: underline; }
+.participant-links ul {
+  contain: inline-size;
+  max-height: 10em;
+  overflow-y: auto;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.participant-links li { padding-block: 3px; }
 .roster-add-form { padding: 8px; border-top: 1px solid #edf0ec; }
 .roster-add-form label { flex-basis: 110px; font-size: 10px; }
 .roster-add-form input, .roster-add-form select { height: 32px; font-size: 11px; }
@@ -1326,10 +1346,11 @@ body.dark-mode .game-result-loss { color: #f2bdb6; background: #472c2a; }
   .hero-stats-table :is(td,th) { padding-inline: 9px; }
   .player-sort-button { min-height: 34px; font-size: 11px; }
   .player-column-filter { height: 38px; }
-  .standings-group .module-table { min-width: 0; }
-  .standings-group .module-table :is(td, th) { padding: 9px 4px; white-space: normal; text-align: center; }
+  .standings-group .module-table :is(td, th) { padding: 9px 3px; white-space: normal; }
   .standings-group .module-table th { font-size: 10px; letter-spacing: 0; }
-  .standings-group .module-table :is(td, th):nth-child(2) { text-align: left; width: 35%; overflow-wrap: anywhere; }
+  .standings-group .module-table th:first-child { width: 8%; }
+  .standings-group .module-table th:nth-child(2) { width: 32%; }
+  .standings-group .module-table th:nth-last-child(-n+2) { width: 16.5%; }
   .standings-group .module-team-name { font-size: 12px; }
   .bracket-scroll { padding: 12px; }
   .bracket-layout { --round-width: 190px; }

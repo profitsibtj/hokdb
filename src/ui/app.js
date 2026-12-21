@@ -50,7 +50,7 @@ let leagueTeams = {};
 let tournamentSettings = {};
 let teamHistory = buildTeamHistory(tournamentSettings);
 const teamRosters = new Map();
-const qualificationRoutes = ["Open Qualifier", "Invited", "Wildcard", "Closed Qualifier", "Group Stage"];
+const qualificationRoutes = ["Open Qualifier", "Invited", "Qualified", "Wildcard", "Closed Qualifier", "Group Stage"];
 
 const lanes = ["Clash Lane", "Jungle", "Mid Lane", "Farm Lane", "Roam"];
 const playerRoles = [...lanes, "Fill"];
@@ -715,7 +715,7 @@ function renderModuleLeagueOptions(allLabel = "All leagues") {
 }
 
 function renderModuleHeading(page) {
-  const seasons = page === "heroes" || page === "awards";
+  const seasons = page === "players" || page === "heroes" || page === "awards";
   return `<section class="page-heading module-page-heading">
     <label class="select-wrap"><span class="sr-only">Filter by ${seasons ? "season" : "league"}</span><select data-module-league>${renderModuleLeagueOptions(seasons ? "All time" : "All leagues")}</select><span class="select-chevron">⌄</span></label>
   </section>`;
@@ -736,9 +736,11 @@ function collectPlayerStats(league, matches = getCompletedMatches(league), allTi
         const key = statsPlayerKey(player, match, team, allTime);
         const entry = players.get(key) || {
           name: player.player, team, tournament: match.league, lane: player.lane, games: 0, wins: 0,
+          teamLabels: new Set(),
           kills: 0, deaths: 0, assists: 0, gold: 0, damage: 0, damageTaken: 0,
           kpSum: 0, kpGames: 0, multiKills: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, mvp: 0, firstBlood: 0
         };
+        entry.teamLabels.add(getTeamAbbreviation(match.league, club));
         if (allTime && entry.team !== team) entry.team = "Multiple teams";
         entry.games += 1;
         entry.wins += Number(game.winner === match[`team${side}`]);
@@ -961,9 +963,9 @@ function renderPlayerStats(league) {
     ...[1, 2, 3, 4, 5].map((count) => ({ key: `multi${count}`, label: `${count}K`, numeric: true })),
   ];
   const matches = getStatsMatches(league);
-  const players = collectPlayerStats(league, matches).map((player) => ({
+  const players = collectPlayerStats(league, matches, league === "all").map((player) => ({
     ...player,
-    teamLabel: getTeamAbbreviation(player.tournament, player.team),
+    teamLabel: player.teamLabels.size > 1 ? "Multi" : [...player.teamLabels][0],
     kda: player.deaths ? (player.kills + player.assists) / player.deaths : Infinity,
     damageAverage: Math.round(player.damage / player.games),
     damageTakenAverage: Math.round(player.damageTaken / player.games),
@@ -1009,12 +1011,13 @@ function renderPlayerStats(league) {
     <div class="module-table-wrap"><table class="module-table player-module-table"><colgroup>${columnWidths}</colgroup><thead><tr>${columns.map((column) => `<th${columnClass(column)}>${sortHeader(column)}</th>`).join("")}</tr><tr class="player-filter-row">${filterRow}</tr></thead>
       <tbody>${players.map((player, index) => `<tr class="player-stat-row">${columns.map(({ key }) => {
         const display = displayValue(player, key);
-        const filter = groupedAverages.has(key) ? String(valueFor(player, key)) : display;
+        const teams = key === "team" && player.teamLabels.size > 1 ? [...player.teamLabels].join(", ") : "";
+        const filter = teams ? `${display} ${teams}` : groupedAverages.has(key) ? String(valueFor(player, key)) : display;
         const value = escapeHTML(display);
         const content = key === "name"
           ? `<span class="player-rank">${String(index + 1).padStart(2, "0")}</span><strong class="module-team-name">${value}</strong><small class="table-sub">${renderLaneLabel(player.lane)}</small>`
           : key === "kda" ? `<strong>${value}</strong>` : value;
-        return `<td data-filter-value="${escapeHTML(filter.toLowerCase())}" data-filter-column="${key}">${content}</td>`;
+        return `<td data-filter-value="${escapeHTML(filter.toLowerCase())}" data-filter-column="${key}"${teams ? ` title="${escapeHTML(teams)}"` : ""}>${content}</td>`;
       }).join("")}</tr>`).join("")}</tbody>
     </table></div>
   </section>`;
@@ -1569,6 +1572,18 @@ function linkedTeamField(league, participant) {
     ${options}</select></label>`;
 }
 
+function renderLinkedTeams(tournament, participant) {
+  const group = teamHistory.find(tournament, participant.team);
+  const linked = group?.members.filter(m => m.participant !== participant);
+  if (!linked?.length) return "";
+  return `<details class="participant-links">
+    <summary>Linked (${linked.length})</summary>
+    <ul>${linked.map(({ team, league }) =>
+      `<li>${team === participant.team ? "" : escapeHTML(team) + " &middot; "}${escapeHTML(league)}</li>`
+    ).join("")}</ul>
+  </details>`;
+}
+
 function renderTournamentPage() {
   const tournamentCards = leagueOptions.map((tournament, index) => {
     const config = tournamentSettings[tournament];
@@ -1579,10 +1594,7 @@ function renderTournamentPage() {
       );
       const hasRoster = getTeamRoster(tournament, participant.team).length > 0;
       const cannotRemove = usedByMatch || hasRoster;
-      const group = teamHistory.find(tournament, participant.team);
-      const linked = group?.members.length > 1 ? group.members.filter(m => m.participant !== participant)
-        .map(m => `${m.team} (${m.league})`).join(", ") : "";
-      return `<tr><td><strong>${escapeHTML(participant.team)}</strong>${linked ? `<small class="participant-groups">Linked · ${escapeHTML(linked)}</small>` : ""}</td><td>${escapeHTML(participant.abbreviation)}</td><td>${escapeHTML(participant.route)}</td><td>${escapeHTML(entryFor(config, participant))}<small class="participant-groups">${escapeHTML([participant.region, ...Object.entries(participant.groups || {}).filter(([,g]) => g).map(([name,g]) => name + " · " + g)].filter(Boolean).join(" / "))}</small></td><td>${usedByMatch ? "Match history" : hasRoster ? "Roster registered" : "No history"}</td><td><button type="button" class="participant-edit-toggle" data-toggle-participant="${escapeHTML(participant.team)}" aria-expanded="false">Edit</button><button type="button" class="danger-button" data-remove-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}" ${cannotRemove ? `disabled title="${usedByMatch ? "This team has match history" : "Remove the team's roster first"}."` : ""}>Remove</button></td></tr><tr class="participant-edit-row" data-participant-edit-row="${escapeHTML(participant.team)}" hidden><td colspan="6"><form class="participant-edit-form" data-edit-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}"><label>Team name<input name="team" required maxlength="60" value="${escapeHTML(participant.team)}" /></label><label>ABBR<input name="abbreviation" maxlength="10" placeholder="Auto" value="${escapeHTML(participant.abbreviation)}" /></label><label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option ${participant.route === route ? "selected" : ""}>${escapeHTML(route)}</option>`).join("")}</select></label><span data-linked-team-field></span>${participantFields(config, participant, escapeHTML)}<button type="submit" class="button button-secondary">Save team</button><button type="button" class="participant-edit-cancel" data-cancel-participant="${escapeHTML(participant.team)}">Cancel</button></form></td></tr>`;
+      return `<tr><td><strong>${escapeHTML(participant.team)}</strong>${renderLinkedTeams(tournament, participant)}</td><td>${escapeHTML(participant.abbreviation)}</td><td>${escapeHTML(participant.route)}</td><td>${escapeHTML(entryFor(config, participant))}<small class="participant-groups">${escapeHTML([participant.region, ...Object.entries(participant.groups || {}).filter(([,g]) => g).map(([name,g]) => name + " · " + g)].filter(Boolean).join(" / "))}</small></td><td>${usedByMatch ? "Match history" : hasRoster ? "Roster registered" : "No history"}</td><td><button type="button" class="participant-edit-toggle" data-toggle-participant="${escapeHTML(participant.team)}" aria-expanded="false">Edit</button><button type="button" class="danger-button" data-remove-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}" ${cannotRemove ? `disabled title="${usedByMatch ? "This team has match history" : "Remove the team's roster first"}."` : ""}>Remove</button></td></tr><tr class="participant-edit-row" data-participant-edit-row="${escapeHTML(participant.team)}" hidden><td colspan="6"><form class="participant-edit-form" data-edit-participant="${escapeHTML(participant.team)}" data-tournament="${escapeHTML(tournament)}"><label>Team name<input name="team" required maxlength="60" value="${escapeHTML(participant.team)}" /></label><label>ABBR<input name="abbreviation" maxlength="10" placeholder="Auto" value="${escapeHTML(participant.abbreviation)}" /></label><label>Qualification route<select name="route">${qualificationRoutes.map((route) => `<option ${participant.route === route ? "selected" : ""}>${escapeHTML(route)}</option>`).join("")}</select></label><span data-linked-team-field></span>${participantFields(config, participant, escapeHTML)}<button type="submit" class="button button-secondary">Save team</button><button type="button" class="participant-edit-cancel" data-cancel-participant="${escapeHTML(participant.team)}">Cancel</button></form></td></tr>`;
     }).join("");
     const fields = `<form class="tournament-edit-form" data-edit-tournament="${escapeHTML(tournament)}">
           <label>Tournament name<input name="name" required maxlength="80" value="${escapeHTML(tournament)}" /></label>

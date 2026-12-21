@@ -1,4 +1,4 @@
-import { formats, isTable, isKnockout, isRelay, phasesFor, entryFor, phaseError } from "./tournament-phases.js";
+import { formats, isTable, isKnockout, phasesFor, entryFor, phaseError } from "./tournament-phases.js";
 
 function phaseRow(phase, escape) {
   return `<div class="phase-row">
@@ -68,7 +68,7 @@ export function participantFields(config, participant, escape) {
   return `<label>Entry phase<select name="entryPhase">${phases.map(p =>
     `<option ${entry === p.name ? "selected" : ""}>${escape(p.name)}</option>`).join("")}</select></label>
     ${tables.map(p => `<label data-group-phase="${escape(p.name)}">${tables.length > 1 ? escape(p.name) + " · " : ""}Group<input name="phaseGroup" maxlength="24" placeholder="A" value="${escape(participant.groups?.[p.name] || "")}"></label>`).join("")}
-    ${phases.some(p => p.combined || isRelay(p)) ? `<label>Region<input name="region" maxlength="40" placeholder="Region or country" value="${escape(participant.region)}"></label>` : ""}`;
+    <label>Region (optional)<input name="region" maxlength="40" placeholder="League or country" value="${escape(participant.region || "")}"></label>`;
 }
 
 export function syncParticipantGroups(select) {
