@@ -1,4 +1,7 @@
 import { calendarEvents, calendarView, bindCalendar, calendarFields, readCalendar } from "./calendar.js";
+import { openImport } from "./import-dialog.js";
+import { trendPanel, pairPanel, bindPairs } from "./performance.js";
+import { teamStatsView, bindTeamStats } from "./team-stats.js";
 import { insightViews } from "./insights.js";
 import { advanced, rates, minutes, gameSides, records } from "./analytics.js";
 import { formats, phasesFor, stageOptions, entryFor, eligibleTeams, isTable, isKnockout, isRelay, isDouble, readStage } from "./tournament-phases.js";
@@ -11,7 +14,8 @@ import { collectHeroStats } from "./hero-stats.js";
 import { collectMilestones, milestones } from "./milestones.js";
 
 const insights = insightViews(escapeHTML);
-let advancedMode=false, playerRole="", minGames=0, draftMode=false, draftTeam="", draftHero="";
+let pairMode="";
+let advancedMode=false, playerRole="", minGames=0, draftTeam="", draftHero="";
 const defaultCareer = name => "name:"+normalizedEntryName(name);
 
 function profileLink(id,name) {
@@ -30,7 +34,8 @@ function seasonRows(league) {
 
 function insightTools(page) {
   const toggle=(name,active)=>`<button class="button button-secondary" data-ins-mode="${name}" aria-pressed="${active}">${name}</button>`;
-  if (page==="heroes") return `<div class="ins-tools stats-switch">${toggle("Hero stats",!draftMode)}${toggle("Draft analytics",draftMode)}</div>`;
+
+  if (page==="draft") return `<div class="ins-tools stats-switch">${toggle("Overview",!pairMode)}${toggle("Hero matchup",pairMode==="against")}${toggle("Hero synergy",pairMode==="with")}</div>`;
   if (page!=="players") return "";
   return `<div class="ins-tools stats-switch">${toggle("Basic",!advancedMode)}${toggle("Advanced",advancedMode)}
     <label><span class="sr-only">Role</span><select data-ins-role><option value="">All roles</option>${lanes.map(l=>`<option ${l===playerRole?"selected":""}>${l}</option>`).join("")}</select></label>
@@ -41,10 +46,11 @@ function insightTools(page) {
 function bindInsights(page,league) {
   const redraw=()=>renderModulePage(page,league);
   for (const button of pageContent.querySelectorAll("[data-ins-mode]")) button.onclick=()=>{
+    if (page==="draft") pairMode=({"Hero matchup":"against","Hero synergy":"with"})[button.dataset.insMode] || "";
     if (page==="players") {
       advancedMode=button.dataset.insMode==="Advanced";
       playerStatsSort={key:advancedMode?"games":"kda",direction:"desc"};
-    } else draftMode=button.dataset.insMode==="Draft analytics";
+    }
     redraw();
   };
   for (const [selector,change] of [
@@ -88,7 +94,10 @@ function showProfile(id,isPlayer) {
   const rows=seasonRows("all").filter(r=>isPlayer?r.players.some(p=>p.careerId===id):inTeam(r.match.league,r.team));
   const name=isPlayer ? rows.at(-1)?.players.find(p=>p.careerId===id)?.player || members[0]?.name : group?.label;
   const dialog=openInsights((name||"Unknown")+" · "+(isPlayer?"Player":"Team")+" profile",
-    (isPlayer?identityEditor(members,roster):"")+insights.profile(rows,members,isPlayer,id,profileLink));
+    (isPlayer?identityEditor(members,roster):"")+trendPanel(rows,isPlayer?id:null,escapeHTML)+insights.profile(rows,members,isPlayer,id,profileLink));
+  dialog.querySelector("[data-trend]")?.addEventListener("change",e=>{
+    dialog.querySelectorAll("[data-metric]").forEach(panel=>panel.hidden=panel.dataset.metric!==e.target.value);
+  });
   dialog.querySelector("[data-identity]")?.addEventListener("submit",async e=>{
     e.preventDefault();
     const form=e.currentTarget;
@@ -130,6 +139,8 @@ const pageLabels = {
   tournaments: "Tournaments",
   standings: "Standings",
   players: "Player stats",
+  teams: "Team stats",
+  draft: "Draft analytics",
   heroes: "Hero stats",
   roster: "Roster",
   compare: "Head to head",
@@ -607,8 +618,8 @@ async function refreshProductionData(background = false) {
       ? document.querySelector("#league-select")?.value
       : document.querySelector("[data-module-league]")?.value;
     const snapshot = applyDatabaseRows(rows);
-    const scrollers = ".module-table-wrap, .bracket-scroll";
-    const offsets = background ? [...pageContent.querySelectorAll(scrollers)].map(el => el.scrollLeft) : [];
+    const scrollers = ".module-table-wrap, .bracket-scroll, [data-pair-results]";
+    const offsets = background ? [...pageContent.querySelectorAll(scrollers)].map(el => [el.scrollLeft,el.scrollTop]) : [];
     matchDetails = snapshot.matches;
     teamRosters.clear();
     snapshot.rosters.forEach((members, key) => teamRosters.set(key, members));
@@ -632,7 +643,8 @@ async function refreshProductionData(background = false) {
       || selectedLeague === (activePage === "matches" ? "All leagues" : "all");
     setPage(activePage, keepFilter ? selectedLeague : undefined);
     if (offsets.length) pageContent.querySelectorAll(scrollers).forEach((el, i) => {
-      el.scrollLeft = offsets[i] || 0;
+      el.scrollLeft = offsets[i]?.[0] || 0;
+      el.scrollTop = offsets[i]?.[1] || 0;
     });
   } finally {
     if (request === activeRefresh) activeRefresh = 0;
@@ -659,7 +671,8 @@ function canRefreshRealtimeData() {
     && !document.querySelector("#ins-dialog[open]")
     && !addingParticipant
     && !editingManagementForm()
-    && !pageContent.querySelector(".encyclopedia-dialog[open]")
+    && !pageContent.querySelector(".encyclopedia-dialog[open], .pair-panel details[open], .event-summary[open]")
+    && !document.activeElement?.matches("select")
     && !document.activeElement?.matches("input, textarea")
     && !appShell.hidden
     && document.visibilityState === "visible"
@@ -682,16 +695,17 @@ function stopRealtimeRefresh() {
 
 function updateAdminControls() {
   const canEdit = !!productionDatabaseAdapter?.canWrite;
-  const tournamentTab = document.querySelector('.nav-item[data-page="tournaments"]');
-  if (tournamentTab) tournamentTab.hidden = !canEdit;
+
   if (!mobilePage.options.length || mobilePage.dataset.admin !== String(canEdit)) {
     mobilePage.replaceChildren(...navItems.filter(item => !item.hidden)
       .map(item => new Option(item.textContent.trim(), item.dataset.page)));
     mobilePage.dataset.admin = String(canEdit);
-    mobilePage.value = activePage;
+    mobilePage.value = parentPage(activePage);
   }
   const addMatchButton = document.querySelector("#add-match-button");
   if (addMatchButton) addMatchButton.hidden = !canEdit;
+  const bulk = document.querySelector("#bulk-import");
+  if (bulk) bulk.hidden = !canEdit;
   const adminButton = document.querySelector("#admin-toggle-button");
   if (adminButton) {
     adminButton.hidden = accessGate && !accessGate.hidden;
@@ -795,16 +809,35 @@ function showToast(message) {
   toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+const sections = {
+  players: { players: "Players", teams: "Teams", heroes: "Heroes", draft: "Draft analytics" },
+  tournaments: { tournaments: "Tournament list", roster: "Roster" }
+};
+function parentPage(page) {
+  return Object.keys(sections).find(key => Object.hasOwn(sections[key],page)) || page;
+}
+function sectionTabs(page) {
+  const tabs = sections[parentPage(page)];
+  if (!tabs) return "";
+  return `<nav class="section-tabs" aria-label="${page === "tournaments" || page === "roster" ? "Tournaments" : "Statistics"}">
+    ${Object.entries(tabs).map(([key,label])=>`<button type="button" data-section="${key}" ${key===page?'aria-current="page"':""}>${label}</button>`).join("")}
+  </nav>`;
+}
+pageContent.addEventListener("click", event => {
+  const tab = event.target.closest("[data-section]");
+  if (tab && tab.dataset.section !== activePage) setPage(tab.dataset.section, pageContent.querySelector("[data-module-league]")?.value);
+});
+
 function setPage(page, league) {
   const label = pageLabels[page];
   if (!label) return;
-  if (page === "tournaments" && !productionDatabaseAdapter?.canWrite) return;
+
   bracketObserver.disconnect();
   activePage = page;
-  mobilePage.value = page;
+  mobilePage.value = parentPage(page);
   if (page !== "compare") refreshComparison = null;
   navItems.forEach((item) => {
-    const active = item.dataset.page === page;
+    const active = item.dataset.page === parentPage(page);
     item.classList.toggle("active", active);
     if (active) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
@@ -860,8 +893,9 @@ function renderModuleLeagueOptions(allLabel = "All leagues") {
 }
 
 function renderModuleHeading(page) {
-  const seasons = page === "players" || page === "heroes" || page === "awards";
+  const seasons = parentPage(page) === "players" || page === "awards";
   return `<section class="page-heading module-page-heading">
+    ${sectionTabs(page)}
     <label class="select-wrap"><span class="sr-only">Filter by ${seasons ? "season" : "league"}</span><select data-module-league>${renderModuleLeagueOptions(seasons ? "All time" : "All leagues")}</select><span class="select-chevron">⌄</span></label>
     <button type="button" class="button button-secondary" data-calendar>Calendar</button>
   </section>`;
@@ -1664,9 +1698,11 @@ function renderModulePage(page, league = getHighlightedLeague() ?? "all") {
     renderModulePage(page, pageContent.querySelector("[data-module-league]").value);
   });
   bindInsights(page,league);
+  if (page==="draft" && pairMode) bindPairs(pageContent,seasonRows(league),draftTeam,escapeHTML);
+  if (page === "teams") bindTeamStats(pageContent,()=>renderModulePage(page,league));
   if (page === "roster") bindRosterManagement();
   if (page === "players") bindPlayerStatsControls(league);
-  if (page === "heroes" && !draftMode) bindHeroStatsControls(league);
+  if (page === "heroes") bindHeroStatsControls(league);
   if (page === "awards") {
     pageContent.querySelector("[data-achievement-player]").addEventListener("change", event => {
       achievementPlayer = event.target.value;
@@ -1707,7 +1743,13 @@ function renderModulePage(page, league = getHighlightedLeague() ?? "all") {
 function renderModuleContent(page, league) {
   if (page === "standings") return renderStandings(league);
   if (page === "players") return renderPlayerStats(league);
-  if (page === "heroes") return draftMode ? insights.draft(seasonRows(league),draftTeam,draftHero,leagueOptions) : renderHeroStats(league);
+  if (page === "heroes") return renderHeroStats(league);
+  if (page === "draft") {
+    const rows=seasonRows(league);
+    if (!rows.some(r=>r.team===draftTeam)) draftTeam="";
+    return pairMode ? pairPanel(rows,draftTeam,draftHero,escapeHTML,pairMode) : insights.draft(rows,draftTeam,draftHero,leagueOptions);
+  }
+  if (page === "teams") return teamStatsView(seasonRows(league), (match,team)=>comparisonTeamId(league,match,team), teamLink, escapeHTML);
   if (page === "roster") return renderRoster(league);
   if (page === "compare") return renderHeadToHead();
   return renderAchievements(league);
@@ -1773,6 +1815,19 @@ function renderLinkedTeams(tournament, participant) {
 }
 
 function renderTournamentPage() {
+  const header = `<section class="page-heading module-page-heading">${sectionTabs("tournaments")}
+    <button type="button" class="button button-secondary" data-calendar>Calendar</button>`;
+  if (!productionDatabaseAdapter?.canWrite) {
+    pageContent.innerHTML = `${header}</section><div class="module-content tournament-list">${leagueOptions.map(name=>{
+      const config = tournamentSettings[name];
+      const calendar = config.rawData?.calendar;
+      return `<details class="content-card event-summary"><summary>${escapeHTML(name)}
+        <small>${calendar ? escapeHTML(calendar.start+" – "+calendar.end)+" · " : ""}${config.participants.length} participants</small></summary>
+        <p>${escapeHTML(phasesFor(config).map(p=>p.name).join(" → "))}</p>
+        ${config.participants.map(p=>teamLink(name,p.team)).join(" · ")}</details>`;
+    }).join("") || "No tournaments yet."}</div><footer class="page-footer">© 2026 Level Up Indonesia</footer>`;
+    return;
+  }
   const report = productionDatabaseAdapter?.canWrite
     ? insights.auditView(Object.entries(matchDetails).map(([id,m])=>({...m,id})), tournamentSettings)
     : "";
@@ -1825,10 +1880,19 @@ function renderTournamentPage() {
         ${phaseEditor({ playoffsEnabled: true }, escapeHTML)}
         <button type="submit" class="button button-primary">Create tournament</button>
       </form>`;
-  pageContent.innerHTML = `<section class="page-heading module-page-heading"><div><p class="eyebrow">EVENT WORKSPACE · SETUP FIRST</p><h1>Tournaments</h1>${report ? '<button type="button" class="button button-secondary" data-audit>Data audit</button>' : ""}<p class="heading-copy">Set up an event before registering its rosters and entering matches.</p></div></section>
-    <section class="content-card module-card"><div class="section-heading"><div><h2>Competition setup</h2><p>1. Create a tournament · 2. Register teams and qualification routes · 3. Add each team’s event roster · 4. Record matches.</p></div><span class="section-tag">EVENT SETUP</span></div>${createForm}</section>
+  pageContent.innerHTML = `${header}
+    ${report ? '<button type="button" class="button button-secondary" data-audit>Data audit</button>' : ""}
+    <button type="button" class="button button-primary" data-create-toggle aria-controls="create-panel" aria-expanded="false">+ Add tournament</button></section>
+    <section class="content-card module-card" id="create-panel" hidden>${createForm}</section>
     <div class="module-content tournament-list">${tournamentCards}</div>
     <footer class="page-footer"><span>© 2026 Level Up Indonesia</span></footer>`;
+  pageContent.querySelector("[data-create-toggle]").onclick = event => {
+    const panel = pageContent.querySelector("#create-panel");
+    panel.hidden = !panel.hidden;
+    event.currentTarget.setAttribute("aria-expanded",String(!panel.hidden));
+    event.currentTarget.textContent = panel.hidden ? "+ Add tournament" : "Close form";
+    if (!panel.hidden) panel.querySelector("input").focus();
+  };
   pageContent.querySelector("[data-audit]")?.addEventListener("click", () => {
     if (productionDatabaseAdapter?.canWrite) openInsights("Data audit", report);
   });
@@ -2364,6 +2428,13 @@ function bindCompareControls(league) {
 function bindMatchPage(league) {
   const addMatchButton = document.querySelector("#add-match-button");
   addMatchButton.hidden = !productionDatabaseAdapter?.canWrite;
+  const bulk = document.querySelector("#bulk-import");
+  bulk.hidden = addMatchButton.hidden;
+  bulk.onclick = () => openImport({
+    adapter: productionDatabaseAdapter, load: async()=>applyDatabaseRows(await productionDatabaseAdapter.load()),
+    league:getSelectedLeague(), leagues:leagueOptions, esc:escapeHTML, open:openInsights,
+    refresh:finishDatabaseWrite, lanes, matchRosterName
+  });
   addMatchButton.addEventListener("click", () => requestAdminAccess());
   const search = document.querySelector("#match-search");
   search.value = matchResultsQuery;

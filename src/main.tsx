@@ -247,6 +247,9 @@ const productionAdapter = {
   signInAdmin: signInWithPassword,
   getSession: restoreAccessSession,
   signOut,
+  insertFixture: (match: PreviewMatch) => match.games.length
+    ? clientDb.addMatch(toMatch(match))
+    : clientDb.addSchedule(toSchedule(match)),
   saveSchedule: async (match: PreviewMatch, id?: string) => {
     const scheduleId = id?.startsWith("db-schedule-") ? id.slice("db-schedule-".length) : undefined;
     await saveSchedule(match, scheduleId);

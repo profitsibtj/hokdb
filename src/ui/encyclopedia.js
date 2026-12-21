@@ -136,7 +136,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
       && (!categoryFilter?.value || hero.category === categoryFilter.value));
     grid.innerHTML = filtered.length ? filtered.map((hero) => `<article class="encyclopedia-card">
       <button class="encyclopedia-hero" type="button" data-hero-id="${escape(hero.id)}">${photo(hero)}<span>${escape(hero.name)}</span>${isItem ? `<small>${escape(hero.category)} · ${escape(hero.price.toLocaleString("en-US"))} gold</small>` : renderAlias(hero.alias)}</button>
-      ${admin && ready ? `<button class="button button-secondary" type="button" data-edit-hero-id="${escape(hero.id)}" aria-label="Edit ${escape(hero.name)}">Edit</button>` : ""}
     </article>`).join("")
       : ready ? `<p>${isItem ? "No items found." : "No heroes found."}</p>` : "";
   }
@@ -163,7 +162,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
     status.hidden = true;
     grid.setAttribute("aria-busy", "true");
     if (add) add.disabled = true;
-    grid.querySelectorAll("[data-edit-hero-id]").forEach((button) => { button.disabled = true; });
     try {
       const nextCatalog = await adapter.encyclopedia(`list_${collection}`);
       if (!page.isConnected || request !== loadNumber) return;
@@ -338,11 +336,6 @@ function renderCatalog(container, { adapter, escape, notify }, collection) {
   search.addEventListener("input", renderGrid);
   categoryFilter?.addEventListener("change", renderGrid);
   grid.addEventListener("click", (event) => {
-    const editButton = event.target.closest("[data-edit-hero-id]");
-    if (editButton) {
-      edit(entries.find((hero) => hero.id === editButton.dataset.editHeroId));
-      return;
-    }
     const button = event.target.closest("[data-hero-id]");
     if (button) detail(entries.find((hero) => hero.id === button.dataset.heroId));
   });
