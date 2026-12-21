@@ -20,7 +20,7 @@ export function collectMilestones(matches, allTime = false) {
         for (const player of game["players" + side]) {
           if (!player.player || player.player === "Unknown player") continue;
           const name = player.player.normalize("NFKC").trim().toLowerCase();
-          const key = allTime ? name : JSON.stringify([match.league, player.playerId || [team, name]]);
+          const key = allTime ? player.careerId || name : JSON.stringify([match.league, player.playerId || [team, name]]);
           const stats = totals.get(key) || {};
           const values = { kills: player.kills, assists: player.assists, games: 1, wins: Number(game.winner === team) };
           for (const [stat, { step }] of Object.entries(milestones)) {

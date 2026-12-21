@@ -241,6 +241,7 @@ async function saveSchedule(match: PreviewMatch, scheduleId?: string): Promise<v
 const productionAdapter = {
   canWrite: false,
   encyclopedia: accessApi,
+  setCareer: (id: string, career: string) => accessApi("set_career", { id: Number(id), career }),
   load: loadDatabaseRows,
   signIn: signInWithPassword,
   signInAdmin: signInWithPassword,
@@ -305,7 +306,7 @@ const productionAdapter = {
     await clientDb.deleteMatch(matchId);
     if (linkedSchedule?.id) await clientDb.deleteSchedule(linkedSchedule.id);
   },
-  saveRoster: async (player: { id?: string; name: string; identity: string; role: string; secondaryRole?: string; isSubstitute?: boolean; tournament: string; team: string }) => {
+  saveRoster: async (player: { id?: string; name: string; identity: string; previousNames?: string[]; role: string; secondaryRole?: string; isSubstitute?: boolean; tournament: string; team: string }) => {
     if (!isRosterPosition(player.role)) throw new Error(`Unsupported roster role: ${player.role}`);
     const secondaryPosition = getSecondaryPosition(player.secondaryRole);
     if (secondaryPosition === player.role) throw new Error("Second role must be different from the primary role.");
@@ -313,6 +314,7 @@ const productionAdapter = {
       ...(player.id ? { id: player.id } : {}),
       name: player.name,
       realName: player.identity,
+      previousNames: player.previousNames,
       position: player.role,
       secondaryPosition,
       isSubstitute: !!player.isSubstitute,

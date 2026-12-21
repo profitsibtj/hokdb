@@ -47,7 +47,7 @@ export function collectHeroStats(matches, findHistory) {
           hero.teams.set(teamId, record);
           const name = player.player?.trim();
           if (name && name !== "Unknown player") {
-            hero.players.set(player.playerId || team + "|" + name.toLowerCase(), name);
+            hero.players.set((findHistory && player.careerId) || player.playerId || team + "|" + name.toLowerCase(), name);
           }
           const { kills = 0, deaths = 0, assists = 0 } = player;
           hero.kills += kills;

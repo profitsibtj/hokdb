@@ -172,6 +172,25 @@ async function handleAction(action: string, body: Record<string, unknown>, role:
     return null;
   }
 
+  if (action === "set_career") {
+    const id = requireIntegerId(body.id);
+    const career = body.career;
+    if (typeof career !== "string" || !/^(name:.{1,120}|id:[a-f0-9-]{36})$/.test(career)) {
+      throw new Error("Invalid player identity.");
+    }
+    const member = await database.from("roster").select("league").eq("id", id).single();
+    if (member.error) throw member.error;
+    const tournament = await database.from("tournaments").select("id,data")
+      .eq("data->>name", member.data.league).single();
+    if (tournament.error) throw tournament.error;
+    const { data, id: tournamentId } = tournament.data;
+    const playerIds = { ...data.playerIds, [id]: career };
+    const { error } = await database.from("tournaments").update({ data: { ...data, playerIds } })
+      .eq("id", tournamentId).eq("data", JSON.stringify(data)).select("id").single();
+    if (error) throw error;
+    return null;
+  }
+
   if (action === "sync_tournaments") {
     if (!Array.isArray(body.rows)) throw new Error("Tournament rows must be an array.");
     const rows = body.rows.map((item) => {
